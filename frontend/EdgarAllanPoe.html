@@ -1,0 +1,140 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Edgar Allan Poe's Top Collection</title>
+  <style>
+        body {
+      font-family: 'Georgia', serif;
+      margin: 0;
+      padding: 0;
+      background: #f9f5ec;
+      color: #2e2e2e;
+    }
+
+    header {
+      background: linear-gradient(90deg, #c3a9ff, #e7e0f5);
+      color: #2b2b2b;
+      padding: 1.8em 1em;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+font-family: 'Candara';
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 2.3em;
+      letter-spacing: 1px;
+      text-shadow: 1px 1px 1px rgba(255, 255, 255, 0.6);
+font-family: 'Candara';
+    }
+
+    .book-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 20px;
+      padding: 40px 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .book {
+      background-color: #ffffff;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+      overflow: hidden;
+      text-align: center;
+      padding: 10px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+    }
+
+    .book:hover {
+      transform: scale(1.06);
+      box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .book img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      border-radius: 6px;
+      border: 2px solid #a89ac5;
+      transition: transform 0.3s ease;
+    }
+
+    .book-title {
+      margin-top: 10px;
+      font-size: 14px;
+      font-weight: bold;
+      color: #3d3d3d;
+    }
+
+    .bottom-nav {
+      text-align: center;
+      margin: 40px 0 60px 0;
+    }
+
+    .home-btn {
+      display: inline-block;
+      padding: 14px 30px;
+      background-color: #a89ac5;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      text-decoration: none;
+      font-weight: bold;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(191, 162, 112, 0.3);
+      transition: background-color 0.3s ease, transform 0.2s ease;
+    }
+
+    .home-btn:hover {
+      background-color: #927ebd;
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Edgar Allan Poe's Top Collection</h1>
+  </header>
+  <div class="book-grid">
+    <div class="book"><img src="https://m.media-amazon.com/images/I/71bI+iNLT8L._UF1000,1000_QL80_.jpg" alt=""><div class="book-title">The Raven</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/41gJ7-V-OeL._AC_UF1000,1000_QL80_.jpg" alt=""><div class="book-title">The Tell-Tale Heart</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/81wU2yPXLiL.jpg" alt=""><div class="book-title">The Fall of the House of Usher</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/71N1G++h9xL._AC_UF894,1000_QL80_.jpg" alt=""><div class="book-title">The Cask of Amontillado</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/51AkABx2hkL._AC_UF1000,1000_QL80_.jpg" alt=""><div class="book-title">The Masque of the Red Death</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/91jBmtGHISL._UF1000,1000_QL80_.jpg" alt=""><div class="book-title">The Pit and the Pendulum</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/61B-OFv7J8L._AC_UF1000,1000_QL80_.jpg" alt=""><div class="book-title">The Black Cat</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/6138yvg3DvL._AC_UF1000,1000_QL80_.jpg" alt=""><div class="book-title">The Murders in the Rue Morgue</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/71a+gEtDEPL._UF1000,1000_QL80_.jpg" alt=""><div class="book-title">The Purloined Letter</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/91kVeEvQANL._UF1000,1000_QL80_.jpg" alt=""><div class="book-title">The Gold-Bug</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/71gpnm8Q6EL._UF1000,1000_QL80_.jpg" alt=""><div class="book-title">The Premature Burial</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/719tBN4pBBL._AC_UF1000,1000_QL80_.jpg" alt=""><div class="book-title">Ligeia</div></div>
+    <div class="book"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTGFPNDBIZX8-eOIoEDd8KKyeGUCw1X19OR1Q&s" alt=""><div class="book-title">The Facts in the Case of M. Valdemar</div></div>
+    <div class="book"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRPnJNaY8G-vm5XbtOzdiJoGZiQ1KJsSAt0Lg&s" alt=""><div class="book-title">The System of Doctor Tarr and Professor Fether</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/91tFc8xHzFL._UF1000,1000_QL80_.jpg" alt=""><div class="book-title">William Wilson</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/91TmBQ6GTCL._UF1000,1000_QL80_.jpg" alt=""><div class="book-title">The Oval Portrait</div></div>
+    <div class="book"><img src="https://cdn.kobo.com/book-images/07b3802b-a5ac-42b6-ba82-8d6988fdc062/1200/1200/False/a-descent-into-the-maelstrom-1.jpg" alt=""><div class="book-title">A Descent into the Maelström</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/711mdwXzUAL._UF1000,1000_QL80_.jpg" alt=""><div class="book-title">Hop-Frog</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/71rryCYwflL._AC_UF1000,1000_QL80_.jpg" alt=""><div class="book-title">The Oblong Box</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/61tqZo19SlL._AC_UF1000,1000_QL80_.jpg" alt=""><div class="book-title">The Man of the Crowd</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/717UZTAwobL._AC_UF1000,1000_QL80_.jpg" alt=""><div class="book-title">Morella</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/81Kwp9nvOKL._UF1000,1000_QL80_.jpg" alt=""><div class="book-title">Eleonora</div></div>
+    <div class="book"><img src="https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1595093923i/54580773.jpg" alt=""><div class="book-title">Berenice</div></div>
+    <div class="book"><img src="https://rukminim2.flixcart.com/image/750/900/xif0q/book/q/g/y/metzengerstein-original-imah4c85s6ghyjyg.jpeg?q=20&crop=false" alt=""><div class="book-title">Metzengerstein</div></div>
+    <div class="book"><img src="https://rukminim2.flixcart.com/image/850/1000/xif0q/book/j/s/s/silence-a-fable-original-imagufpjru3guqup.jpeg?q=90&crop=false" alt=""><div class="book-title">Silence — A Fable</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/61UIS9zBboS._AC_UF1000,1000_QL80_.jpg" alt=""><div class="book-title">The Narrative of Arthur Gordon Pym of Nantucket</div></div>
+    <div class="book"><img src="https://img.chirpbooks.com/image/upload/f_auto,q_auto:low,w_660,h_660/v1728469983/cover_images/spotify/5113093.jpg" alt=""><div class="book-title">Shadow — A Parable</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/61B2AQSBpQL._AC_UF1000,1000_QL80_.jpg" alt=""><div class="book-title">The Island of the Fay</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/61vbYtqD8+L._AC_UF1000,1000_QL80_.jpg" alt=""><div class="book-title">The Domain of Arnheim</div></div>
+  </div>
+  <div class="bottom-nav">
+    <a href="home.html" class="home-btn">Go to Home</a>
+  </div>
+</body>
+</html>
+

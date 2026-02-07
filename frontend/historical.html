@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Popular Historical Books</title>
+  <style>
+body {
+  font-family: 'Georgia', serif;
+  margin: 0;
+  padding: 0;
+  background: #f6f1e7; /* parchment-style beige */
+}
+
+header {
+  background: linear-gradient(90deg, #5a381e, #c2a675); /* rich brown to muted gold */
+  color: #fdf6e3; /* antique off-white */
+  padding: 1.8em 1em;
+  text-align: center;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+  font-family: 'Candara';
+}
+
+h1 {
+  margin: 0;
+  font-size: 2.4em;
+  letter-spacing: 1px;
+  font-family: 'Candara';
+}
+
+.book-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 20px;
+  padding: 40px 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.book {
+  background-color: #fffaf3;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  text-align: center;
+  padding: 10px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+}
+
+.book:hover {
+  transform: scale(1.08);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.book img {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+  border-radius: 6px;
+  transition: transform 0.3s ease;
+}
+
+.book-title {
+  margin-top: 10px;
+  font-size: 14px;
+  font-weight: bold;
+  color: #3a2f27;
+}
+
+.bottom-nav {
+  text-align: center;
+  margin: 30px 0;
+}
+
+.home-btn {
+  display: inline-block;
+  padding: 14px 30px;
+  background-color: #5a381e;
+  color: #fffaf3;
+  border: none;
+  border-radius: 5px;
+  text-decoration: none;
+  font-weight: bold;
+  text-align: center;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.home-btn:hover {
+  background-color: #8b5e3c;
+  transform: scale(1.05);
+}
+    /* Modal Styles */
+    .modal {
+      display: none; /* Ensure it's hidden initially */
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.7); /* Dark background for modal */
+      z-index: 9999; /* Ensure it's on top */
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-content {
+      display: flex;
+      background-color: white;
+      margin: 5% auto;
+      padding: 20px;
+      border-radius: 12px;
+      width: 90%;
+      max-width: 800px; /* Increased width for better layout */
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+      position: relative;
+    }
+
+    .modal-image {
+      flex: 1;
+      margin-right: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-image img {
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+    }
+
+    .modal-info {
+      flex: 2;
+      color: #333;
+    }
+
+    .modal-title {
+      font-size: 24px;
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+
+    .modal-author {
+      font-size: 18px;
+      color: #666;
+      margin-bottom: 16px;
+    }
+
+    .modal-description {
+      font-size: 16px;
+      color: #444;
+      line-height: 1.6;
+      margin-top: 10px;
+    }
+
+    .close {
+      position: absolute;
+      top: 12px;
+      right: 18px;
+      font-size: 24px;
+      color: #333;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Popular Historical Books</h1>
+  </header>
+  <div class="book-grid">
+    <div class="book"><img src="https://m.media-amazon.com/images/I/81OkWjcf4WL._AC_UF1000,1000_QL80_.jpg" alt="The Nightingale"><div class="book-title">The Nightingale by Kristin Hannah</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/81RBTG28sCL._AC_UF1000,1000_QL80_.jpg" alt="All the Light We Cannot See"><div class="book-title">All the Light We Cannot See by Anthony Doerr</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/914cHl9v7oL._AC_UF1000,1000_QL80_.jpg" alt="The Book Thief"><div class="book-title">The Book Thief by Markus Zusak</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/714FFl9wNPL._UF1000,1000_QL80_.jpg" alt="The Pillars of the Earth"><div class="book-title">The Pillars of the Earth by Ken Follett</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/715MYJy6kjL._AC_UF1000,1000_QL80_.jpg" alt="Wolf Hall"><div class="book-title">Wolf Hall by Hilary Mantel</div></div>
+    <div class="book"><img src="https://www.philippagregory.com/storage/book-covers/4E4JJxWGsWk9sNzHNwt7V5Unoa9ps1NVhRLpl6fB.jpeg" alt="The Other Boleyn Girl"><div class="book-title">The Other Boleyn Girl by Philippa Gregory</div></div>
+    <div class="book"><img src="https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1504023908i/36145713.jpg" alt="Outlander"><div class="book-title">Outlander by Diana Gabaldon</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/718vku2dUlL._AC_UF1000,1000_QL80_.jpg" alt="Memoirs of a Geisha"><div class="book-title">Memoirs of a Geisha by Arthur Golden</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/812D3cKUOHL._AC_UF1000,1000_QL80_.jpg" alt="Guernsey Literary"><div class="book-title">The Guernsey Literary and Potato Peel Pie Society by Mary Ann Shaffer</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/71ZNSyHdeTL._AC_UF1000,1000_QL80_.jpg" alt="A Gentleman in Moscow"><div class="book-title">A Gentleman in Moscow by Amor Towles</div></div>
+    <div class="book"><img src="https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1529845599i/34051011.jpg" alt="Pachinko"><div class="book-title">Pachinko by Min Jin Lee</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/81Lu0-tgdVL.jpg" alt="The Alice Network"><div class="book-title">The Alice Network by Kate Quinn</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/81X7LNB7rBS.jpg" alt="The Paris Library"><div class="book-title">The Paris Library by Janet Skeslien Charles</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/91W-Gxoxn4L._AC_UF1000,1000_QL80_.jpg" alt="The Rose Code"><div class="book-title">The Rose Code by Kate Quinn</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/91Q6-aMezyL._UF1000,1000_QL80_.jpg" alt="The Tattooist of Auschwitz"><div class="book-title">The Tattooist of Auschwitz by Heather Morris</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/818K-g0XsgL._AC_UF1000,1000_QL80_.jpg" alt="The Huntress"><div class="book-title">The Huntress by Kate Quinn</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/71p6ihLiVoL._AC_UF1000,1000_QL80_.jpg" alt="The Light Between Oceans"><div class="book-title">The Light Between Oceans by M.L. Stedman</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/911-t2Bi+6L._UF1000,1000_QL80_.jpg" alt="The Shadow of the Wind"><div class="book-title">The Shadow of the Wind by Carlos Ruiz Zafón</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/81l1vhaad5L._AC_UF1000,1000_QL80_.jpg" alt="The Tea Girl of Hummingbird Lane"><div class="book-title">The Tea Girl of Hummingbird Lane by Lisa See</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/81Hh1UfATgL.jpg" alt="The Island of Sea Women"><div class="book-title">The Island of Sea Women by Lisa See</div></div>
+  </div>
+<div class="bottom-nav">
+  <a href="home.html" class="home-btn">Go to Home</a>
+</div>
+ <div id="bookModal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <div class="modal-image">
+        <img id="modalImg" src="" alt="Book Cover" />
+      </div>
+      <div class="modal-info">
+        <div class="modal-title" id="modalTitle">Book Title</div>
+        <div class="modal-author" id="modalAuthor">Author Name</div>
+        <div class="modal-description" id="modalDescription">Book Description...</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const modal = document.getElementById("bookModal");
+    const modalImg = document.getElementById("modalImg");
+    const modalTitle = document.getElementById("modalTitle");
+const modalAuthor = document.getElementById("modalAuthor");
+const modalDescription = document.getElementById("modalDescription");
+const closeBtn = document.querySelector(".close");
+const books = document.querySelectorAll(".book");
+const authors = [
+  "Kristin Hannah", "Anthony Doerr", "Markus Zusak", "Ken Follett", "Hilary Mantel",
+  "Philippa Gregory", "Diana Gabaldon", "Arthur Golden", "Mary Ann Shaffer", "Amor Towles",
+  "Min Jin Lee", "Kate Quinn", "Janet Skeslien Charles", "Kate Quinn", "Heather Morris",
+  "Kate Quinn", "M.L. Stedman", "Carlos Ruiz Zafón", "Lisa See", "Lisa See"
+];
+
+const descriptions = [
+  "In 'The Nightingale', two sisters in Nazi-occupied France must navigate love, survival, and betrayal during World War II, ultimately facing life-changing choices that will forever impact them and their family.",
+  "'All the Light We Cannot See' tells the poignant tale of a blind French girl and a young German soldier during World War II, whose lives intertwine in the chaos and devastation of the war.",
+  "'The Book Thief' follows Liesel Meminger, a young girl in Nazi Germany who steals books to escape the harsh realities of her world, while learning the transformative power of words.",
+  "'The Pillars of the Earth' is set in 12th-century England, chronicling the construction of a cathedral in the fictional town of Kingsbridge, with vivid depictions of love, betrayal, and ambition.",
+  "'Wolf Hall' explores the life of Thomas Cromwell, an influential figure in the court of King Henry VIII, as he navigates treachery, political intrigue, and his own moral compass in a turbulent era.",
+  "'The Other Boleyn Girl' unveils the life of Mary Boleyn, King Henry VIII's mistress, and her sister Anne, who ultimately becomes queen in a dramatic saga of ambition, love, and betrayal.",
+  "'Outlander' follows Claire Randall, a married WWII nurse who mysteriously travels back in time to 18th-century Scotland, where she becomes embroiled in political conflict and a passionate love story.",
+  "'Memoirs of a Geisha' chronicles the life of a young Japanese girl who rises from humble beginnings to become one of the most celebrated geishas in Kyoto, facing immense challenges along the way.",
+  "'The Guernsey Literary and Potato Peel Pie Society' tells the story of Juliet Ashton, a writer who forms a deep connection with the members of a literary society on the island of Guernsey during World War II.",
+  "'A Gentleman in Moscow' follows Count Alexander Rostov, a Russian aristocrat sentenced to house arrest in a Moscow hotel, as he learns to adapt to his new life while witnessing the political and social upheavals of his time.",
+  "'Pachinko' is a multi-generational saga about a Korean family in Japan, spanning decades, as they struggle with issues of identity, racism, and survival in the face of adversity.",
+  "'The Alice Network' intertwines the stories of two women—one a British spy in World War I and the other a young American searching for her cousin in post-WWII France—in a thrilling tale of courage and resilience.",
+  "'The Paris Library' delves into the lives of a group of librarians at the American Library in Paris during World War II, and their role in providing books and resistance against the Nazi occupation.",
+  "'The Rose Code' tells the gripping story of three women working at Bletchley Park during WWII, cracking codes while also facing personal and emotional turmoil as the war intensifies.",
+  "'The Tattooist of Auschwitz' is based on the true story of Lale Sokolov, a Jewish man who falls in love with a fellow prisoner at Auschwitz while being forced to tattoo fellow detainees.",
+  "'The Huntress' follows three women during and after World War II: a Nazi hunter, a Russian soldier, and a young German woman with a dark secret, as they navigate their intertwined destinies.",
+  "'The Light Between Oceans' tells the heartbreaking tale of a lighthouse keeper and his wife who make a life-altering decision to raise a baby found on a remote island, with devastating consequences.",
+  "'The Shadow of the Wind' is a literary thriller set in post-World War II Barcelona, following a young boy who uncovers the mystery behind a forgotten book and its mysterious author.",
+  "'The Tea Girl of Hummingbird Lane' follows Li-yan, a young Akha girl from a remote mountain village in China, as she embarks on a journey of self-discovery, love, and loss amidst the shifting tides of modern China.",
+  "'The Island of Sea Women' is set on the Korean island of Jeju, following the friendship between two women who become haenyeo (female divers), navigating historical and personal struggles that span generations."
+];
+
+
+books.forEach((book, index) => {
+  book.addEventListener("click", () => {
+    const img = book.querySelector("img").src;
+    const title = book.querySelector(".book-title").textContent;
+    const author = authors[index] || "Unknown Author";
+    const description = descriptions[index] || "No description available.";
+
+    console.log("Opening modal for book:", title);
+
+    modalImg.src = img;
+    modalTitle.textContent = title;
+    modalAuthor.textContent = `by ${author}`;
+    modalDescription.textContent = description;
+
+    modal.style.display = "flex";
+  });
+});
+
+closeBtn.onclick = () => {
+  modal.style.display = "none";
+};
+
+window.onclick = function (event) {
+  if (event.target === modal) {
+    modal.style.display = "none";
+  }
+};
+</script>
+
+</body>
+</html>

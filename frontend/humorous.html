@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Popular Humorous Books</title>
+  <style>
+body {
+  font-family: 'Georgia', serif;
+  margin: 0;
+  padding: 0;
+  background: #fff6e6; /* warm light background */
+}
+
+header {
+  background: linear-gradient(90deg, #fdd835, #ff7043); /* cheerful yellow to coral */
+  color: #333; /* darker text for better contrast */
+  padding: 1.8em 1em;
+  text-align: center;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+font-family: 'Candara';
+}
+
+h1 {
+  margin: 0;
+  font-size: 2.4em;
+  letter-spacing: 1px;
+  font-family: 'Candara';
+}
+
+.book-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 20px;
+  padding: 40px 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.book {
+  background-color: #fffaf3;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  text-align: center;
+  padding: 10px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+}
+
+.book:hover {
+  transform: scale(1.08);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.book img {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+  border-radius: 6px;
+  transition: transform 0.3s ease;
+}
+
+.book-title {
+  margin-top: 10px;
+  font-size: 14px;
+  font-weight: bold;
+  color: #3a2f27;
+}
+
+.bottom-nav {
+  text-align: center;
+  margin: 30px 0;
+}
+
+.home-btn {
+  display: inline-block;
+  padding: 14px 30px;
+  background: linear-gradient(90deg, #ffb74d, #f06292); /* warm playful gradient */
+  color: #fffaf3;
+  border: none;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: bold;
+  text-align: center;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.home-btn:hover {
+  background: linear-gradient(90deg, #ffd54f, #f48fb1); /* lighter on hover */
+  transform: scale(1.08);
+}
+    /* Modal Styles */
+    .modal {
+      display: none; /* Ensure it's hidden initially */
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.7); /* Dark background for modal */
+      z-index: 9999; /* Ensure it's on top */
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-content {
+      display: flex;
+      background-color: white;
+      margin: 5% auto;
+      padding: 20px;
+      border-radius: 12px;
+      width: 90%;
+      max-width: 800px; /* Increased width for better layout */
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+      position: relative;
+    }
+
+    .modal-image {
+      flex: 1;
+      margin-right: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-image img {
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+    }
+
+    .modal-info {
+      flex: 2;
+      color: #333;
+    }
+
+    .modal-title {
+      font-size: 24px;
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+
+    .modal-author {
+      font-size: 18px;
+      color: #666;
+      margin-bottom: 16px;
+    }
+
+    .modal-description {
+      font-size: 16px;
+      color: #444;
+      line-height: 1.6;
+      margin-top: 10px;
+    }
+
+    .close {
+      position: absolute;
+      top: 12px;
+      right: 18px;
+      font-size: 24px;
+      color: #333;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Popular Humorous Books</h1>
+  </header>
+  <div class="book-grid">
+    <div class="book"><img src="https://m.media-amazon.com/images/I/71OPafHmyQL.jpg"><div class="book-title">The Hitchhiker’s Guide to the Galaxy – Douglas Adams</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/71Ym0vDDWsL._AC_UF1000,1000_QL80_.jpg"><div class="book-title">Catch-22 – Joseph Heller</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/91N70DSRlVL._UF1000,1000_QL80_.jpg"><div class="book-title">Good Omens – Neil Gaiman & Terry Pratchett</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/712n+hhjX3L._AC_UF1000,1000_QL80_.jpg"><div class="book-title">The Princess Bride – William Goldman</div></div>
+    <div class="book"><img src="https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1562554946i/310612.jpg"><div class="book-title">A Confederacy of Dunces – John Kennedy Toole</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/81Mg+BtxUzL.jpg"><div class="book-title">Me Talk Pretty One Day – David Sedaris</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/81wOflATS3L.jpg"><div class="book-title">Bossypants – Tina Fey</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/71DsHN46D6L._AC_UF1000,1000_QL80_.jpg"><div class="book-title">Hyperbole and a Half – Allie Brosh</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/81ZuBRJDCzL._UF1000,1000_QL80_.jpg"><div class="book-title">Born a Crime – Trevor Noah</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/71gb4JjP4cL._AC_UF1000,1000_QL80_.jpg"><div class="book-title">A Walk in the Woods – Bill Bryson</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/71-x7qbKmCL.jpg"><div class="book-title">The Rosie Project – Graeme Simsion</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/615TxMvsliL._AC_UF1000,1000_QL80_DpWeblab_.jpg"><div class="book-title">Carry On, Jeeves – P.G. Wodehouse</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/81B7GboVD0L._AC_UF1000,1000_QL80_.jpg"><div class="book-title">The Life and Times of the Thunderbolt Kid – Bill Bryson</div></div>
+    <div class="book"><img src="https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1703312483i/7745.jpg"><div class="book-title">Fear and Loathing in Las Vegas – Hunter S. Thompson</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/91FZpMnobmL._UF1000,1000_QL80_.jpg"><div class="book-title">The Eyre Affair – Jasper Fforde</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/91XEhrmhXxL._AC_UF1000,1000_QL80_.jpg"><div class="book-title">Cold Comfort Farm – Stella Gibbons</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/61Il447iyJL._AC_UF1000,1000_QL80_.jpg"><div class="book-title">Right Ho, Jeeves – P.G. Wodehouse</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/817PsMmRMgL._AC_UF1000,1000_QL80_.jpg"><div class="book-title">Wyrd Sisters – Terry Pratchett</div></div>
+    <div class="book"><img src="https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1547552824i/1044355.jpg"><div class="book-title">When You Are Engulfed in Flames – David Sedaris</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/91Dv514gffL._AC_UF1000,1000_QL80_.jpg"><div class="book-title">Notes from a Small Island – Bill Bryson</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/51DMAGDQMML._AC_UF1000,1000_QL80_.jpg"><div class="book-title">I'm a Stranger Here Myself – Bill Bryson</div></div>
+    <div class="book"><img src="https://img.perlego.com/book-covers/1209365/9781416562733.jpg"><div class="book-title">The White Tiger – Aravind Adiga</div></div>
+    <div class="book"><img src="https://upload.wikimedia.org/wikipedia/en/6/6d/StraightMan.jpg"><div class="book-title">Straight Man – Richard Russo</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/61Nc0i31m2L._AC_UF1000,1000_QL80_.jpg"><div class="book-title">The Satsuma Complex – Bob Mortimer</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/81BTALmMbxL.jpg"><div class="book-title">The Seven Moons of Maali Almeida – Shehan Karunatilaka</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/71Pecu1YSvL._AC_UF1000,1000_QL80_.jpg"><div class="book-title">The Gashlycrumb Tinies – Edward Gorey</div></div>
+    <div class="book"><img src="https://upload.wikimedia.org/wikipedia/en/5/5b/Jitterbug_Perfume.jpg"><div class="book-title">Jitterbug Perfume – Tom Robbins</div></div>
+    <div class="book"><img src="https://rukminim1.flixcart.com/image/300/300/xif0q/book/x/d/i/the-prophet-and-the-idiot-original-imagmg366nvewq27.jpeg"><div class="book-title">The Prophet and the Idiot – Jonas Jonasson</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/719ZO5uTsFL.jpg"><div class="book-title">The Hundred-Year-Old Man Who Climbed Out of the Window and Disappeared – Jonas Jonasson</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/81V7512iD4L._AC_UF1000,1000_QL80_.jpg"><div class="book-title">The Ministry of Time – Kaliane Bradley</div></div>
+  </div>
+<div class="bottom-nav">
+  <a href="home.html" class="home-btn">Go to Home</a>
+</div>
+ <div id="bookModal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <div class="modal-image">
+        <img id="modalImg" src="" alt="Book Cover" />
+      </div>
+      <div class="modal-info">
+        <div class="modal-title" id="modalTitle">Book Title</div>
+        <div class="modal-author" id="modalAuthor">Author Name</div>
+        <div class="modal-description" id="modalDescription">Book Description...</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const modal = document.getElementById("bookModal");
+    const modalImg = document.getElementById("modalImg");
+    const modalTitle = document.getElementById("modalTitle");
+const modalAuthor = document.getElementById("modalAuthor");
+const modalDescription = document.getElementById("modalDescription");
+const closeBtn = document.querySelector(".close");
+const books = document.querySelectorAll(".book");
+const authors = [
+  "Douglas Adams", "Joseph Heller", "Neil Gaiman & Terry Pratchett", "William Goldman",
+  "John Kennedy Toole", "David Sedaris", "Tina Fey", "Allie Brosh", "Trevor Noah",
+  "Bill Bryson", "Graeme Simsion", "P.G. Wodehouse", "Bill Bryson", "Hunter S. Thompson",
+  "Jasper Fforde", "Stella Gibbons", "P.G. Wodehouse", "Terry Pratchett", "David Sedaris",
+  "Bill Bryson", "Bill Bryson", "Aravind Adiga", "Richard Russo", "Bob Mortimer",
+  "Shehan Karunatilaka", "Edward Gorey", "Tom Robbins", "Jonas Jonasson", "Jonas Jonasson",
+  "Kaliane Bradley"
+];
+
+const descriptions = [
+  "The Hitchhiker's Guide to the Galaxy is a comic science fiction novel by Douglas Adams, following Arthur Dent's adventures through space after Earth's destruction. Its wit and absurdity made it a beloved classic.",
+  "Catch-22 by Joseph Heller is a darkly satirical novel set during World War II. It explores the absurdity of war through the experiences of Captain Yossarian, who is caught in a paradoxical rule that prevents him from escaping danger.",
+  "Good Omens, written by Neil Gaiman and Terry Pratchett, is a humorous fantasy about an angel and a demon teaming up to prevent the apocalypse. Their quirky journey is full of satire, wit, and delightful absurdities.",
+  "The Princess Bride by William Goldman is a fairy tale adventure that blends romance, action, and wit. It follows the quest to rescue Princess Buttercup from an unwanted marriage, guided by a diverse group of memorable characters.",
+  "A Confederacy of Dunces by John Kennedy Toole is a comedic novel about Ignatius J. Reilly, a highly eccentric and lazy man in New Orleans. The book explores his chaotic interactions with society, and its sharp humor has made it a cult classic.",
+  "Me Talk Pretty One Day by David Sedaris is a collection of humorous essays that explore the author’s quirky experiences, from learning French to his eccentric family. Sedaris’s wit and sharp observations are the book's highlights.",
+  "Bossypants by Tina Fey is a memoir that combines humor with insights on her career, life, and the entertainment industry. Fey’s sharp wit and self-deprecating humor make this a hilarious and insightful read.",
+  "Hyperbole and a Half by Allie Brosh is a graphic memoir that blends humor with poignant stories about her life, mental health struggles, and the absurdities of growing up. Her unique drawing style adds to the charm of the book.",
+  "Born a Crime by Trevor Noah is a memoir about the comedian's life growing up in apartheid South Africa. His storytelling blends humor and heartache, offering a powerful perspective on race and identity.",
+  "A Walk in the Woods by Bill Bryson is a humorous account of his journey along the Appalachian Trail. Bryson blends adventure with historical and natural observations, providing both entertainment and education.",
+  "The Rosie Project by Graeme Simsion is a romantic comedy about Don Tillman, a brilliant but socially awkward professor who designs a scientific survey to find a wife. His quest leads to surprising developments and heartfelt moments.",
+  "Carry On, Jeeves by P.G. Wodehouse is a collection of short stories featuring Jeeves, the intelligent and unflappable valet, and his bumbling employer, Bertie Wooster. Wodehouse’s lighthearted humor and witty dialogue make it a timeless classic.",
+  "The Life and Times of the Thunderbolt Kid by Bill Bryson is a nostalgic and humorous memoir about Bryson's childhood in 1950s America. Through his unique storytelling, he reflects on the era with wit and insight.",
+  "Fear and Loathing in Las Vegas by Hunter S. Thompson is a gonzo journalism classic that follows the author’s wild, drug-fueled journey through Las Vegas in search of the American Dream. Its chaotic narrative reflects the absurdity of the time.",
+  "The Eyre Affair by Jasper Fforde is a fantasy novel set in an alternate reality where literature is of utmost importance. The protagonist, Thursday Next, is a literary detective tasked with solving a mystery within the world of classic literature.",
+  "Cold Comfort Farm by Stella Gibbons is a satirical novel about Flora Poste, a young woman who moves in with her eccentric relatives on a rural farm. It humorously critiques both rural life and literary conventions.",
+  "Right Ho, Jeeves by P.G. Wodehouse is another installment in the Jeeves and Wooster series. Bertie Wooster's chaotic life is once again saved by his quick-witted valet, Jeeves, in a series of humorous misunderstandings and misadventures.",
+  "Wyrd Sisters by Terry Pratchett is the sixth book in the Discworld series, a parody of Shakespearean drama. It follows three witches as they attempt to prevent the murder of a king and ensure that justice is served in a fantastical world.",
+  "When You Are Engulfed in Flames by David Sedaris is a collection of essays that explore Sedaris’s personal experiences with humor and poignancy, from his time in Japan to his battles with life’s absurdities.",
+  "Notes from a Small Island by Bill Bryson is a humorous travelogue about Bryson’s journey through the UK. His observations on British culture, the people, and the landscapes are sharp, insightful, and entertaining.",
+  "I'm a Stranger Here Myself by Bill Bryson is a collection of essays about the author’s return to America after living abroad. His humorous take on the quirks of American culture highlights his deep affection and confusion about his home country.",
+  "The White Tiger by Aravind Adiga is a dark, gripping novel about Balram Halwai, a poor Indian driver who rises to wealth through crime. It offers a biting critique of India's class system and explores themes of corruption and survival.",
+  "Straight Man by Richard Russo is a comic novel about Hank Devereaux, a department chair at a small college who is facing a mid-life crisis. His dry humor and insights into academic life make the book both funny and introspective.",
+  "The Satsuma Complex by Bob Mortimer is a comic novel featuring a hapless protagonist who becomes embroiled in a series of absurd events involving a missing woman, a mysterious neighbor, and a tangled web of misunderstandings.",
+  "The Seven Moons of Maali Almeida by Shehan Karunatilaka is a Sri Lankan novel about Maali Almeida, a war photographer who finds himself dead and trapped in the afterlife. The story blends dark humor with a poignant exploration of identity and memory.",
+  "The Gashlycrumb Tinies by Edward Gorey is a darkly whimsical alphabet book where each letter introduces a child who meets an untimely and comical death. The illustrations and morbid humor have made it a cult classic.",
+  "Jitterbug Perfume by Tom Robbins is a surreal novel that blends fantasy and philosophy. It follows the lives of several characters, including a perfume maker and an immortal woman, exploring themes of immortality, desire, and the nature of life itself.",
+  "The Prophet and the Idiot by Jonas Jonasson is a satirical novel that explores the unlikely friendship between an elderly man and a young woman in a small town. It’s a humorous exploration of life’s absurdities and the value of unexpected connections.",
+  "The Hundred-Year-Old Man Who Climbed Out of the Window and Disappeared by Jonas Jonasson is a comedic adventure about an old man who escapes his nursing home and embarks on a wild journey, revisiting the most important events of the 20th century.",
+  "The Ministry of Time by Kaliane Bradley is a time-travel novel that follows a government organization tasked with protecting the timeline from changes. As they travel through history, they must deal with the complexities and dangers of altering the past."
+];
+
+books.forEach((book, index) => {
+  book.addEventListener("click", () => {
+    const img = book.querySelector("img").src;
+    const title = book.querySelector(".book-title").textContent;
+    const author = authors[index] || "Unknown Author";
+    const description = descriptions[index] || "No description available.";
+
+    console.log("Opening modal for book:", title);
+
+    modalImg.src = img;
+    modalTitle.textContent = title;
+    modalAuthor.textContent = `by ${author}`;
+    modalDescription.textContent = description;
+
+    modal.style.display = "flex";
+  });
+});
+
+closeBtn.onclick = () => {
+  modal.style.display = "none";
+};
+
+window.onclick = function (event) {
+  if (event.target === modal) {
+    modal.style.display = "none";
+  }
+};
+</script>
+
+</body>
+</html>

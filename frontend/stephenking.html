@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Stephen King's Top Collection</title>
+  <style>
+    body {
+      font-family: 'Georgia', serif;
+      margin: 0;
+      padding: 0;
+      background: #f9f5ec;
+      color: #2e2e2e;
+    }
+
+    header {
+      background: linear-gradient(90deg, #c3a9ff, #e7e0f5);
+      color: #2b2b2b;
+      padding: 1.8em 1em;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+font-family: 'Candara';
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 2.3em;
+      letter-spacing: 1px;
+      text-shadow: 1px 1px 1px rgba(255, 255, 255, 0.6);
+font-family: 'Candara';
+    }
+
+    .book-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 20px;
+      padding: 40px 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .book {
+      background-color: #ffffff;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+      overflow: hidden;
+      text-align: center;
+      padding: 10px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+    }
+
+    .book:hover {
+      transform: scale(1.06);
+      box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .book img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      border-radius: 6px;
+      border: 2px solid #a89ac5;
+      transition: transform 0.3s ease;
+    }
+
+    .book-title {
+      margin-top: 10px;
+      font-size: 14px;
+      font-weight: bold;
+      color: #3d3d3d;
+    }
+
+    .bottom-nav {
+      text-align: center;
+      margin: 40px 0 60px 0;
+    }
+
+    .home-btn {
+      display: inline-block;
+      padding: 14px 30px;
+      background-color: #a89ac5;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      text-decoration: none;
+      font-weight: bold;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(191, 162, 112, 0.3);
+      transition: background-color 0.3s ease, transform 0.2s ease;
+    }
+
+    .home-btn:hover {
+      background-color: #927ebd;
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Stephen King's Top Collection</h1>
+  </header>
+  <div class="book-grid">
+    <!-- Each title corresponds to an original image -->
+    <div class="book"><img src="https://m.media-amazon.com/images/I/91U7HNa2NQL._AC_UF1000,1000_QL80_.jpg" alt=""><div class="book-title">The Shining</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/81Oth+TV0dL._AC_UF1000,1000_QL80_.jpg" alt=""><div class="book-title">Pet Sematary</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/81SVJuNeq8L._AC_UF1000,1000_QL80_.jpg" alt=""><div class="book-title">Carrie</div></div>
+    <div class="book"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Misery_%281987%29_front_cover%2C_first_edition.jpg/960px-Misery_%281987%29_front_cover%2C_first_edition.jpg" alt=""><div class="book-title">Misery</div></div>
+    <div class="book"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/The_Stand_%281978%29_front_cover%2C_first_edition.png/640px-The_Stand_%281978%29_front_cover%2C_first_edition.png" alt=""><div class="book-title">The Stand</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/717e5mrJz+L.jpg" alt=""><div class="book-title">11/22/63</div></div>
+    <div class="book"><img src="https://www.crossword.in/cdn/shop/products/hachette-uk-books-default-title-salem-s-lot-reissue-paperback-king-stephen-40359515848921.jpg?v=1743841600" alt=""><div class="book-title">Salem’s Lot</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/71At7VPGc6L._AC_UF1000,1000_QL80_.jpg" alt=""><div class="book-title">Doctor Sleep</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/718U1yEhYtL._AC_UF1000,1000_QL80_.jpg" alt=""><div class="book-title">The Gunslinger</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/61xbdgZK7eL._AC_UF1000,1000_QL80_.jpg" alt=""><div class="book-title">The Drawing of the Three</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/615nPOtcVPL._AC_UF1000,1000_QL80_.jpg" alt=""><div class="book-title">The Waste Lands</div></div>
+    <div class="book"><img src="https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1327946510i/5096.jpg" alt=""><div class="book-title">Wizard and Glass</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/61t3y2XcghL._AC_UF1000,1000_QL80_.jpg" alt=""><div class="book-title">Wolves of the Calla</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/91DiDsO2cXL._AC_UF1000,1000_QL80_.jpg" alt=""><div class="book-title">Song of Susannah</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/91MKIiIviBL._AC_UF1000,1000_QL80_.jpg" alt=""><div class="book-title">The Dark Tower</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/916MK-zSdgL._AC_UF1000,1000_QL80_.jpg" alt=""><div class="book-title">The Outsider</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/81giJpSEPhL._AC_UF1000,1000_QL80_.jpg" alt=""><div class="book-title">Billy Summers</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/81PaljyJOKL._AC_UF1000,1000_QL80_.jpg" alt=""><div class="book-title">Revival</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/81-4-J-6eoL.jpg" alt=""><div class="book-title">Firestarter</div></div>
+    <div class="book"><img src="https://prodimage.images-bn.com/pimages/9781668075784_p0_v6_s1200x630.jpg" alt=""><div class="book-title">Christine</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/81+OzuuErmL._UF1000,1000_QL80_.jpg" alt=""><div class="book-title">The Dead Zone</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/91F3no0-YLL._AC_UF1000,1000_QL80_.jpg" alt=""><div class="book-title">Insomnia</div></div>
+    <div class="book"><img src="https://upload.wikimedia.org/wikipedia/en/e/ed/DoloresClaiborneNovel.jpg" alt=""><div class="book-title">Dolores Claiborne</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/71mS+8kCTUL._AC_UF1000,1000_QL80_.jpg" alt=""><div class="book-title">Gerald’s Game</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/711oeCF0nKL._AC_UF1000,1000_QL80_.jpg" alt=""><div class="book-title">Bag of Bones</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/71hIKUiJjLL._AC_UF1000,1000_QL80_.jpg" alt=""><div class="book-title">Duma Key</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/81R5k0cR5uL._UF1000,1000_QL80_.jpg" alt=""><div class="book-title">Lisey’s Story</div></div>
+    <div class="book"><img src="https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1549241208i/43798285.jpg" alt=""><div class="book-title">The Institute</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/91Kk49IWRmL._AC_UF1000,1000_QL80_.jpg" alt=""><div class="book-title">If It Bleeds</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/816RwljDucL._UF1000,1000_QL80_.jpg" alt=""><div class="book-title">Mr. Mercedes</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/81-0XApG2TL._AC_UF1000,1000_QL80_.jpg" alt=""><div class="book-title">Finders Keepers</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/81tmS-0DIdL.jpg" alt=""><div class="book-title">End of Watch</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/91rlLRr1+IL._AC_UF1000,1000_QL80_.jpg" alt=""><div class="book-title">The Colorado Kid</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/81cW2xNlv8L._AC_UF1000,1000_QL80_.jpg" alt=""><div class="book-title">The Long Walk</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/811cUzLWLaL._AC_UF1000,1000_QL80_.jpg" alt=""><div class="book-title">The Running Man</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/71Rbqe7JHHL._UF1000,1000_QL80_.jpg" alt=""><div class="book-title">Thinner</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/81Wktcwg6EL._UF1000,1000_QL80_.jpg" alt=""><div class="book-title">The Talisman</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/61B9R+tPYyL.jpg" alt=""><div class="book-title">Night Shift</div></div>
+  </div>
+  <div class="bottom-nav">
+    <a href="home.html" class="home-btn">Go to Home</a>
+  </div>
+</body>
+</html>
+
+
+

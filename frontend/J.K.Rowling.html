@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>J.K. Rowling's Top Collection</title>
+  <style>
+       body {
+      font-family: 'Georgia', serif;
+      margin: 0;
+      padding: 0;
+      background: #f9f5ec;
+      color: #2e2e2e;
+    }
+
+    header {
+      background: linear-gradient(90deg, #c3a9ff, #e7e0f5);
+      color: #2b2b2b;
+      padding: 1.8em 1em;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+font-family: 'Candara';
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 2.3em;
+      letter-spacing: 1px;
+      text-shadow: 1px 1px 1px rgba(255, 255, 255, 0.6);
+font-family: 'Candara';
+    }
+
+    .book-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 20px;
+      padding: 40px 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .book {
+      background-color: #ffffff;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+      overflow: hidden;
+      text-align: center;
+      padding: 10px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+    }
+
+    .book:hover {
+      transform: scale(1.06);
+      box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .book img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      border-radius: 6px;
+      border: 2px solid #a89ac5;
+      transition: transform 0.3s ease;
+    }
+
+    .book-title {
+      margin-top: 10px;
+      font-size: 14px;
+      font-weight: bold;
+      color: #3d3d3d;
+    }
+
+    .bottom-nav {
+      text-align: center;
+      margin: 40px 0 60px 0;
+    }
+
+    .home-btn {
+      display: inline-block;
+      padding: 14px 30px;
+      background-color: #a89ac5;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      text-decoration: none;
+      font-weight: bold;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(191, 162, 112, 0.3);
+      transition: background-color 0.3s ease, transform 0.2s ease;
+    }
+
+    .home-btn:hover {
+      background-color: #927ebd;
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>J.K. Rowling's Top Collection</h1>
+  </header>
+  <div class="book-grid">
+    <div class="book"><img src="https://m.media-amazon.com/images/I/81q77Q39nEL.jpg" alt=""><div class="book-title">Harry Potter and the Philosopher’s Stone</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/818umIdoruL.jpg" alt=""><div class="book-title">Harry Potter and the Chamber of Secrets</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/81NQA1BDlnL.jpg" alt=""><div class="book-title">Harry Potter and the Prisoner of Azkaban</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/81zeKRGCPpL.jpg" alt=""><div class="book-title">Harry Potter and the Goblet of Fire</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/81Budsu1XBL.jpg" alt=""><div class="book-title">Harry Potter and the Order of the Phoenix</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/81DN1723hUL._AC_UF1000,1000_QL80_.jpg" alt=""><div class="book-title">Harry Potter and the Half-Blood Prince</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/81aCMT1zKtL.jpg" alt=""><div class="book-title">Harry Potter and the Deathly Hallows</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/81ee3phaBNL._AC_UF1000,1000_QL80_.jpg" alt=""><div class="book-title">Fantastic Beasts and Where to Find Them</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/81w7pP9j1XL.jpg" alt=""><div class="book-title">Quidditch Through the Ages</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/91y4WBMAE4L.jpg" alt=""><div class="book-title">The Tales of Beedle the Bard</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/91C1AKPmipL.jpg" alt=""><div class="book-title">Harry Potter and the Cursed Child</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/916Vo1r+F8L.jpg" alt=""><div class="book-title">Fantastic Beasts: The Crimes of Grindelwald</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/91pLCuVUmdL.jpg" alt=""><div class="book-title">Fantastic Beasts: The Secrets of Dumbledore</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/71joZzjLECL.jpg" alt=""><div class="book-title">The Casual Vacancy</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/81YR4Re5ayL.jpg" alt=""><div class="book-title">The Ickabog</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/91TUM-wLxIS._UF1000,1000_QL80_.jpg" alt=""><div class="book-title">The Christmas Pig</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/71es98gGruL._AC_UF1000,1000_QL80_.jpg" alt=""><div class="book-title">The Silkworm</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/91oP5YvootL.jpg" alt=""><div class="book-title">Career of Evil</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/91qWWm0iVML.jpg" alt=""><div class="book-title">Lethal White</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/A1CtId7Aw5L.jpg" alt=""><div class="book-title">Troubled Blood</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/91Vxaiuc0PL._AC_UF1000,1000_QL80_.jpg" alt=""><div class="book-title">The Ink Black Heart</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/817PEmbF19L._AC_UF1000,1000_QL80_.jpg" alt=""><div class="book-title">The Running Grave</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/81spZuDo4qL._AC_UF1000,1000_QL80_.jpg" alt=""><div class="book-title">Very Good Lives</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/91RZU1SLVGL._UF1000,1000_QL80_.jpg" alt=""><div class="book-title">Short Stories from Hogwarts of Power, Politics and Pesky Poltergeists</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/91lRjsGmUPL._UF1000,1000_QL80_.jpg" alt=""><div class="book-title">Short Stories from Hogwarts of Heroism, Hardship and Dangerous Hobbies</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/91ivskzue+L._UF1000,1000_QL80_.jpg" alt=""><div class="book-title">Hogwarts: An Incomplete and Unreliable Guide</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/91uQ3LunCQL.jpg" alt=""><div class="book-title">Harry Potter: A History of Magic</div></div>
+  </div>
+  <div class="bottom-nav">
+    <a href="home.html" class="home-btn">Go to Home</a>
+  </div>
+</body>
+</html>
+

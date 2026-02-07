@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>BookWorm</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* Basic styling */
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #e0e0e0; /* Alice Blue */
+            color: #333; /* Dark text for readability */
+            margin: 0;
+            padding: 20;
+            text-align: center;
+   font-family:'Candara';
+        }
+
+        header {
+         background: linear-gradient(90deg, #2c5aa0, #86b8eb);
+            color: black; /* White text for contrast */
+            padding: 40px;
+            font-size: 24px;
+            font-family: 'Garamond';
+        }
+
+        h1 {
+            margin: 0;
+        }
+
+        .container {
+            padding: 150px;
+            background-color:#ffffff; /* White background for the main container */
+            border-radius: 10px; /* Rounded corners */
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1); /* Soft shadow */
+        }
+
+        .hero {
+            margin-bottom: 20px;
+        }
+
+        .hero img {
+            width: 70%;
+            height: auto;
+            border-radius: 10px;
+        }
+
+         .button {
+            background-color: #4ba1f2; /* Dark Orange */
+            color: white;
+            padding: 12px 24px;
+            font-size: 18px;
+            border: 2px solid black;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2); /* Add shadow */
+            transition: background-color 0.3s, transform 0.2s; /* Smooth transition */
+        }
+
+
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #ffffff;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            width: 60%;
+            margin-left: auto;
+            margin-right: auto;
+            display: none;
+        }
+
+        .recommendations, .trending-books {
+            margin-top: 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); /* Responsive grid */
+            grid-gap: 20px;
+            padding: 15px;
+            background-color: #fff;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            width: 80%;
+            margin-left: auto;
+            margin-right: auto;
+            display: none;
+        }
+
+        .book-card {
+            padding: 20px;
+            background-color: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .book-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+        }
+
+        .book-card img {
+            max-width: 150px;
+            height: auto;
+            margin-bottom: 10px;
+            border-radius: 5px;
+        }
+
+        .book-actions {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            display: flex;
+            gap: 5px;
+        }
+
+        .action-button {
+            background-color: #2c5aa0;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: background-color 0.3s;
+        }
+
+        .action-button:hover {
+            background-color: #1a3a6b;
+        }
+
+        .my-list-button {
+            background-color: #4ba1f2;
+            color: white;
+            padding: 12px 24px;
+            font-size: 18px;
+            border: 2px solid black;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 20px auto;
+            display: block;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+            transition: background-color 0.3s, transform 0.2s;
+        }
+
+        .my-list-button:hover {
+            background-color: #3a8ad9;
+            transform: translateY(-2px);
+        }
+
+        .my-list-container {
+            display: none;
+            margin-top: 20px;
+            padding: 20px;
+            background-color: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .my-list-container.show {
+            display: block;
+        }
+
+        .footer-section {
+            margin: 20px 0;
+            padding: 20px;
+            background: linear-gradient(90deg, #2c5aa0, #86b8eb);
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            width: 80%;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Loading Spinner */
+        #loadingSpinner {
+            display: none;
+            margin: 20px auto;
+        }
+
+        #loadingSpinner img {
+            width: 50px;
+            height: 50px;
+        }
+
+        /* Modal for Book Details */
+        .modal {
+            display: none; /* Hidden by default */
+            position: fixed; /* Stay in place */
+            z-index: 1; /* Sit on top */
+            left: 0;
+            top: 0;
+            width: 100%; /* Full width */
+            height: 100%; /* Full height */
+            overflow: auto; /* Enable scroll if needed */
+            background-color: rgb(0,0,0); /* Fallback color */
+            background-color: rgba(0,0,0,0.4); /* Black w/ opacity */
+            padding-top: 60px;
+        }
+
+        .modal-content {
+            background-color: #fefefe;
+            margin: 5% auto; /* 15% from the top and centered */
+            padding: 20px;
+            border: 1px solid #888;
+            width: 80%; /* Could be more or less, depending on screen size */
+        }
+
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .close:hover,
+        .close:focus {
+            color: black;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero img {
+                width: 100%; /* Full width on smaller screens */
+                height: auto; /* Maintain aspect ratio */
+            }
+
+            .result, .recommendations, .trending-books {
+                width: 90%; /* Adjust width for smaller screens */
+            }
+        }
+.image-row {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr); /* 6 equal columns */
+      gap: 10px; /* spacing between images */
+      padding: 20px;
+    }
+
+    .image-row img {
+      width: 100%;
+      height: auto;
+border: 2px solid black;
+      border-radius: 8px; /* optional: for rounded corners */
+    }
+.image-row1 {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr); /* 6 equal columns */
+      gap: 10px; /* spacing between images */
+      padding: 20px;
+    }
+
+    .image-row1 img {
+      width: 100%;
+      height: auto;
+      border-radius: 8px; /* optional: for rounded corners */
+    }
+.image-row1 div p {
+    margin-top: 8px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+        /* User Profile Styles */
+        .user-profile {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .profile-button {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .profile-dropdown {
+            display: none;
+            position: absolute;
+            right: 0;
+            top: 100%;
+            background-color: white;
+            min-width: 300px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            padding: 20px;
+            z-index: 1;
+        }
+
+        .profile-dropdown.show {
+            display: block;
+        }
+
+        .profile-info {
+            margin-bottom: 20px;
+        }
+
+        .profile-info p {
+            margin: 8px 0;
+            color: #333;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .profile-info strong {
+            color: #2c5aa0;
+            font-weight: 600;
+        }
+
+        .profile-section {
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .profile-section:last-child {
+            border-bottom: none;
+        }
+
+        .profile-section h3 {
+            color: #2c5aa0;
+            margin: 0 0 10px 0;
+            font-size: 16px;
+        }
+
+        .logout-button {
+            background-color: #ff4444;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            width: 100%;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+
+        .logout-button:hover {
+            background-color: #cc0000;
+        }
+
+        /* User Details Section */
+        .user-details-section {
+            background: linear-gradient(90deg, #2c5aa0, #86b8eb);
+            color: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .user-details-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .user-detail-item {
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 8px;
+            backdrop-filter: blur(5px);
+        }
+
+        .user-detail-item h3 {
+            margin: 0 0 10px 0;
+            font-size: 16px;
+            color: #fff;
+            opacity: 0.9;
+        }
+
+        .user-detail-item p {
+            margin: 0;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .welcome-message {
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 24px;
+            font-weight: 600;
+        }
+
+        /* User Profile Modal */
+        .profile-modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            overflow-y: auto;
+        }
+
+        .profile-modal-content {
+            background-color: #fefefe;
+            margin: 5% auto;
+            padding: 30px;
+            border-radius: 15px;
+            width: 80%;
+            max-width: 800px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+            position: relative;
+        }
+
+        .profile-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #eee;
+        }
+
+        .profile-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background-color: #2c5aa0;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            margin-right: 20px;
+        }
+
+        .profile-info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .info-section {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .info-section h3 {
+            color: #2c5aa0;
+            margin-bottom: 15px;
+            font-size: 18px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+        }
+
+        .info-item {
+            margin-bottom: 15px;
+        }
+
+        .info-item label {
+            display: block;
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+
+        .info-item p {
+            margin: 0;
+            font-size: 16px;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .close-profile {
+            position: absolute;
+            right: 20px;
+            top: 20px;
+            font-size: 28px;
+            font-weight: bold;
+            color: #aaa;
+            cursor: pointer;
+        }
+
+        .close-profile:hover {
+            color: #333;
+        }
+
+        .profile-actions {
+            margin-top: 30px;
+            text-align: right;
+        }
+
+        .edit-profile-btn {
+            background-color: #2c5aa0;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s;
+        }
+
+        .edit-profile-btn:hover {
+            background-color: #1a3a6b;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="user-profile">
+            <button class="profile-button" id="profileButton">
+                <span id="userName">Loading...</span>
+                <span>▼</span>
+            </button>
+            <div class="profile-dropdown" id="profileDropdown">
+                <div class="profile-info">
+                    <div class="profile-section">
+                        <h3>Account Information</h3>
+                        <p><strong>Username:</strong> <span id="dropdownUsername"></span></p>
+                        <p><strong>Email:</strong> <span id="dropdownEmail"></span></p>
+                        <p><strong>Account Created:</strong> <span id="accountCreated"></span></p>
+                    </div>
+                    
+                    <div class="profile-section">
+                        <h3>Personal Information</h3>
+                        <p><strong>Full Name:</strong> <span id="dropdownName"></span></p>
+                        <p><strong>Date of Birth:</strong> <span id="userDOB"></span></p>
+                        <p><strong>Gender:</strong> <span id="userGender"></span></p>
+                    </div>
+                    
+                    <div class="profile-section">
+                        <h3>Reading Preferences</h3>
+                        <p><strong>Favorite Genres:</strong> <span id="userGenres"></span></p>
+                        <p><strong>Reading Level:</strong> <span id="userReadingLevel"></span></p>
+                        <p><strong>Preferred Language:</strong> <span id="userLanguage"></span></p>
+                    </div>
+                    
+                    <div class="profile-section">
+                        <h3>Account Status</h3>
+                        <p><strong>Last Login:</strong> <span id="lastLogin"></span></p>
+                        <p><strong>Account Type:</strong> <span id="accountType"></span></p>
+                        <p><strong>Email Verified:</strong> <span id="emailVerified"></span></p>
+                    </div>
+                </div>
+                <button class="logout-button" id="logoutButton">Logout</button>
+            </div>
+        </div>
+        <h1>Hello Bookieeee :)</h1>
+        <h1>Welcome to Bookworm</h1>
+    </header>
+
+    <!-- User Details Section -->
+    <div class="user-details-section">
+        <div class="welcome-message" id="welcomeMessage">Welcome back, <span id="welcomeName"></span>!</div>
+        <div class="user-details-grid">
+            <div class="user-detail-item">
+                <h3>Reading Level</h3>
+                <p id="displayReadingLevel">Loading...</p>
+            </div>
+            <div class="user-detail-item">
+                <h3>Favorite Genres</h3>
+                <p id="displayGenres">Loading...</p>
+            </div>
+            <div class="user-detail-item">
+                <h3>Preferred Language</h3>
+                <p id="displayLanguage">Loading...</p>
+            </div>
+            <div class="user-detail-item">
+                <h3>Account Status</h3>
+                <p id="displayAccountStatus">Loading...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container">
+<h2>What would you like to read?</h2>
+<div class="image-row">
+<a href="motivational.html">
+  <img src="https://img.freepik.com/free-photo/motivation-typography-crumble-font_53876-104952.jpg" style=height:137px; alt="Image 1"></a>
+<a href="happy.html">
+  <img src="https://img.freepik.com/free-vector/doodle-lettering-happy-vectorcalligraphy_53876-172731.jpg" style=height:137px; alt="Image 2"></a>
+<a href="fantasy.html">
+  <img src="https://previews.123rf.com/images/enterline/enterline1707/enterline170700235/82357957-the-word-fantasy-concept-and-theme-painted-in-black-ink-on-a-watercolor-wash-background.jpg" style=height:137px; alt="Image 3"></a>
+  <a href="historical.html"><img src="https://previews.123rf.com/images/enterline/enterline1601/enterline160100955/50837198-the-word-history-written-in-dirty-vintage-letterpress-type-on-a-aged-wooden-background.jpg" style=height:137px; alt="Image 4"></a>
+<a href="biography.html">
+  <img src="https://i.ytimg.com/vi/hhEjsfjpsGM/maxresdefault.jpg" style=height:137px; alt="Image 5"></a>
+<a href="romantic.html">
+  <img src="https://www.shutterstock.com/shutterstock/photos/62233207/display_1500/stock-photo-red-neon-sign-of-the-word-romantic-on-a-black-background-62233207.jpg" style=height:137px;  alt="Image 6"></a>
+</div>
+<div class="image-row">
+ <a href="thriller.html"> <img src="https://media.istockphoto.com/id/1280911789/vector/scary-lettering-thriller-on-a-light-background.jpg?s=612x612&w=0&k=20&c=oxca16nvbql_pTRlJcbU-JcxQ8_uoRjlEj4aMzMlAqE=" style=height:137px; alt="Image 7"></a>
+  <a href="spiritual.html"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSaCj5CkJT8HhSGOVyGVdUDka_o4Ile1IIWFw&s" style=height:137px; alt="Image 8"></a>
+  <a href="humorous.html"><img src="https://img.atom.com/story_images/visual_images/humour-100.jpg?class=show" style=height:137px; alt="Image 9"></a>
+  <a href="sad.html"><img src="https://st2.depositphotos.com/2927537/8972/i/450/depositphotos_89729092-stock-photo-autumn-rain-concept.jpg" style=height:137px; alt="Image 10"></a>
+<a href="mystery.html">
+  <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQSmP1sSwtMR9Jo3F_hUt5EcV_9YAcOGis9Gg&s" style=height:137px; alt="Image 11"></a>
+<a href="autobiography.html">
+  <img src="https://thumbs.dreamstime.com/b/autobiography-typography-word-cloud-create-text-autobiography-typography-word-cloud-create-text-205676901.jpg" style=height:137px;  alt="Image 12"></a>
+</div>
+<div class="image-row">
+<a href="adventure.html">
+  <img src="https://previews.123rf.com/images/rawpixel/rawpixel1703/rawpixel170313966/73588656-adventure-word-on-nature-background-with-trees.jpg" style=height:137px; alt="Image 13"></a>
+<a href="horror.html">
+  <img src="https://thumbs.dreamstime.com/b/horror-text-word-bloody-splattered-font-40498314.jpg" style=height:137px; alt="Image 14"></a>
+</div>
+<hr></hr>
+<!-- Replace this entire section in your original code -->
+
+<h2>OR ELSE</h2>
+<h2>Choose by Author</h2>
+<div class="image-row1">
+  <div style="text-align:center">
+<a href="stephenking.html">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT3fb3iGJcoPlNPwlSUOAXyDvTBKjle1VXELA&s" style="height:170px;" alt="Image 1"></a>
+    <p>Stephen king</p>
+  </div>
+  <div style="text-align:center">
+<a href="WilliamShakespeare.html">
+    <img src="https://hips.hearstapps.com/hmg-prod/images/william-shakespeare-194895-1-402.jpg" style="height:170px;" alt="Image 2"></a>
+    <p>William Shakespeare</p>
+  </div>
+  <div style="text-align:center">
+<a href="J.K.Rowling.html">
+    <img src="https://hips.hearstapps.com/hmg-prod/images/gettyimages-1061157246.jpg?crop=1xw:1.0xh;center,top&resize=640:*" style="height:170px;" alt="Image 3"></a>
+    <p>J.K. Rowling</p>
+  </div>
+  <div style="text-align:center">
+<a href="JRRTolkien.html">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTUz4lpuQEmvCiYLTl9a0DgOSaZITWGQES-tg&s" style="height:170px;" alt="Image 4"></a>
+    <p>JRR Tolkien</p>
+  </div>
+  <div style="text-align:center">
+<a href="LeoTolstoy.html">
+    <img src="https://hips.hearstapps.com/hmg-prod/images/leo-tolstoy.jpg" style="height:170px;" alt="Image 5"></a>
+    <p>Leo Tolstoy</p>
+  </div>
+  <div style="text-align:center">
+<a href="AgathaChristie.html">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/c/cf/Agatha_Christie.png" style="height:170px;" alt="Image 6"></a>
+    <p>Agatha Christie</p>
+  </div>
+  <div style="text-align:center">
+<a href="CharlesDickens.html">
+    <img src="https://hips.hearstapps.com/hmg-prod/images/english-novelist-charles-dickens-news-photo-1695141740.jpg" style="height:170px;" alt="Image 7"></a>
+    <p>Charles Dickens</p>
+  </div>
+</div>
+<div class="image-row1">
+  <div style="text-align:center">
+<a href="FyodorDostoevsky.html">
+    <img src="https://www.thoughtco.com/thmb/m1OBwm7kZ3wx6GKKOJubQLtOrzw=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/GettyImages-961442608-68a9f6aaa0ef455890f2a95b4357941c.jpg" style="height:170px;" alt="Image 8"></a>
+    <p>Fyodor Dostoevsky</p>
+  </div>
+  <div style="text-align:center">
+<a href="EdgarAllanPoe.html">
+    <img src="https://cdn.britannica.com/52/76652-050-F4A6B093/Edgar-Allan-Poe.jpg" style="height:170px;" alt="Image 9"></a>
+    <p>Edgar Allan Poe</p>
+  </div>
+  <div style="text-align:center">
+<a href="ErnestMillerHemingway.html">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS4-NY9pZJVy8Xi99AhsTi8MgkxNQQSLBguGw&s" style="height:170px;" alt="Image 10"></a>
+    <p>Ernest Miller Hemingway</p>
+  </div>
+  <div style="text-align:center">
+<a href="FranzKafka.html">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRzPVytbnU0HkItWMryUsdXBJjrssrTS9V7eg&s" style="height:170px;" alt="Image 11"></a>
+    <p>Franz Kafka</p>
+  </div>
+  <div style="text-align:center">
+<a href="GeorgeOrwell.html">
+    <img src="https://m.media-amazon.com/images/M/MV5BYWUxN2Q1OTItOTYxMS00ZThmLWI4Y2MtZWQ3MDI3NDlmMTYzXkEyXkFqcGc@._V1_.jpg" style="height:170px;" alt="Image 12"></a>
+    <p>George Orwell</p>
+  </div>
+  <div style="text-align:center">
+<a href="JaneAusten.html">
+    <img src="https://cdn.britannica.com/71/215371-138-9B7E88C6/Top-questions-answers-Jane-Austen.jpg?w=800&h=450&c=crop" style="height:170px;" alt="Image 13"></a>
+    <p>Jane Austen </p>
+  </div>
+  <div style="text-align:center">
+<a href="DameMaryBarbaraHamiltonCartland.html">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS9cgwRYtADuwdAPdvb4oRqGchi9-RCzHbZ8w&s" style="height:170px;" alt="Image 14"></a>
+    <p>Dame Mary Barbara Hamilton Cartland</p>
+  </div>
+</div>
+
+<hr></hr>
+        <h2>Explore Trending Book Recommendations</h2>
+
+        <!-- Loading Spinner -->
+        <div id="loadingSpinner">
+            <p>Loading recommendations...</p>
+            <img src="https://i.imgur.com/llF5y5g.gif" alt="Loading...">
+        </div>
+
+        <!-- My List Button -->
+        <button class="my-list-button" id="myListButton">My Reading List</button>
+        
+        <!-- My List Container -->
+        <div class="my-list-container" id="myListContainer">
+            <h2>My Reading List</h2>
+            <div id="myListContent"></div>
+        </div>
+
+        <!-- Recommendations Section -->
+        <div id="recommendations" class="recommendations"></div>
+
+        <!-- Modal for Book Details -->
+        <div id="bookModal" class="modal">
+            <div class="modal-content">
+                <span class="close" onclick="closeModal()">&times;</span>
+                <h2 id="bookTitle"></h2>
+                <p id="bookAuthor"></p>
+                <p id="bookDescription"></p>
+                <img id="bookImage" src="" alt="Book Cover" style="max-width: 100%; border-radius: 5px;">
+            </div>
+        </div>
+
+        <!-- User Profile Modal -->
+        <div id="profileModal" class="profile-modal">
+            <div class="profile-modal-content">
+                <span class="close-profile" onclick="closeProfileModal()">&times;</span>
+                <div class="profile-header">
+                    <div class="profile-avatar" id="profileAvatar">
+                        <!-- Initials will be added here -->
+                    </div>
+                    <div>
+                        <h2 id="profileFullName">Loading...</h2>
+                        <p id="profileUsername">@username</p>
+                    </div>
+                </div>
+                
+                <div class="profile-info-grid">
+                    <div class="info-section">
+                        <h3>Personal Information</h3>
+                        <div class="info-item">
+                            <label>Full Name</label>
+                            <p id="modalFullName">Loading...</p>
+                        </div>
+                        <div class="info-item">
+                            <label>Date of Birth</label>
+                            <p id="modalDOB">Loading...</p>
+                        </div>
+                        <div class="info-item">
+                            <label>Gender</label>
+                            <p id="modalGender">Loading...</p>
+                        </div>
+                        <div class="info-item">
+                            <label>Email</label>
+                            <p id="modalEmail">Loading...</p>
+                        </div>
+                    </div>
+
+                    <div class="info-section">
+                        <h3>Reading Preferences</h3>
+                        <div class="info-item">
+                            <label>Favorite Genres</label>
+                            <p id="modalGenres">Loading...</p>
+                        </div>
+                        <div class="info-item">
+                            <label>Reading Level</label>
+                            <p id="modalReadingLevel">Loading...</p>
+                        </div>
+                        <div class="info-item">
+                            <label>Preferred Language</label>
+                            <p id="modalLanguage">Loading...</p>
+                        </div>
+                    </div>
+
+                    <div class="info-section">
+                        <h3>Account Information</h3>
+                        <div class="info-item">
+                            <label>Username</label>
+                            <p id="modalUsername">Loading...</p>
+                        </div>
+                        <div class="info-item">
+                            <label>Account Created</label>
+                            <p id="modalAccountCreated">Loading...</p>
+                        </div>
+                        <div class="info-item">
+                            <label>Last Login</label>
+                            <p id="modalLastLogin">Loading...</p>
+                        </div>
+                        <div class="info-item">
+                            <label>Account Status</label>
+                            <p id="modalAccountStatus">Loading...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="profile-actions">
+                    <button class="edit-profile-btn" onclick="editProfile()">Edit Profile</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Navigation Buttons -->
+        <div class="footer-section">
+            <button class="button" onclick="window.location.href='about.html'">About Us</button>
+            <button class="button" onclick="window.location.href='contact.html'">Contact Us</button>
+            <button class="button" onclick="window.location.href='help.html'">Help</button>
+            <button class="button" onclick="window.location.href='reviews.html'">Reviews</button>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        // Check if user is logged in
+        const token = localStorage.getItem('token');
+        const user = JSON.parse(localStorage.getItem('user'));
+
+        if (!token || !user) {
+            window.location.href = 'login.html';
+        }
+
+        // Update user information in the header and details section
+        document.getElementById('userName').textContent = user.username;
+        document.getElementById('welcomeName').textContent = user.firstName || user.username;
+        
+        // Update profile dropdown information
+        document.getElementById('dropdownUsername').textContent = user.username;
+        document.getElementById('dropdownEmail').textContent = user.email || 'Not provided';
+        document.getElementById('dropdownName').textContent = `${user.firstName || ''} ${user.lastName || ''}`.trim() || 'Not provided';
+        document.getElementById('userDOB').textContent = user.dateOfBirth || 'Not provided';
+        document.getElementById('userGender').textContent = user.gender || 'Not provided';
+        document.getElementById('userGenres').textContent = user.favoriteGenres ? user.favoriteGenres.join(', ') : 'Not specified';
+        document.getElementById('userReadingLevel').textContent = user.readingLevel || 'Not specified';
+        document.getElementById('userLanguage').textContent = user.preferredLanguage || 'Not specified';
+        document.getElementById('accountCreated').textContent = user.createdAt ? new Date(user.createdAt).toLocaleDateString() : 'Not available';
+        document.getElementById('lastLogin').textContent = user.lastLogin ? new Date(user.lastLogin).toLocaleString() : 'Not available';
+        document.getElementById('accountType').textContent = user.accountType || 'Standard';
+        document.getElementById('emailVerified').textContent = user.emailVerified ? 'Yes' : 'No';
+
+        // Update user details section
+        document.getElementById('displayReadingLevel').textContent = user.readingLevel || 'Not specified';
+        document.getElementById('displayGenres').textContent = user.favoriteGenres ? user.favoriteGenres.join(', ') : 'Not specified';
+        document.getElementById('displayLanguage').textContent = user.preferredLanguage || 'Not specified';
+        document.getElementById('displayAccountStatus').textContent = user.emailVerified ? 'Verified' : 'Not Verified';
+
+        // Toggle profile dropdown
+        document.getElementById('profileButton').addEventListener('click', () => {
+            document.getElementById('profileDropdown').classList.toggle('show');
+        });
+
+        // Close dropdown when clicking outside
+        window.addEventListener('click', (e) => {
+            if (!e.target.matches('.profile-button')) {
+                const dropdown = document.getElementById('profileDropdown');
+                if (dropdown.classList.contains('show')) {
+                    dropdown.classList.remove('show');
+                }
+            }
+        });
+
+        // Logout functionality
+        document.getElementById('logoutButton').addEventListener('click', () => {
+            localStorage.removeItem('token');
+            localStorage.removeItem('user');
+            window.location.href = 'login.html';
+        });
+
+        // Fetch and display additional user details
+        async function fetchUserDetails() {
+            try {
+                const response = await fetch('http://localhost:3000/api/profile', {
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    }
+                });
+
+                if (response.ok) {
+                    const userDetails = await response.json();
+                    // Update any additional user details here
+                    console.log('User details:', userDetails);
+                    
+                    // Update the UI with any additional details from the API
+                    if (userDetails.lastLogin) {
+                        document.getElementById('lastLogin').textContent = new Date(userDetails.lastLogin).toLocaleString();
+                    }
+                    if (userDetails.accountType) {
+                        document.getElementById('accountType').textContent = userDetails.accountType;
+                    }
+                    if (userDetails.emailVerified !== undefined) {
+                        document.getElementById('emailVerified').textContent = userDetails.emailVerified ? 'Yes' : 'No';
+                        document.getElementById('displayAccountStatus').textContent = userDetails.emailVerified ? 'Verified' : 'Not Verified';
+                    }
+                }
+            } catch (error) {
+                console.error('Error fetching user details:', error);
+            }
+        }
+
+        // Call the function when the page loads
+        fetchUserDetails();
+
+        // Function to fetch book recommendations from an API
+        function fetchBookRecommendations() {
+            document.getElementById('loadingSpinner').style.display = 'block';
+            fetch(`https://openlibrary.org/search.json?q=fiction&limit=50`)
+                .then(response => response.json())
+                .then(data => {
+                    document.getElementById('loadingSpinner').style.display = 'none';
+                    const books = data.docs;
+                    const bookList = document.getElementById('recommendations');
+                    bookList.innerHTML = '';
+
+                    if (books.length === 0) {
+                        bookList.innerHTML = '<p>No books found. Please try a different query.</p>';
+                        bookList.style.display = 'block';
+                        return;
+                    }
+
+                    books.forEach(book => {
+                        const bookCard = document.createElement('div');
+                        bookCard.className = 'book-card';
+
+                        const bookTitle = book.title;
+                        const bookAuthor = book.author_name ? book.author_name[0] : 'Unknown Author';
+                        const bookCover = book.cover_i ? `https://covers.openlibrary.org/b/id/${book.cover_i}-L.jpg` : '';
+
+                        bookCard.innerHTML = `
+                            <img src="${bookCover}" alt="${bookTitle}">
+                            <p>${bookTitle}</p>
+                        `;
+
+                        bookCard.addEventListener('click', function() {
+                            showBookDetails(book);
+                        });
+
+                        bookList.appendChild(bookCard);
+                    });
+                    bookList.style.display = 'grid';
+                })
+                .catch(error => {
+                    document.getElementById('loadingSpinner').style.display = 'none';
+                    console.error('Error fetching book data:', error);
+                });
+        }
+
+        // Function to show detailed book information in a modal
+        function showBookDetails(book) {
+            document.getElementById('bookTitle').textContent = book.title;
+            document.getElementById('bookAuthor').textContent = `Author: ${book.author_name ? book.author_name[0] : 'Unknown Author'}`;
+            document.getElementById('bookImage').src = book.cover_i ? `https://covers.openlibrary.org/b/id/${book.cover_i}-L.jpg` : '';
+
+            document.getElementById('bookModal').style.display = 'block';
+        }
+
+        // Function to close the modal
+        function closeModal() {
+            document.getElementById('bookModal').style.display = 'none';
+        }
+
+        // Fetch book recommendations on page load
+        window.onload = fetchBookRecommendations;
+
+        // Function to show user profile modal
+        function showProfileModal() {
+            const modal = document.getElementById('profileModal');
+            modal.style.display = 'block';
+            updateProfileModal();
+        }
+
+        // Function to close profile modal
+        function closeProfileModal() {
+            document.getElementById('profileModal').style.display = 'none';
+        }
+
+        // Function to update profile modal with user information
+        function updateProfileModal() {
+            const user = JSON.parse(localStorage.getItem('user'));
+            if (!user) return;
+
+            // Set avatar initials
+            const initials = (user.firstName ? user.firstName[0] : '') + (user.lastName ? user.lastName[0] : '');
+            document.getElementById('profileAvatar').textContent = initials || user.username[0].toUpperCase();
+
+            // Update personal information
+            document.getElementById('profileFullName').textContent = `${user.firstName || ''} ${user.lastName || ''}`.trim() || user.username;
+            document.getElementById('profileUsername').textContent = `@${user.username}`;
+            document.getElementById('modalFullName').textContent = `${user.firstName || ''} ${user.lastName || ''}`.trim() || 'Not provided';
+            document.getElementById('modalDOB').textContent = user.dateOfBirth || 'Not provided';
+            document.getElementById('modalGender').textContent = user.gender || 'Not provided';
+            document.getElementById('modalEmail').textContent = user.email || 'Not provided';
+
+            // Update reading preferences
+            document.getElementById('modalGenres').textContent = user.favoriteGenres ? user.favoriteGenres.join(', ') : 'Not specified';
+            document.getElementById('modalReadingLevel').textContent = user.readingLevel || 'Not specified';
+            document.getElementById('modalLanguage').textContent = user.preferredLanguage || 'Not specified';
+
+            // Update account information
+            document.getElementById('modalUsername').textContent = user.username;
+            document.getElementById('modalAccountCreated').textContent = user.createdAt ? new Date(user.createdAt).toLocaleDateString() : 'Not available';
+            document.getElementById('modalLastLogin').textContent = user.lastLogin ? new Date(user.lastLogin).toLocaleString() : 'Not available';
+            document.getElementById('modalAccountStatus').textContent = user.emailVerified ? 'Verified' : 'Not Verified';
+        }
+
+        // Function to handle profile editing
+        function editProfile() {
+            // Add your profile editing logic here
+            alert('Profile editing feature coming soon!');
+        }
+
+        // Add click event to profile button
+        document.getElementById('profileButton').addEventListener('click', showProfileModal);
+
+        // Close modal when clicking outside
+        window.addEventListener('click', function(event) {
+            const modal = document.getElementById('profileModal');
+            if (event.target === modal) {
+                closeProfileModal();
+            }
+        });
+    </script>
+</body>
+</html>

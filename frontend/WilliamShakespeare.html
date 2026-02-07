@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>William Shakespeare's Top Collection</title>
+  <style>
+    body {
+      font-family: 'Georgia', serif;
+      margin: 0;
+      padding: 0;
+      background: #f9f5ec;
+      color: #2e2e2e;
+    }
+
+    header {
+      background: linear-gradient(90deg, #c3a9ff, #e7e0f5);
+      color: #2b2b2b;
+      padding: 1.8em 1em;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+font-family: 'Candara';
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 2.3em;
+      letter-spacing: 1px;
+      text-shadow: 1px 1px 1px rgba(255, 255, 255, 0.6);
+font-family: 'Candara';
+    }
+
+    .book-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 20px;
+      padding: 40px 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .book {
+      background-color: #ffffff;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+      overflow: hidden;
+      text-align: center;
+      padding: 10px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+    }
+
+    .book:hover {
+      transform: scale(1.06);
+      box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .book img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      border-radius: 6px;
+      border: 2px solid #a89ac5;
+      transition: transform 0.3s ease;
+    }
+
+    .book-title {
+      margin-top: 10px;
+      font-size: 14px;
+      font-weight: bold;
+      color: #3d3d3d;
+    }
+
+    .bottom-nav {
+      text-align: center;
+      margin: 40px 0 60px 0;
+    }
+
+    .home-btn {
+      display: inline-block;
+      padding: 14px 30px;
+      background-color: #a89ac5;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      text-decoration: none;
+      font-weight: bold;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(191, 162, 112, 0.3);
+      transition: background-color 0.3s ease, transform 0.2s ease;
+    }
+
+    .home-btn:hover {
+      background-color: #927ebd;
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>William Shakespeare's Top Collection</h1>
+  </header>
+  <div class="book-grid">
+    <div class="book"><img src="https://rukminim2.flixcart.com/image/850/1000/l0wrafk0/book/i/q/m/hamlet-original-imagch8azer4ggkq.jpeg?q=90&crop=false" alt=""><div class="book-title">Hamlet</div></div>
+    <div class="book"><img src="https://rukminim2.flixcart.com/image/850/1000/xif0q/book/8/g/n/macbeth-original-imah2f6yunkfrbjq.jpeg?q=20&crop=false" alt=""><div class="book-title">Macbeth</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/71if8BnWzmL._AC_UF350,350_QL50_.jpg" alt=""><div class="book-title">Othello</div></div>
+    <div class="book"><img src="https://idealbookdepot.com/wp-content/uploads/2020/09/41HbXZrCY1L._SX332_BO1204203200_.jpg" alt=""><div class="book-title">King Lear</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/61LQf6GWT4L._AC_UF1000,1000_QL80_.jpg" alt=""><div class="book-title">Romeo and Juliet</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/81uRYzv9UsL._AC_UF1000,1000_QL80_.jpg" alt=""><div class="book-title">Julius Caesar</div></div>
+    <div class="book"><img src="https://rekhtabooks.com/cdn/shop/products/1111007644486-_1_7b05c66d-8bba-452e-9b14-d7a1e8b938c0.jpg?v=1680032709" alt=""><div class="book-title">Antony and Cleopatra</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/612RpxAFMHL._AC_UF1000,1000_QL80_.jpg" alt=""><div class="book-title">Timon of Athens</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/816goFG16HL._UF1000,1000_QL80_.jpg" alt=""><div class="book-title">Coriolanus</div></div>
+    <div class="book"><img src="https://rukminim2.flixcart.com/image/850/1000/l1tmf0w0/book/n/k/d/titus-andronicus-original-imagdb6zhutdgffm.jpeg?q=90&crop=false" alt=""><div class="book-title">Titus Andronicus</div></div>
+    <div class="book"><img src="https://rukminim3.flixcart.com/image/850/1000/xif0q/book/z/x/o/a-midsummer-night-s-dream-original-imagwhxdupgvkceg.jpeg?q=90&crop=false" alt=""><div class="book-title">A Midsummer Night’s Dream</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/81QEqZNqCwL._AC_UF1000,1000_QL80_.jpg" alt=""><div class="book-title">Much Ado About Nothing</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/61xB8qizo5L._AC_UF1000,1000_QL80_.jpg" alt=""><div class="book-title">Twelfth Night</div></div>
+    <div class="book"><img src="https://rukminim3.flixcart.com/image/850/1000/xif0q/book/8/z/t/as-you-like-it-shakespeare-s-play-on-love-and-romance-original-imah26jg9g7prjbg.jpeg?q=90&crop=false" alt=""><div class="book-title">As You Like It</div></div>
+    <div class="book"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT3sdDhWAjBNwPkA0ViE2gknfjDzvR4XXTqTg&s" alt=""><div class="book-title">The Merchant of Venice</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/81UwWQXCYWL._UF1000,1000_QL80_.jpg" alt=""><div class="book-title">The Taming of the Shrew</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/91RYxDNjUuL._UF1000,1000_QL80_.jpg" alt=""><div class="book-title">The Comedy of Errors</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/71gxiC+jkcL._AC_UF1000,1000_QL80_.jpg" alt=""><div class="book-title">Love’s Labour’s Lost</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/61aveDHn9kL._AC_UF1000,1000_QL80_.jpg" alt=""><div class="book-title">The Two Gentlemen of Verona</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/81JEV3BYYXL._UF1000,1000_QL80_.jpg" alt=""><div class="book-title">Measure for Measure</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/81GRSdvfx6L._AC_UF1000,1000_QL80_.jpg" alt=""><div class="book-title">Henry IV, Part 1</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/81l9XQ0IYIL._UF1000,1000_QL80_.jpg" alt=""><div class="book-title">Henry IV, Part 2</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/61lG3e-DECL._AC_UF1000,1000_QL80_.jpg" alt=""><div class="book-title">Henry V</div></div>
+    <div class="book"><img src="https://cdn.kobo.com/book-images/f8cdcf33-6d91-4aa1-8469-c6aebbd21e2d/1200/1200/False/king-richard-iii-1.jpg" alt=""><div class="book-title">Richard III</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/61xeQi7aO+L._AC_UF1000,1000_QL80_.jpg" alt=""><div class="book-title">Richard II</div></div>
+    <div class="book"><img src="https://rukminim2.flixcart.com/image/850/1000/l1whaq80/book/t/m/z/the-originals-king-henry-vi-part-1-original-imagdczdyazcazjy.jpeg?q=90&crop=false" alt=""><div class="book-title">Henry VI, Part 1</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/91NAA3UibsL._UF1000,1000_QL80_.jpg" alt=""><div class="book-title">Henry VI, Part 2</div></div>
+    <div class="book"><img src="https://cdn.kobo.com/book-images/6707f23a-5a22-466f-8c8e-70baf881bbd7/1200/1200/False/henry-vi-part-3-illustrated.jpg" alt=""><div class="book-title">Henry VI, Part 3</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/412P7H9IvnL._AC_UF1000,1000_QL80_.jpg" alt=""><div class="book-title">King John</div></div>
+  </div>
+  <div class="bottom-nav">
+    <a href="home.html" class="home-btn">Go to Home</a>
+  </div>
+</body>
+</html>

@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Popular Biographies</title>
+  <style>
+    body {
+      font-family: 'Georgia', serif;
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(to bottom, #fdf6e3, #e8dbc5);
+      background-attachment: fixed;
+      color: #2e1d0e;
+    }
+
+    header {
+      background: linear-gradient(90deg, #0d1b2a, #1d3557, #f2c57c);
+      color: #fdf6e3;
+      padding: 2em 1em;
+      text-align: center;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+      font-family: 'Candara';
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 2.8em;
+      letter-spacing: 1.2px;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.4);
+font-family: 'Candara';
+    }
+
+    .book-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 20px;
+      padding: 40px 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .book {
+      background-color: #fffaf3;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+      overflow: hidden;
+      text-align: center;
+      padding: 10px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+    }
+
+    .book:hover {
+      transform: scale(1.08);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    .book img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      border-radius: 6px;
+      transition: transform 0.3s ease;
+    }
+
+    .book-title {
+      margin-top: 10px;
+      font-size: 14px;
+      font-weight: bold;
+      color: #4b2e20;
+    }
+
+    .bottom-nav {
+      text-align: center;
+      margin: 40px 0;
+    }
+
+    .home-btn {
+      display: inline-block;
+      padding: 14px 32px;
+      background: linear-gradient(145deg, #1d3557, #f2c57c);
+      color: #fff;
+      font-family: 'Georgia', serif;
+      border: none;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: bold;
+      text-align: center;
+      box-shadow: 0 4px 20px rgba(29, 53, 87, 0.6);
+      transition: background 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .home-btn:hover {
+      background: linear-gradient(145deg, #27496d, #ffdd99);
+      transform: scale(1.1);
+      box-shadow: 0 6px 25px rgba(29, 53, 87, 0.8);
+    }
+
+    /* Modal Styles */
+    .modal {
+      display: none; /* Ensure it's hidden initially */
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.7); /* Dark background for modal */
+      z-index: 9999; /* Ensure it's on top */
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-content {
+      display: flex;
+      background-color: white;
+      margin: 5% auto;
+      padding: 20px;
+      border-radius: 12px;
+      width: 90%;
+      max-width: 800px; /* Increased width for better layout */
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+      position: relative;
+    }
+
+    .modal-image {
+      flex: 1;
+      margin-right: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-image img {
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+    }
+
+    .modal-info {
+      flex: 2;
+      color: #333;
+    }
+
+    .modal-title {
+      font-size: 24px;
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+
+    .modal-author {
+      font-size: 18px;
+      color: #666;
+      margin-bottom: 16px;
+    }
+
+    .modal-description {
+      font-size: 16px;
+      color: #444;
+      line-height: 1.6;
+      margin-top: 10px;
+    }
+
+    .close {
+      position: absolute;
+      top: 12px;
+      right: 18px;
+      font-size: 24px;
+      color: #333;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Popular Biographies</h1>
+  </header>
+  <div class="book-grid">
+    <div class="book"><img src="https://m.media-amazon.com/images/I/81NSb9Jy0HL.jpg"><div class="book-title">Steve Jobs by Walter Isaacson</div></div>
+    <div class="book"><img src="https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1560816565i/48855.jpg"><div class="book-title">The Diary of a Young Girl by Anne Frank</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/81cz661vrGL.jpg"><div class="book-title">I Know Why the Caged Bird Sings by Maya Angelou</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/8175aqxP1vL.jpg"><div class="book-title">I Am Malala by Malala Yousafzai</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/91jNtY0YjyL._UF1000,1000_QL80_.jpg"><div class="book-title">Alexander Hamilton by Ron Chernow</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/81KGjsBXQ7L.jpg"><div class="book-title">Becoming by Michelle Obama</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/71CQkG3N6UL._AC_UF1000,1000_QL80_.jpg"><div class="book-title">The Immortal Life of Henrietta Lacks by Rebecca Skloot</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/71mkjMKGxhL.jpg"><div class="book-title">A Beautiful Mind by Sylvia Nasar</div></div>
+    <div class="book"><img src="https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1649228846l/59366244.jpg"><div class="book-title">I'm Glad My Mom Died by Jennette McCurdy</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/61ls+iXEymL._AC_UF1000,1000_QL80_.jpg"><div class="book-title">Into the Wild by Jon Krakauer</div></div>
+    <div class="book"><img src="https://yesterdaysmuse.cdn.bibliopolis.com/pictures/2343354.jpg?auto=webp&v=1735329117"><div class="book-title">John Adams by David McCullough</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/81PrhDQwUvL._AC_UF1000,1000_QL80_.jpg"><div class="book-title">All the Frequent Troubles of Our Days by Rebecca Donner</div></div>
+    <div class="book"><img src="https://prodimage.images-bn.com/lf?set=key%5Bresolve.pixelRatio%5D,value%5B1%5D&set=key%5Bresolve.width%5D,value%5B300%5D&set=key%5Bresolve.height%5D,value%5B10000%5D&set=key%5Bresolve.imageFit%5D,value%5Bcontainerwidth%5D&set=key%5Bresolve.allowImageUpscaling%5D,value%5B0%5D&set=key%5Bresolve.format%5D,value%5Bwebp%5D&product=path%5B/pimages/9780593799802_p0_v3%5D&call=url%5Bfile:common/decodeProduct.chain%5D"><div class="book-title">Be Ready When the Luck Happens by Kevin Allen</div></div>
+    <div class="book"><img src="https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1403395276i/10414941.jpg"><div class="book-title">Catherine the Great by Robert K. Massie</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/71N2HZwRo3L._UF350,350_QL50_.jpg"><div class="book-title">Educated by Tara Westover</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/81KAg5fnOhL._AC_UF1000,1000_QL80_.jpg"><div class="book-title">Elon Musk by Ashlee Vance</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/91RhppAQrSL._AC_UF1000,1000_QL80_.jpg"><div class="book-title">I'll Have What She's Having by Erin Carlson</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/81GuQSEj44L.jpg"><div class="book-title">Team of Rivals – Doris Kearns Goodwin</div></div>
+    <div class="book"><img src="https://cdn.kobo.com/book-images/51e2974e-ae45-40ae-931a-7974ae0edf22/353/569/90/False/tuesdays-with-morrie.jpg"><div class="book-title">Tuesdays with Morrie by Mitch Albom</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/71qh2CXt10L._SY466_.jpg"><div class="book-title">Voice for the Voiceless by Dalai Lama</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/61gwba1pQnL.jpg"><div class="book-title">When Breath Becomes Air by Paul Kalanithi</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/61Lyb4RNvPL._AC_UF1000,1000_QL80_.jpg"><div class="book-title">Bossypants by Tina Fey</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/717336CIcWL._AC_UF1000,1000_QL80_.jpg"><div class="book-title">My Life by Bill Clinton</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/71rSk1dVkFL._AC_UF1000,1000_QL80_.jpg"><div class="book-title">Wild by Cheryl Strayed</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/71zpUEY5zrL.jpg"><div class="book-title">Einstein: His Life and Universe by Walter Isaacson</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/71O2xZ3IRvL.jpg"><div class="book-title">Churchill: A Life by Martin Gilbert</div></div>
+  </div>
+  <div class="bottom-nav">
+    <a href="home.html" class="home-btn">Go to Home</a>
+  </div>
+  <div id="bookModal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <div class="modal-image">
+        <img id="modalImg" src="" alt="Book Cover" />
+      </div>
+      <div class="modal-info">
+        <div class="modal-title" id="modalTitle">Book Title</div>
+        <div class="modal-author" id="modalAuthor">Author Name</div>
+        <div class="modal-description" id="modalDescription">Book Description...</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const modal = document.getElementById("bookModal");
+    const modalImg = document.getElementById("modalImg");
+    const modalTitle = document.getElementById("modalTitle");
+const modalAuthor = document.getElementById("modalAuthor");
+const modalDescription = document.getElementById("modalDescription");
+const closeBtn = document.querySelector(".close");
+const books = document.querySelectorAll(".book");
+const authors = [
+  "Walter Isaacson", "Anne Frank", "Maya Angelou", "Malala Yousafzai", "Ron Chernow",
+  "Michelle Obama", "Rebecca Skloot", "Sylvia Nasar", "Jennette McCurdy", "Jon Krakauer",
+  "David McCullough", "Rebecca Donner", "Kevin Allen", "Robert K. Massie", "Tara Westover",
+  "Ashlee Vance", "Erin Carlson", "Doris Kearns Goodwin", "Mitch Albom", "Dalai Lama",
+  "Paul Kalanithi", "Tina Fey", "Bill Clinton", "Cheryl Strayed", "Walter Isaacson", "Martin Gilbert"
+];
+
+const descriptions = [
+  "'Steve Jobs' is a biography of the iconic Apple co-founder, offering an in-depth look into his creative genius, business acumen, and complex personality that transformed the technology industry.",
+  "'The Diary of a Young Girl' is the poignant and powerful journal of Anne Frank, a Jewish girl who hid from the Nazis during World War II, capturing her thoughts, fears, and hopes during the Holocaust.",
+  "'I Know Why the Caged Bird Sings' is Maya Angelou's autobiographical account of her early years, dealing with racism, sexual assault, and overcoming personal trauma to emerge as a powerful voice for justice and equality.",
+  "'I Am Malala' tells the inspiring story of Malala Yousafzai, a young Pakistani girl who defied the Taliban's ban on girls' education and survived an assassination attempt, becoming a global advocate for education and women's rights.",
+  "'Alexander Hamilton' chronicles the life of the American Founding Father, focusing on his role in the Revolution, his political career, and his legacy in shaping the United States.",
+  "'Becoming' is Michelle Obama's memoir, sharing her personal journey from childhood to First Lady, discussing the challenges and triumphs she faced as she navigated her career, family life, and public role.",
+  "'The Immortal Life of Henrietta Lacks' tells the story of Henrietta Lacks, whose cancer cells were taken without her knowledge in the 1950s, leading to groundbreaking medical research that has impacted science to this day.",
+  "'A Beautiful Mind' is the story of mathematician John Nash, whose brilliant career was overshadowed by his battle with schizophrenia, showcasing his struggles and eventual triumph in the academic world.",
+  "'I'm Glad My Mom Died' is Jennette McCurdy's heartbreaking and darkly humorous memoir about growing up as a child star, grappling with the pressures of fame, and confronting her relationship with her controlling mother.",
+  "'Into the Wild' follows Christopher McCandless as he abandons his privileged life to venture into the Alaskan wilderness, exploring themes of freedom, self-discovery, and the consequences of idealism.",
+  "'John Adams' is a biography of the second U.S. president, focusing on his life, leadership during the American Revolution, and his relationship with Thomas Jefferson and his wife, Abigail.",
+  "'All the Frequent Troubles of Our Days' is a historical account of the life of Mildred Harnack, an American who became part of a German resistance group during World War II, eventually paying the price for her bravery.",
+  "'Be Ready When the Luck Happens' by Kevin Allen offers insights into how to create your own luck through intentionality, preparation, and action, both in business and in life.",
+  "'Catherine the Great' explores the life of the Russian Empress, her rise to power, political maneuverings, and her efforts to modernize Russia while navigating the challenges of her time.",
+  "'Educated' is Tara Westover's memoir of growing up in a strict, survivalist family in rural Idaho and her eventual escape through education, highlighting the power of learning to overcome adversity.",
+  "'Elon Musk' is a biography of the tech entrepreneur and innovator, exploring his journey from South Africa to becoming the driving force behind companies like Tesla and SpaceX.",
+  "'I'll Have What She's Having' is a biography of the making of the classic film *When Harry Met Sally*, highlighting the film's cultural impact and behind-the-scenes stories from its production.",
+  "'Team of Rivals' tells the story of President Abraham Lincoln's cabinet, made up of his political rivals, and how his leadership brought together a divided country during the Civil War.",
+  "'Tuesdays with Morrie' is Mitch Albom's memoir about his time spent with his former college professor, Morrie Schwartz, who shares life lessons as he faces his own battle with ALS.",
+  "'Voice for the Voiceless' by the Dalai Lama explores the importance of compassion, human rights, and the power of speaking out for those who cannot speak for themselves.",
+  "'When Breath Becomes Air' is the memoir of neurosurgeon Paul Kalanithi, reflecting on his life, his career, and his experience as a patient facing terminal cancer.",
+  "'Bossypants' is Tina Fey's humorous memoir that chronicles her rise from comedy writer to Saturday Night Live star, offering insight into her career and reflections on life as a woman in comedy.",
+  "'My Life' is Bill Clinton's autobiography, where the 42nd president of the United States reflects on his personal and political journey, detailing his time in the White House and his life after politics.",
+  "'Wild' by Cheryl Strayed recounts her solo hike along the Pacific Crest Trail, a transformative journey of self-discovery and healing after the death of her mother and a series of personal losses.",
+  "'Einstein: His Life and Universe' is Walter Isaacson's biography of Albert Einstein, detailing his scientific breakthroughs, personal life, and his impact on the 20th century.",
+  "'Churchill: A Life' is a comprehensive biography of Winston Churchill, exploring his leadership during World War II, his politics, and his role in shaping the 20th century."
+];
+
+
+
+books.forEach((book, index) => {
+  book.addEventListener("click", () => {
+    const img = book.querySelector("img").src;
+    const title = book.querySelector(".book-title").textContent;
+    const author = authors[index] || "Unknown Author";
+    const description = descriptions[index] || "No description available.";
+
+    console.log("Opening modal for book:", title);
+
+    modalImg.src = img;
+    modalTitle.textContent = title;
+    modalAuthor.textContent = `by ${author}`;
+    modalDescription.textContent = description;
+
+    modal.style.display = "flex";
+  });
+});
+
+closeBtn.onclick = () => {
+  modal.style.display = "none";
+};
+
+window.onclick = function (event) {
+  if (event.target === modal) {
+    modal.style.display = "none";
+  }
+};
+</script>
+</body>
+</html>
+

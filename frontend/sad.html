@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Popular Sad Books</title>
+  <style>
+body {
+  font-family: 'Georgia', serif;
+  margin: 0;
+  padding: 0;
+  background: #e0e0e0; /* soft grey background */
+}
+
+header {
+  background: linear-gradient(90deg, #333333, #757575); /* dark grey to lighter grey gradient */
+  color: #f1f1f1; /* light text for contrast */
+  padding: 1.8em 1em;
+  text-align: center;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+font-family: 'Candara';
+}
+
+h1 {
+  margin: 0;
+  font-size: 2.4em;
+  letter-spacing: 1px;
+  font-family: 'Candara';
+}
+
+.book-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 20px;
+  padding: 40px 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.book {
+  background-color: #f9f9f9; /* light grey background for books */
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  text-align: center;
+  padding: 10px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+}
+
+.book:hover {
+  transform: scale(1.08);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.book img {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+  border-radius: 6px;
+  transition: transform 0.3s ease;
+}
+
+.book-title {
+  margin-top: 10px;
+  font-size: 14px;
+  font-weight: bold;
+  color: #3a2f27; /* dark brown color for text */
+}
+
+.bottom-nav {
+  text-align: center;
+  margin: 30px 0;
+}
+
+.home-btn {
+  display: inline-block;
+  padding: 14px 30px;
+  background: linear-gradient(90deg, #9e9e9e, #616161); /* subtle grey gradient */
+  color: #f1f1f1;
+  border: none;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: bold;
+  text-align: center;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.home-btn:hover {
+  background: linear-gradient(90deg, #bdbdbd, #757575); /* lighter grey on hover */
+  transform: scale(1.08);
+}
+    /* Modal Styles */
+    .modal {
+      display: none; /* Ensure it's hidden initially */
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.7); /* Dark background for modal */
+      z-index: 9999; /* Ensure it's on top */
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-content {
+      display: flex;
+      background-color: white;
+      margin: 5% auto;
+      padding: 20px;
+      border-radius: 12px;
+      width: 90%;
+      max-width: 800px; /* Increased width for better layout */
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+      position: relative;
+    }
+
+    .modal-image {
+      flex: 1;
+      margin-right: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-image img {
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+    }
+
+    .modal-info {
+      flex: 2;
+      color: #333;
+    }
+
+    .modal-title {
+      font-size: 24px;
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+
+    .modal-author {
+      font-size: 18px;
+      color: #666;
+      margin-bottom: 16px;
+    }
+
+    .modal-description {
+      font-size: 16px;
+      color: #444;
+      line-height: 1.6;
+      margin-top: 10px;
+    }
+
+    .close {
+      position: absolute;
+      top: 12px;
+      right: 18px;
+      font-size: 24px;
+      color: #333;
+      cursor: pointer;
+    }
+
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Sad Books</h1>
+  </header>
+  <div class="book-grid">
+    <div class="book"><img src="https://m.media-amazon.com/images/I/71If19m2RXL._AC_UF1000,1000_QL80_.jpg"><div class="book-title">A Little Life – Hanya Yanagihara</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/914cHl9v7oL._AC_UF1000,1000_QL80_.jpg"><div class="book-title">The Book Thief – Markus Zusak</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/817tHNcyAgL.jpg"><div class="book-title">The Fault in Our Stars – John Green</div></div>
+    <div class="book"><img src="https://img.bookchor.com/images/cover/590/9780718181185.jpg"><div class="book-title">Me Before You – Jojo Moyes</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/71xXwHUrsxL.jpg"><div class="book-title">Of Mice and Men – John Steinbeck</div></div>
+    <div class="book"><img src="https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1353048590i/6334.jpg"><div class="book-title">Never Let Me Go – Kazuo Ishiguro</div></div>
+    <div class="book"><img src="https://cdn.kobo.com/book-images/32958f4a-f925-452d-a652-0b4c35e9531c/1200/1200/False/the-kite-runner-8.jpg"><div class="book-title">The Kite Runner – Khaled Hosseini</div></div>
+    <div class="book"><img src="https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1655336738i/128029.jpg"><div class="book-title">A Thousand Splendid Suns – Khaled Hosseini</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/91acCfRI6CL.jpg"><div class="book-title">Bridge to Terabithia – Katherine Paterson</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/915al-yllLL._AC_UF1000,1000_QL80_.jpg"><div class="book-title">Where the Red Fern Grows – Wilson Rawls</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/91AdLapSzKL._AC_UF1000,1000_QL80_.jpg"><div class="book-title">The Lovely Bones – Alice Sebold</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/81PvIwgOQGL.jpg"><div class="book-title">My Sister's Keeper – Jodi Picoult</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/91Gy28f5M0L.jpg"><div class="book-title">The Boy in the Striped Pajamas – John Boyne</div></div>
+    <div class="book"><img src="https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1404331702i/18460392.jpg"><div class="book-title">All the Bright Places – Jennifer Niven</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/81GNOhflA8L.jpg"><div class="book-title">They Both Die at the End – Adam Silvera</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/81wUVpREPSL._AC_UF1000,1000_QL80_.jpg"><div class="book-title">The Bell Jar – Sylvia Plath</div></div>
+    <div class="book"><img src="https://upload.wikimedia.org/wikipedia/en/e/ea/FlowersForAlgernon.jpg"><div class="book-title">Flowers for Algernon – Daniel Keyes</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/71FZ5cRenkL.jpg"><div class="book-title">The Perks of Being a Wallflower – Stephen Chbosky</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/81zqVhvbHbL.jpg"><div class="book-title">Norwegian Wood – Haruki Murakami</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/71CYhjhgzpL._AC_UF1000,1000_QL80_.jpg"><div class="book-title">Room – Emma Donoghue</div></div>
+    <div class="book"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSACeNaJPz5XWDRjbmzX1CUdQaQmq3tPgVSRA&s"><div class="book-title">Tuesdays with Morrie – Mitch Albom</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/51M7XGLQTBL.jpg"><div class="book-title">The Road – Cormac McCarthy</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/71PDZTHojIL._AC_UF1000,1000_QL80_.jpg"><div class="book-title">The Time Traveler’s Wife – Audrey Niffenegger</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/61fenin-1gL.jpg"><div class="book-title">Extremely Loud & Incredibly Close – Jonathan Safran Foer</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/81CpfGZBUkL._AC_UF1000,1000_QL80_.jpg"><div class="book-title">The Art of Racing in the Rain – Garth Stein</div></div>
+  </div>
+  <div class="bottom-nav">
+    <a href="home.html" class="home-btn">Go to Home</a>
+  </div>
+<div id="bookModal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <div class="modal-image">
+        <img id="modalImg" src="" alt="Book Cover" />
+      </div>
+      <div class="modal-info">
+        <div class="modal-title" id="modalTitle">Book Title</div>
+        <div class="modal-author" id="modalAuthor">Author Name</div>
+        <div class="modal-description" id="modalDescription">Book Description...</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const modal = document.getElementById("bookModal");
+    const modalImg = document.getElementById("modalImg");
+    const modalTitle = document.getElementById("modalTitle");
+const modalAuthor = document.getElementById("modalAuthor");
+const modalDescription = document.getElementById("modalDescription");
+const closeBtn = document.querySelector(".close");
+const books = document.querySelectorAll(".book");
+const authors = [
+    "Hanya Yanagihara", "Markus Zusak", "John Green", "Jojo Moyes", "John Steinbeck",
+    "Kazuo Ishiguro", "Khaled Hosseini", "Khaled Hosseini", "Katherine Paterson", "Wilson Rawls",
+    "Alice Sebold", "Jodi Picoult", "John Boyne", "Jennifer Niven", "Adam Silvera",
+    "Sylvia Plath", "Daniel Keyes", "Stephen Chbosky", "Haruki Murakami", "Emma Donoghue",
+    "Mitch Albom", "Cormac McCarthy", "Audrey Niffenegger", "Jonathan Safran Foer", "Garth Stein",
+    "Hanya Yanagihara", "Markus Zusak", "John Green"
+];
+
+const descriptions = [
+    "A heartbreaking story about love, friendship, and the complexities of life, this novel dives deep into human suffering and resilience.",
+    "A beautifully told story of a young girl in Nazi Germany who finds solace in books during the horrors of World War II.",
+    "A poignant tale of two teenagers who bond over their illness and try to find meaning in their short lives.",
+    "A touching love story that explores the emotional complexities of relationships and the impact of life-changing decisions.",
+    "A classic tale of friendship, dreams, and the harsh realities of the American Dream during the Great Depression.",
+    "A haunting exploration of memory, love, and identity in a dystopian future where human relationships are shaped by secrets.",
+    "The tale of an Afghan boy who experiences guilt, redemption, and the deep impact of friendship and betrayal.",
+    "A gripping story of two women in Afghanistan who form a strong bond despite the brutal realities of war and societal constraints.",
+    "A poignant story about the loss of childhood innocence and the power of imagination.",
+    "A tale of grief, love, and the bond between a young boy and his dog, set against the backdrop of a small town in America.",
+    "A heartbreaking story about loss, love, and how trauma affects relationships, especially between siblings.",
+    "A story of friendship and loss, set in the aftermath of a young girl’s tragic death.",
+    "A heart-wrenching exploration of loss, family, and the struggle of dealing with terminal illness in a young girl.",
+    "A powerful, heartbreaking tale of the Holocaust and a boy’s experience in a concentration camp.",
+    "A poignant exploration of mental health, family, and the ties that bind us in the face of adversity.",
+    "A stunning novel about identity, illness, and the ways people cope with loss and pain.",
+    "A classic coming-of-age story about a boy who struggles with depression and the harshness of growing up.",
+    "A tale about the transformative journey of a woman who has faced extreme hardship and trauma.",
+    "A deeply personal, emotional story about a woman’s journey through grief and survival after being held hostage.",
+    "A touching narrative about a man’s encounter with loss and the emotional journey of reconciling his past and present.",
+    "A complex narrative involving love, loss, and the philosophical questioning of fate and existence.",
+    "An intimate exploration of a child’s perspective on grief and the search for meaning in a world full of uncertainty.",
+    "A unique exploration of the boundaries between memory, love, and the passage of time through the relationship of two characters.",
+    "A gripping and intense journey through time and memory, as a wife and her husband navigate love and time travel.",
+    "A tale about a child’s journey through loss and how grief can make us stronger as we heal."
+];
+
+books.forEach((book, index) => {
+  book.addEventListener("click", () => {
+    const img = book.querySelector("img").src;
+    const title = book.querySelector(".book-title").textContent;
+    const author = authors[index] || "Unknown Author";
+    const description = descriptions[index] || "No description available.";
+
+    console.log("Opening modal for book:", title);
+
+    modalImg.src = img;
+    modalTitle.textContent = title;
+    modalAuthor.textContent = `by ${author}`;
+    modalDescription.textContent = description;
+
+    modal.style.display = "flex";
+  });
+});
+
+closeBtn.onclick = () => {
+  modal.style.display = "none";
+};
+
+window.onclick = function (event) {
+  if (event.target === modal) {
+    modal.style.display = "none";
+  }
+};
+</script>
+
+</body>
+</html>
+

@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Happy Books</title>
+  <style>
+    body {
+      font-family: 'Georgia', serif;
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(to bottom, #ffe8d6, #fffcf2); /* Warm pastel background */
+      background-attachment: fixed;
+      color: #2e1d0e;
+    }
+
+    header {
+      background: linear-gradient(90deg, #fcb045, #fd1d1d, #833ab4); /* Vibrant sunrise gradient */
+      color: #fffaf0;
+      padding: 2em 1em;
+      text-align: center;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+      font-family: 'Georgia', serif;
+font-family: 'Candara';
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 2.8em;
+      letter-spacing: 1.2px;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    }
+
+
+    .book-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 20px;
+      padding: 40px 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .book {
+      background-color: #fffaf3;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+      overflow: hidden;
+      text-align: center;
+      padding: 10px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+    }
+
+    .book:hover {
+      transform: scale(1.08);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    .book img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      border-radius: 6px;
+      transition: transform 0.3s ease;
+    }
+
+    .book-title {
+      margin-top: 10px;
+      font-size: 14px;
+      font-weight: bold;
+      color: #4b2e20;
+    }
+
+    .bottom-nav {
+      text-align: center;
+      margin: 40px 0;
+    }
+
+    .home-btn {
+      display: inline-block;
+      padding: 14px 32px;
+      background: linear-gradient(145deg, #ffb347, #ffcc33); /* Cheerful yellow-orange */
+      color: #4b2e20;
+      font-family: 'Georgia', serif;
+      border: none;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: bold;
+      text-align: center;
+      box-shadow: 0 4px 20px rgba(255, 183, 77, 0.6);
+      transition: background 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .home-btn:hover {
+      background: linear-gradient(145deg, #ffd700, #ffec99);
+      transform: scale(1.1);
+      box-shadow: 0 6px 25px rgba(255, 183, 77, 0.8);
+    }
+    /* Modal Styles */
+    .modal {
+      display: none; /* Ensure it's hidden initially */
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.7); /* Dark background for modal */
+      z-index: 9999; /* Ensure it's on top */
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-content {
+      display: flex;
+      background-color: white;
+      margin: 5% auto;
+      padding: 20px;
+      border-radius: 12px;
+      width: 90%;
+      max-width: 800px; /* Increased width for better layout */
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+      position: relative;
+    }
+
+    .modal-image {
+      flex: 1;
+      margin-right: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-image img {
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+    }
+
+    .modal-info {
+      flex: 2;
+      color: #333;
+    }
+
+    .modal-title {
+      font-size: 24px;
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+
+    .modal-author {
+      font-size: 18px;
+      color: #666;
+      margin-bottom: 16px;
+    }
+
+    .modal-description {
+      font-size: 16px;
+      color: #444;
+      line-height: 1.6;
+      margin-top: 10px;
+    }
+
+    .close {
+      position: absolute;
+      top: 12px;
+      right: 18px;
+      font-size: 24px;
+      color: #333;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Happy Books</h1>
+  </header>
+  <div class="book-grid">
+    <div class="book"><img src="https://m.media-amazon.com/images/I/711h15hAtiL._AC_UF1000,1000_QL80_.jpg"><div class="book-title">Less by Andrew Sean Greer</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/81MnY8Q7OLL._AC_UF1000,1000_QL80_.jpg"><div class="book-title">The House in the Cerulean Sea by T.J. Klune</div></div>
+    <div class="book"><img src="https://upload.wikimedia.org/wikipedia/en/1/1f/Where_The_Crawdads_Sing_Book_Cover.jpg"><div class="book-title">Where the Crawdads Sing by Delia Owens</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/81mveBdSLvL.jpg"><div class="book-title">Eleanor Oliphant Is Completely Fine by Gail Honeyman</div></div>
+    <div class="book"><img src="https://i.thriftbooks.com/api/imagehandler/s/47C27E1084D65B95AF59C6115F1C74CC89CCB380.jpeg"><div class="book-title">Major Pettigrew's Last Stand by Helen Forrester</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/81g2oEdeGTL.jpg"><div class="book-title">A Man Called Ove by Fredrik Backman</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/81YYa3uuaDL.jpg"><div class="book-title">The Unlikely Pilgrimage of Harold Fry by Rachel Joyce</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/819jrbS8xLL._UF1000,1000_QL80_.jpg"><div class="book-title">The Guernsey Literary and Potato Peel Pie Society by Mary Ann Shaffer</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/61AFGjvHJiL._UF1000,1000_QL80_.jpg"><div class="book-title">Summer With My Sister by Lucy Diamond</div></div>
+    <div class="book"><img src="https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1715885905i/210847437.jpg"><div class="book-title">Rewitched by Lucy Jane Wood</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/21aIuQxuNnL._AC_UF1000,1000_QL80_.jpg"><div class="book-title">Twenties Girl by Sophie Kinsella</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/81tMODYOdCL.jpg"><div class="book-title">Bridget Jones's Diary by Helen Fielding</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/71mKX08j5OL._AC_UF1000,1000_QL80_.jpg"><div class="book-title">Anne of Green Gables by L.M. Montgomery</div></div>
+    <div class="book"><img src="https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1575587325i/46221973.jpg"><div class="book-title">When We Were Vikings by Andrew David MacDonald</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/817d11l2YGL._UF1000,1000_QL80_.jpg"><div class="book-title">My Brilliant Friend by Elena Ferrante</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/717HdXTLX-L.jpg"><div class="book-title">The Art of Happiness by The Dalai Lama</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/51F1B1U11RL._AC_UF1000,1000_QL80_.jpg"><div class="book-title">Stumbling on Happiness by Daniel Gilbert</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/71JtoTRbeDL._AC_UF894,1000_QL80_.jpg"><div class="book-title">The Happiness Trap by Russ Harris</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/71QXc6TAOOL._AC_UF1000,1000_QL80_.jpg"><div class="book-title">Eat, Pray, Love by Elizabeth Gilbert</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/91GePL4NfiL._AC_UF1000,1000_QL80_.jpg"><div class="book-title">A Walk in the Woods by Bill Bryson</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/71EI2IU2mLL.jpg"><div class="book-title">Is Everyone Hanging Out Without Me? by Mindy Kaling</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/810qv+xLezL._AC_UF1000,1000_QL80_.jpg"><div class="book-title">The Boy in the Striped Pajamas by John Boyne</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/71SuaQJik5L._AC_UF1000,1000_QL80_.jpg"><div class="book-title">Where'd You Go, Bernadette by Maria Semple</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/71mbJoazlCL._AC_UF1000,1000_QL80_.jpg"><div class="book-title">Don Quixote by Miguel de Cervantes</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/81Nqplsq6LL._AC_UF1000,1000_QL80_.jpg"><div class="book-title">The Hitchhiker's Guide to the Galaxy by Douglas Adams</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/91vF8dQLyaS._AC_UF1000,1000_QL80_.jpg"><div class="book-title">World Travel by Anthony Bourdain</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/81FTBtnqyhL._AC_UF1000,1000_QL80_.jpg"><div class="book-title">The Thousand Autumns of Jacob de Zoet by David Mitchell</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/61HAE8zahLL.jpg"><div class="book-title">The Alchemist by Paulo Coelho</div></div>
+  </div>
+  <div class="bottom-nav">
+    <a href="home.html" class="home-btn">Go to Home</a>
+  </div>
+
+  <div id="bookModal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <div class="modal-image">
+        <img id="modalImg" src="" alt="Book Cover" />
+      </div>
+      <div class="modal-info">
+        <div class="modal-title" id="modalTitle">Book Title</div>
+        <div class="modal-author" id="modalAuthor">Author Name</div>
+        <div class="modal-description" id="modalDescription">Book Description...</div>
+      </div>
+    </div>
+  </div>
+
+<script>
+    const modal = document.getElementById("bookModal");
+    const modalImg = document.getElementById("modalImg");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalAuthor = document.getElementById("modalAuthor");
+    const modalDescription = document.getElementById("modalDescription");
+    const closeBtn = document.querySelector(".close");
+    const books = document.querySelectorAll(".book");
+const authors = [
+    "Andrew Sean Greer",
+    "T.J. Klune",
+    "Delia Owens",
+    "Gail Honeyman",
+    "Helen Forrester",
+    "Fredrik Backman",
+    "Rachel Joyce",
+    "Mary Ann Shaffer",
+    "Lucy Diamond",
+    "Lucy Jane Wood",
+    "Sophie Kinsella",
+    "Helen Fielding",
+    "L.M. Montgomery",
+    "Andrew David MacDonald",
+    "Elena Ferrante",
+    "The Dalai Lama",
+    "Daniel Gilbert",
+    "Russ Harris",
+    "Elizabeth Gilbert",
+    "Bill Bryson",
+    "Mindy Kaling",
+    "John Boyne",
+    "Maria Semple",
+    "Miguel de Cervantes",
+    "Douglas Adams",
+    "Anthony Bourdain",
+    "David Mitchell",
+    "Paulo Coelho"
+];
+
+const descriptions = [
+    "Less by Andrew Sean Greer follows Arthur Less, a failed novelist, as he embarks on an international adventure to avoid the wedding of his former lover. The novel explores themes of love, loss, and self-discovery with humor and poignancy, making it a heartwarming and bittersweet tale.",
+    "The House in the Cerulean Sea by T.J. Klune is a heartwarming fantasy about Linus Baker, a government worker who is sent to a mysterious orphanage. There, he meets magical children and their unconventional caretaker. The book explores love, acceptance, and the meaning of family.",
+    "Where the Crawdads Sing by Delia Owens tells the story of Kya Clark, a young girl abandoned in the swamps of North Carolina. The novel blends mystery and romance, following Kya's struggle to survive and uncover the truth about the death of a local man.",
+    "Eleanor Oliphant Is Completely Fine by Gail Honeyman follows Eleanor Oliphant, a socially awkward woman whose life is turned upside down when she starts connecting with others. The novel explores themes of loneliness, mental health, and the healing power of human connection.",
+    "Major Pettigrew's Last Stand by Helen Forrester tells the story of Major Pettigrew, a widowed retired British officer, who strikes up an unlikely friendship and romance with Mrs. Ali, a Pakistani shopkeeper. The book explores themes of love, family, and cultural differences.",
+    "A Man Called Ove by Fredrik Backman follows Ove, a grumpy old man who finds his life unexpectedly changed when new neighbors move in next door. The novel is a moving story about second chances, human connection, and the transformative power of kindness.",
+    "The Unlikely Pilgrimage of Harold Fry by Rachel Joyce follows Harold Fry, a retired man who embarks on a walk across England to visit a dying friend. Along the way, Harold discovers unexpected insights about his own life and the power of forgiveness.",
+    "The Guernsey Literary and Potato Peel Pie Society by Mary Ann Shaffer is set in post-World War II England and follows Juliet Ashton, a writer who corresponds with a group of people from the island of Guernsey. The book explores themes of friendship, love, and the aftermath of war.",
+    "Summer With My Sister by Lucy Diamond is a heartwarming novel about two sisters, Kate and Hannah, who spend a transformative summer together. As they work through their differences, the novel explores family dynamics, love, and personal growth.",
+    "Rewitched by Lucy Jane Wood follows the story of Abby, a woman who discovers that her life has been altered by magic. The novel blends romance, fantasy, and mystery as Abby navigates her new reality and comes to terms with her past.",
+    "Twenties Girl by Sophie Kinsella tells the story of Lara Lington, who is haunted by the ghost of her great-aunt Sadie. The two women embark on a wild adventure together, and the novel is a delightful exploration of love, family, and the importance of living in the moment.",
+    "Bridget Jones's Diary by Helen Fielding is the first book in the popular series about Bridget, a single woman in her 30s navigating her love life, career, and personal growth. The book is a humorous and relatable exploration of modern womanhood.",
+    "Anne of Green Gables by L.M. Montgomery follows the story of Anne Shirley, an imaginative and talkative orphan who is sent to live with two elderly siblings on Prince Edward Island. The book is a heartwarming coming-of-age story about friendship, family, and the power of imagination.",
+    "When We Were Vikings by Andrew David MacDonald follows Zelda, a young woman with a disability, as she navigates life with her overprotective brother. The novel is a poignant exploration of personal strength, love, and what it means to be heroic.",
+    "My Brilliant Friend by Elena Ferrante is the first book in the Neapolitan Novels series, following the friendship of Elena and Lila as they grow up in a poor neighborhood in Naples. The novel explores themes of love, loyalty, and the complexities of female friendship.",
+    "The Art of Happiness by The Dalai Lama is a philosophical exploration of the concept of happiness. The book combines the Dalai Lama's insights with practical advice on how to cultivate happiness, compassion, and inner peace.",
+    "Stumbling on Happiness by Daniel Gilbert explores the psychology of happiness, focusing on how humans often misjudge what will make them happy. The book offers a thought-provoking and witty look at the science of happiness and how we can improve our well-being.",
+    "The Happiness Trap by Russ Harris introduces Acceptance and Commitment Therapy (ACT), a psychological approach to overcoming stress, anxiety, and negative thoughts. The book offers practical tools to help readers live a more meaningful and fulfilled life.",
+    "Eat, Pray, Love by Elizabeth Gilbert follows the author's year-long journey of self-discovery as she travels to Italy, India, and Indonesia. The book explores themes of love, spirituality, and the search for meaning in life.",
+    "A Walk in the Woods by Bill Bryson recounts the author's attempt to hike the Appalachian Trail, offering both humorous anecdotes and serious reflections on nature, history, and personal growth. The book is a delightful mix of adventure and wit.",
+    "Is Everyone Hanging Out Without Me? by Mindy Kaling is a collection of humorous essays by the actress and comedian. The book explores Kaling's thoughts on friendship, love, and her experiences in Hollywood, all with her signature humor and wit.",
+    "The Boy in the Striped Pajamas by John Boyne is a poignant novel about an eight-year-old boy named Bruno, who befriends a Jewish boy living in a concentration camp during World War II. The book explores themes of innocence, prejudice, and the horrors of war.",
+    "Where'd You Go, Bernadette by Maria Semple tells the story of Bernadette Fox, an eccentric architect who goes missing, leaving her daughter Bee to unravel the mystery. The novel is a humorous and satirical look at family, identity, and the pressures of modern life.",
+    "Don Quixote by Miguel de Cervantes is a classic tale of an aging nobleman, Don Quixote, who becomes obsessed with the idea of chivalry and sets off on adventures with his loyal squire, Sancho Panza. The novel explores themes of idealism, madness, and reality.",
+    "The Hitchhiker's Guide to the Galaxy by Douglas Adams is a science fiction comedy that follows Arthur Dent, a man who is swept off Earth just before it's destroyed. The book explores the absurdity of life, the universe, and everything, blending wit, humor, and deep philosophical questions.",
+    "World Travel by Anthony Bourdain is a memoir and travelogue by the late chef and television personality. The book explores Bourdain's experiences traveling the world, offering insight into different cultures, cuisines, and personal reflections on life and travel.",
+    "The Thousand Autumns of Jacob de Zoet by David Mitchell is a historical novel set in 1799, following the story of Jacob de Zoet, a Dutch clerk at a trading post in Japan. The novel explores themes of love, betrayal, and the clash of cultures during the early days of European-Japanese relations.",
+    "The Alchemist by Paulo Coelho tells the story of Santiago, a young shepherd who embarks on a journey to find a hidden treasure. Along the way, he learns profound lessons about destiny, self-discovery, and the importance of following one's dreams."
+];
+
+
+books.forEach((book, index) => {
+  book.addEventListener("click", () => {
+    const img = book.querySelector("img").src;
+    const title = book.querySelector(".book-title").textContent;
+    const author = authors[index] || "Unknown Author";
+    const description = descriptions[index] || "No description available.";
+
+    console.log("Opening modal for book:", title);
+
+    modalImg.src = img;
+    modalTitle.textContent = title;
+    modalAuthor.textContent = `by ${author}`;
+    modalDescription.textContent = description;
+
+    modal.style.display = "flex";
+  });
+});
+
+closeBtn.onclick = () => {
+  modal.style.display = "none";
+};
+
+window.onclick = function (event) {
+  if (event.target === modal) {
+    modal.style.display = "none";
+  }
+};
+
+</script>
+
+</body>
+</html>
+

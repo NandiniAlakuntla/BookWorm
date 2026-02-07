@@ -1,0 +1,134 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Horror Books</title>
+  <style>
+body {
+  font-family: 'Georgia', serif;
+  margin: 0;
+  padding: 0;
+  background: #1a1b2f; /* deep, eerie midnight blue */
+}
+
+header {
+  background: linear-gradient(90deg, #2c2a4a, #3e1f47); /* shadowy indigo to haunted purple */
+  color: white;
+  padding: 1.8em 1em;
+  text-align: center;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.6);
+}
+
+
+  h1 {
+    margin: 0;
+    font-size: 2.5em;
+    letter-spacing: 1.5px;
+  }
+
+  .book-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 20px;
+    padding: 40px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .book {
+    background-color: #1e1e1e;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(255, 0, 0, 0.1);
+    overflow: hidden;
+    text-align: center;
+    padding: 10px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+  }
+
+  .book:hover {
+    transform: scale(1.06);
+    box-shadow: 0 8px 25px rgba(255, 0, 0, 0.2);
+  }
+
+  .book img {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    border-radius: 6px;
+  }
+
+  .book-title {
+    margin-top: 10px;
+    font-size: 14px;
+    font-weight: bold;
+    color: #ffdddd;
+  }
+
+  .bottom-nav {
+    text-align: center;
+    margin: 30px 0;
+  }
+.home-btn {
+  display: inline-block;
+  padding: 14px 30px;
+  background-color: #5c5470; /* haunted lavender gray */
+  color: white;
+  border: none;
+  border-radius: 5px;
+  text-decoration: none;
+  font-weight: bold;
+  text-align: center;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.home-btn:hover {
+  background-color: #76688d; /* pale lilac hover */
+  transform: scale(1.05);
+}</style>
+</head>
+<body>
+  <header>
+    <h1>Horror Books</h1>
+  </header>
+  <div class="book-grid">
+    <div class="book"><img src="https://m.media-amazon.com/images/I/61pjyMrRCSL._AC_UF1000,1000_QL80_.jpg" alt=""><div class="book-title">It by Stephen King</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/815cT8CLaKL._AC_UF1000,1000_QL80_.jpg" alt=""><div class="book-title">Pet Sematary by Stephen King</div></div>
+    <div class="book"><img src="https://rukminim2.flixcart.com/image/850/1000/l5jxt3k0/book/q/n/s/the-shining-original-imagg6phpsfjfyer.jpeg?q=90&crop=false" alt=""><div class="book-title">The Shining by Stephen King</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/71xZ1OkM36L._AC_UF1000,1000_QL80_.jpg" alt=""><div class="book-title">Hell House by Richard Matheson</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/91L57O6-luL._AC_UF1000,1000_QL80_.jpg" alt=""><div class="book-title">House of Leaves by Mark Z. Danielewski</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/612y1xDU+lL.jpg" alt=""><div class="book-title">The Exorcist by William Peter Blatty</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/81mozNKlfbL.jpg" alt=""><div class="book-title">The Haunting of Hill House by Shirley Jackson</div></div>
+    <div class="book"><img src="https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1441771752i/19581.jpg" alt=""><div class="book-title">Ghost Story by Peter Straub</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/81MH4rPoFqL._AC_UF1000,1000_QL80_.jpg" alt=""><div class="book-title">The Troop by Nick Cutter</div></div>
+    <div class="book"><img src="https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1328356391i/10239382.jpg" alt=""><div class="book-title">The Ritual by Adam Nevill</div></div>
+    <div class="book"><img src="https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1603974397i/301053.jpg" alt=""><div class="book-title">The Elementals by Michael McDowell</div></div>
+    <div class="book"><img src="https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1327893384i/943402.jpg" alt=""><div class="book-title">Let the Right One In by John Ajvide Lindqvist</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/51HW-EgbxHL._AC_UF1000,1000_QL80_.jpg" alt=""><div class="book-title">Bird Box by Josh Malerman</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/71h3Z19bBUL._AC_UF1000,1000_QL80_.jpg" alt=""><div class="book-title">The Only Good Indians by Stephen Graham Jones</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/61bpJgT3nFL.jpg" alt=""><div class="book-title">My Best Friend’s Exorcism by Grady Hendrix</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/71zNdaDX7PL._AC_UF1000,1000_QL80_.jpg" alt=""><div class="book-title">The Southern Book Club’s Guide to Slaying Vampires by Grady Hendrix</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/81Q9jM2ASmL.jpg" alt=""><div class="book-title">Mexican Gothic by Silvia Moreno-Garcia</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/918Jk1kiojL._AC_UF1000,1000_QL80_.jpg" alt=""><div class="book-title">The Fisherman by John Langan</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/81618HfHVpL._AC_UF1000,1000_QL80_.jpg" alt=""><div class="book-title">The Pallbearers Club by Paul Tremblay</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/818Nyr8v71L._UF1000,1000_QL80_.jpg" alt=""><div class="book-title">A Head Full of Ghosts by Paul Tremblay</div></div>
+    <div class="book"><img src="https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1575564155l/52581895.jpg" alt=""><div class="book-title">Survivor Song by Paul Tremblay</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/915nbmvLZjL._AC_UF1000,1000_QL80_.jpg" alt=""><div class="book-title">The Cabin at the End of the World by Paul Tremblay</div></div>
+    <div class="book"><img src="https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1628972046i/53014484.jpg" alt=""><div class="book-title">We Need to Do Something by Max Booth III</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/71n43yTJXvL._AC_UF1000,1000_QL80_.jpg" alt=""><div class="book-title">The Amityville Horror by Jay Anson</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/91rJGTZmzaL._UF1000,1000_QL80_.jpg" alt=""><div class="book-title">The Girl Next Door by Jack Ketchum</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/71HMUExMATL._AC_UF1000,1000_QL80_.jpg" alt=""><div class="book-title">Off Season by Jack Ketchum</div></div>
+    <div class="book"><img src="https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1271600351i/571283.jpg" alt=""><div class="book-title">Cold Moon Over Babylon by Michael McDowell</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/61LgTKunYFL._AC_UF1000,1000_QL80_.jpg" alt=""><div class="book-title">Harvest Home by Thomas Tryon</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/91WHigTIQGL._AC_UF1000,1000_QL80_.jpg" alt=""><div class="book-title">Something Wicked This Way Comes by Ray Bradbury</div></div>
+  </div>
+  <div class="bottom-nav">
+    <a href="home.html" class="home-btn">Go to Home</a>
+  </div>
+</body>
+</html>
+

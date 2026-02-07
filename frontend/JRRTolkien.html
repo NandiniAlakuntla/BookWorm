@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Leo Tolstoy's Top Collection</title>
+  <style>
+        body {
+      font-family: 'Georgia', serif;
+      margin: 0;
+      padding: 0;
+      background: #f9f5ec;
+      color: #2e2e2e;
+    }
+
+    header {
+      background: linear-gradient(90deg, #c3a9ff, #e7e0f5);
+      color: #2b2b2b;
+      padding: 1.8em 1em;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+font-family: 'Candara';
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 2.3em;
+      letter-spacing: 1px;
+      text-shadow: 1px 1px 1px rgba(255, 255, 255, 0.6);
+font-family: 'Candara';
+    }
+
+    .book-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 20px;
+      padding: 40px 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .book {
+      background-color: #ffffff;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+      overflow: hidden;
+      text-align: center;
+      padding: 10px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+    }
+
+    .book:hover {
+      transform: scale(1.06);
+      box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .book img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      border-radius: 6px;
+      border: 2px solid #a89ac5;
+      transition: transform 0.3s ease;
+    }
+
+    .book-title {
+      margin-top: 10px;
+      font-size: 14px;
+      font-weight: bold;
+      color: #3d3d3d;
+    }
+
+    .bottom-nav {
+      text-align: center;
+      margin: 40px 0 60px 0;
+    }
+
+    .home-btn {
+      display: inline-block;
+      padding: 14px 30px;
+      background-color: #a89ac5;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      text-decoration: none;
+      font-weight: bold;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(191, 162, 112, 0.3);
+      transition: background-color 0.3s ease, transform 0.2s ease;
+    }
+
+    .home-btn:hover {
+      background-color: #927ebd;
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Leo Tolstoy's Top Collection</h1>
+  </header>
+  <div class="book-grid">
+    <!-- Replace only titles below; images unchanged -->
+    <div class="book"><img src="https://m.media-amazon.com/images/I/81W6BFaJJWL._AC_UF1000,1000_QL80_.jpg" alt=""><div class="book-title">War and Peace</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/71O3PTUA3vL.jpg" alt=""><div class="book-title">Anna Karenina</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/71mO-kCtwxL._AC_UF1000,1000_QL80_.jpg" alt=""><div class="book-title">The Death of Ivan Ilyich</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/81xtCPHo+4L._AC_UF1000,1000_QL80_.jpg" alt=""><div class="book-title">Resurrection</div></div>
+    <div class="book"><img src="https://www.gutenberg.org/files/689/689-h/images/cover.jpg" alt=""><div class="book-title">The Kreutzer Sonata</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/61Fn1BoGJHL._AC_UF1000,1000_QL80_.jpg" alt=""><div class="book-title">Childhood</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/71ooafApS6L._AC_UF1000,1000_QL80_.jpg" alt=""><div class="book-title">Boyhood</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/91eMucoOGNL._UF1000,1000_QL80_.jpg" alt=""><div class="book-title">Youth</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/511kzXcwYFL._UF1000,1000_QL80_.jpg" alt=""><div class="book-title">The Cossacks</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/71CrjEAvWRL._UF1000,1000_QL80_.jpg" alt=""><div class="book-title">Sevastopol Sketches</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/81Ym9VB651L._UF1000,1000_QL80_.jpg" alt=""><div class="book-title">Hadji Murad</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/614qt5VcLGL._AC_UF1000,1000_QL80_.jpg" alt=""><div class="book-title">Master and Man</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/51c7rfJKbtL._AC_UF1000,1000_QL80_.jpg" alt=""><div class="book-title">Family Happiness</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/61dIKdXL+6L._UF1000,1000_QL80_.jpg" alt=""><div class="book-title">The Devil</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/616EkJbJN0L._AC_UF1000,1000_QL80_.jpg" alt=""><div class="book-title">Father Sergius</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/71LETmVkChL._AC_UF1000,1000_QL80_.jpg" alt=""><div class="book-title">The Forged Coupon</div></div>
+    <div class="book"><img src="https://rukminim2.flixcart.com/image/850/1000/kvfkivk0/book/i/k/x/the-kingdom-of-god-is-within-you-christianity-not-as-a-mystic-original-imag8bzjyffscsuz.jpeg?q=20&crop=false" alt=""><div class="book-title">The Kingdom of God Is Within You</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/61sNS6ZlLIL._AC_UF1000,1000_QL80_.jpg" alt=""><div class="book-title">A Confession</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/61j2rIyyGTL._AC_UF1000,1000_QL80_.jpg" alt=""><div class="book-title">What Is Art?</div></div>
+    <div class="book"><img src="https://upload.wikimedia.org/wikipedia/en/7/76/The_Gospel_in_Brief.jpg" alt=""><div class="book-title">The Gospel in Brief</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/61mEnEVPxCL._UF1000,1000_QL80_.jpg" alt=""><div class="book-title">Walk in the Light and Twenty-Three Tales</div></div>
+    <div class="book"><img src="https://cdn.kobo.com/book-images/3bbca464-66e9-44ae-be8b-57078740b351/1200/1200/False/strider-the-story-of-a-horse.jpg" alt=""><div class="book-title">The Story of a Horse</div></div>
+    <div class="book"><img src="https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1656101787i/61346973.jpg" alt=""><div class="book-title">Three Deaths</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/71JtT4aicEL._AC_UF1000,1000_QL80_.jpg" alt=""><div class="book-title">God Sees the Truth, But Waits</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/91Fv0w9A9tL._UF1000,1000_QL80_DpWeblab_.jpg" alt=""><div class="book-title">How Much Land Does a Man Need?</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/819l8RD7JIL._UF1000,1000_QL80_.jpg" alt=""><div class="book-title">The Coffee House of Surat</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/91qPqh9T8vL._UF1000,1000_QL80_.jpg" alt=""><div class="book-title">Alyosha the Pot</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/71rL7DRpqtL._UF1000,1000_QL80_.jpg" alt=""><div class="book-title">The Candle</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/81mkrFGXxJL._UF1000,1000_QL80_.jpg" alt=""><div class="book-title">There Are No Guilty People</div></div>
+    <div class="book"><img src="https://images.nextory.com/9782377935284_res.jpg?fit=clip&auto=format&w=630" alt=""><div class="book-title">Esarhaddon, King of Assyria</div></div>
+  </div>
+  <div class="bottom-nav">
+    <a href="home.html" class="home-btn">Go to Home</a>
+  </div>
+</body>
+</html>
+

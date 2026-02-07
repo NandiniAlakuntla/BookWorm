@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Agatha Christie's Top Collection</title>
+  <style>
+        body {
+      font-family: 'Georgia', serif;
+      margin: 0;
+      padding: 0;
+      background: #f9f5ec;
+      color: #2e2e2e;
+    }
+
+    header {
+      background: linear-gradient(90deg, #c3a9ff, #e7e0f5);
+      color: #2b2b2b;
+      padding: 1.8em 1em;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+font-family: 'Candara';
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 2.3em;
+      letter-spacing: 1px;
+      text-shadow: 1px 1px 1px rgba(255, 255, 255, 0.6);
+font-family: 'Candara';
+    }
+
+    .book-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 20px;
+      padding: 40px 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .book {
+      background-color: #ffffff;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+      overflow: hidden;
+      text-align: center;
+      padding: 10px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+    }
+
+    .book:hover {
+      transform: scale(1.06);
+      box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .book img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      border-radius: 6px;
+      border: 2px solid #a89ac5;
+      transition: transform 0.3s ease;
+    }
+
+    .book-title {
+      margin-top: 10px;
+      font-size: 14px;
+      font-weight: bold;
+      color: #3d3d3d;
+    }
+
+    .bottom-nav {
+      text-align: center;
+      margin: 40px 0 60px 0;
+    }
+
+    .home-btn {
+      display: inline-block;
+      padding: 14px 30px;
+      background-color: #a89ac5;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      text-decoration: none;
+      font-weight: bold;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(191, 162, 112, 0.3);
+      transition: background-color 0.3s ease, transform 0.2s ease;
+    }
+
+    .home-btn:hover {
+      background-color: #927ebd;
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Agatha Christie's Top Collection</h1>
+  </header>
+  <div class="book-grid">
+    <div class="book"><img src="https://m.media-amazon.com/images/I/81nChcVy7CL._AC_UF1000,1000_QL80_.jpg" alt=""><div class="book-title">And Then There Were None</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/81aY+Fk-g8L._AC_UF1000,1000_QL80_.jpg" alt=""><div class="book-title">Murder on the Orient Express</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/819CsusPr3L._AC_UF1000,1000_QL80_.jpg" alt=""><div class="book-title">The Murder of Roger Ackroyd</div></div>
+    <div class="book"><img src="https://rukminim3.flixcart.com/image/850/1000/kyuge4w0/book/g/d/w/death-on-the-nile-original-imagazvg2qvuabzv.jpeg?q=90&crop=false" alt=""><div class="book-title">Death on the Nile</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/81xboqJhzQL._AC_UF1000,1000_QL80_.jpg" alt=""><div class="book-title">The A.B.C. Murders</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/91OPp9ldt9L._AC_UF1000,1000_QL80_DpWeblab_.jpg" alt=""><div class="book-title">The Mysterious Affair at Styles</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/513liwNZBpL._AC_UF1000,1000_QL80_.jpg" alt=""><div class="book-title">The Body in the Library</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/71UBO6kw7hL._AC_UF1000,1000_QL80_.jpg" alt=""><div class="book-title">The Murder at the Vicarage</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/71Wa98fpbPL._AC_UF1000,1000_QL80_.jpg" alt=""><div class="book-title">Evil Under the Sun</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/71Cf5PbYwlL._AC_UF1000,1000_QL80_.jpg" alt=""><div class="book-title">The Moving Finger</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/71+4O48b6fL._AC_UF1000,1000_QL80_.jpg" alt=""><div class="book-title">Five Little Pigs</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/71z9QX81ZcL._UF1000,1000_QL80_.jpg" alt=""><div class="book-title">Crooked House</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/91bM4Unh+wL._AC_UF1000,1000_QL80_.jpg" alt=""><div class="book-title">The Secret Adversary</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/713xARKs-JL._AC_UF1000,1000_QL80_.jpg" alt=""><div class="book-title">A Murder is Announced</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/71jZvC4gifL.jpg" alt=""><div class="book-title">Peril at End House</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/81gegN9yE4L._AC_UF1000,1000_QL80_.jpg" alt=""><div class="book-title">The Man in the Brown Suit</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/61xFepQNXpL._AC_UF1000,1000_QL80_.jpg" alt=""><div class="book-title">Sparkling Cyanide</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/81vEPtdIEHL._AC_UF1000,1000_QL80_.jpg" alt=""><div class="book-title">The Mirror Crack'd from Side to Side</div></div>
+    <div class="book"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSSSYVOMve4tAumg5xmVFGlqFfD1dlQguOChw&s" alt=""><div class="book-title">Endless Night</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/81E1UGCYX3L.jpg" alt=""><div class="book-title">The Pale Horse</div></div>
+    <div class="book"><img src="https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1375949065i/215492.jpg" alt=""><div class="book-title">Lord Edgware Dies</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/81BHmKwWUDL._AC_UF1000,1000_QL80_.jpg" alt=""><div class="book-title">Nemesis</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/71Iu1seHQVL.jpg" alt=""><div class="book-title">Curtain: Poirot’s Last Case</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/811gdx7cf-L._UF1000,1000_QL80_.jpg" alt=""><div class="book-title">The Secret of Chimneys</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/71ATj1VhJ7L._AC_UF1000,1000_QL80_.jpg" alt=""><div class="book-title">The Sittaford Mystery</div></div>
+    <div class="book"><img src="https://upload.wikimedia.org/wikipedia/en/c/cc/Appointment_with_Death_First_Edition_Cover_1938.jpg" alt=""><div class="book-title">Appointment with Death</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/71FtWjZVDLL.jpg" alt=""><div class="book-title">Hallowe'en Party</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/710HX4leIqL._AC_UF1000,1000_QL80_.jpg" alt=""><div class="book-title">Dead Man's Folly</div></div>
+    <div class="book"><img src="https://upload.wikimedia.org/wikipedia/en/2/21/Ordeal_by_Innocence_First_Edition_Cover_1958.jpg" alt=""><div class="book-title">Ordeal by Innocence</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/81zcam4cCnL._AC_UF1000,1000_QL80_.jpg" alt=""><div class="book-title">By the Pricking of My Thumbs</div></div>
+  </div>
+  <div class="bottom-nav">
+    <a href="home.html" class="home-btn">Go to Home</a>
+  </div>
+</body>
+</html>
+

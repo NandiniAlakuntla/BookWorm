@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Popular Fantasy Books</title>
+  <style>
+body {
+      font-family: 'Georgia', serif;
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(to bottom, #f4e8d8, #e9d8c0);
+      background-attachment: fixed;
+      color: #2e1d0e;
+    }
+
+    header {
+      background: linear-gradient(90deg, #4b0082, #800080, #dda0dd);
+      color: #fdf6e3;
+      padding: 2em 1em;
+      text-align: center;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+      font-family: 'Georgia', serif;
+font-family: 'Candara';
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 2.8em;
+      letter-spacing: 1.2px;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.4);
+    }
+
+    .book-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 20px;
+      padding: 40px 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .book {
+      background-color: #fffaf3;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+      overflow: hidden;
+      text-align: center;
+      padding: 10px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+    }
+
+    .book:hover {
+      transform: scale(1.08);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    .book img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      border-radius: 6px;
+      transition: transform 0.3s ease;
+    }
+
+    .book-title {
+      margin-top: 10px;
+      font-size: 14px;
+      font-weight: bold;
+      color: #4b2e20;
+    }
+
+    .bottom-nav {
+      text-align: center;
+      margin: 40px 0;
+    }
+
+    .home-btn {
+      display: inline-block;
+      padding: 14px 32px;
+      background: linear-gradient(145deg, #6a0dad, #b19cd9);
+      color: #fff8f0;
+      font-family: 'Georgia', serif;
+      border: none;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: bold;
+      text-align: center;
+      box-shadow: 0 4px 20px rgba(106, 13, 173, 0.6);
+      transition: background 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .home-btn:hover {
+      background: linear-gradient(145deg, #8a2be2, #d8b4f8);
+      transform: scale(1.1);
+      box-shadow: 0 6px 25px rgba(106, 13, 173, 0.8);
+    }
+
+    /* Modal Styles */
+    .modal {
+      display: none; /* Ensure it's hidden initially */
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.7); /* Dark background for modal */
+      z-index: 9999; /* Ensure it's on top */
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-content {
+      display: flex;
+      background-color: white;
+      margin: 5% auto;
+      padding: 20px;
+      border-radius: 12px;
+      width: 90%;
+      max-width: 800px; /* Increased width for better layout */
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+      position: relative;
+    }
+
+    .modal-image {
+      flex: 1;
+      margin-right: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-image img {
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+    }
+
+    .modal-info {
+      flex: 2;
+      color: #333;
+    }
+
+    .modal-title {
+      font-size: 24px;
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+
+    .modal-author {
+      font-size: 18px;
+      color: #666;
+      margin-bottom: 16px;
+    }
+
+    .modal-description {
+      font-size: 16px;
+      color: #444;
+      line-height: 1.6;
+      margin-top: 10px;
+    }
+
+    .close {
+      position: absolute;
+      top: 12px;
+      right: 18px;
+      font-size: 24px;
+      color: #333;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Popular Fantasy Books</h1>
+  </header>
+  <div class="book-grid">
+    <div class="book"><img src="https://m.media-amazon.com/images/I/915orvpMXZL._AC_UF1000,1000_QL80_.jpg"><div class="book-title">The Fifth Season by N.K. Jemisin</div></div>
+    <div class="book"><img src="https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1330196610i/68041.jpg"><div class="book-title">The Earthsea Quartet by Ursula K. Le Guin</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/61hyHms-ETL._AC_UF1000,1000_QL80_.jpg"><div class="book-title">Assassin's Apprentice by Robin Hobb</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/71XHJct7u3L.jpg"><div class="book-title">Gardens of the Moon by Steven Erikson</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/71BMww4FsnL._AC_UF1000,1000_QL80_.jpg"><div class="book-title">Northern Lights by Philip Pullman</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/71Jzezm8CBL._AC_UF1000,1000_QL80_.jpg"><div class="book-title">A Game of Thrones by George R.R. Martin</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/81BFKHdvyfL._UF1000,1000_QL80_.jpg"><div class="book-title">The Colour of Magic by Terry Pratchett</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/81YyraOaX1L.jpg"><div class="book-title">The Lord of the Rings by J.R.R. Tolkien</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/91zTAqKlZsL._UF1000,1000_QL80_.jpg"><div class="book-title">Jonathan Strange & Mr Norrell by Susanna Clarke</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/611iKJa7a-L.jpg"><div class="book-title">The Name of the Wind by Patrick Rothfuss</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/71hSBbu9czL._AC_UF1000,1000_QL80_.jpg"><div class="book-title">The Lies of Locke Lamora by Scott Lynch</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/716LpMKQ3iL.jpg"><div class="book-title">American Gods by Neil Gaiman</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/81qoDluTbFL.jpg"><div class="book-title">Perdido Street Station by China Miéville</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/71Ga1FUMp2L._UF1000,1000_QL80_.jpg"><div class="book-title">Lord Foul's Bane by Stephen Donaldson</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/81q77Q39nEL._AC_UF1000,1000_QL80_.jpg"><div class="book-title">Harry Potter and the Philosopher’s Stone by J.K. Rowling</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/81C-id1AKuL._AC_UF1000,1000_QL80_.jpg"><div class="book-title">The Gunslinger by Stephen King</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/817AR-bO1SL._UF1000,1000_QL80_.jpg"><div class="book-title">The Way of Kings by Brandon Sanderson</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/81G18wEho1L.jpg"><div class="book-title">The Lion, the Witch and the Wardrobe by C.S. Lewis</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/918hDnFAmQL.jpg"><div class="book-title">The Blade Itself by Joe Abercrombie</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/A12KkuFw6kL._AC_UF1000,1000_QL80_.jpg"><div class="book-title">The Eye of the World by Robert Jordan</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/91N70DSRlVL._UF1000,1000_QL80_.jpg"><div class="book-title">Good Omens by Terry Pratchett</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/81Pso1OY5TL.jpg"><div class="book-title">The Once and Future King by T.H. White</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/81nUSVTloEL._AC_UF1000,1000_QL80_.jpg"><div class="book-title">Under Heaven by Guy Gavriel Kay</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/71HxdowIE9L._AC_UF1000,1000_QL80_.jpg"><div class="book-title">The Hundred Thousand Kingdoms by N.K. Jemisin</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/811qBmIYTFL.jpg"><div class="book-title">The Final Empire by Brandon Sanderson</div></div>
+    <div class="book"><img src="https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1588260981i/1234310.jpg"><div class="book-title">The Shadow of the Torturer by Gene Wolfe</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/81GPjmYgrGL._UF1000,1000_QL80_.jpg"><div class="book-title">Jade City by Fonda Lee</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/61Bh0tKNk3L._AC_UF1000,1000_QL80_.jpg"><div class="book-title">Magician by Raymond E. Feist</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/71qoo7v+dBL._AC_UF1000,1000_QL80_.jpg"><div class="book-title">Tigana by Guy Gavriel Kay</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/91q-DtpbesL.jpg"><div class="book-title">The Last Unicorn by Peter S. Beagle</div></div>
+  </div>
+  <div class="bottom-nav">
+    <a href="home.html" class="home-btn">Go to Home</a>
+  </div>
+  <div id="bookModal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <div class="modal-image">
+        <img id="modalImg" src="" alt="Book Cover" />
+      </div>
+      <div class="modal-info">
+        <div class="modal-title" id="modalTitle">Book Title</div>
+        <div class="modal-author" id="modalAuthor">Author Name</div>
+        <div class="modal-description" id="modalDescription">Book Description...</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const modal = document.getElementById("bookModal");
+    const modalImg = document.getElementById("modalImg");
+    const modalTitle = document.getElementById("modalTitle");
+const modalAuthor = document.getElementById("modalAuthor");
+const modalDescription = document.getElementById("modalDescription");
+const closeBtn = document.querySelector(".close");
+const books = document.querySelectorAll(".book");
+const authors = [
+  "N.K. Jemisin",
+  "Ursula K. Le Guin",
+  "Robin Hobb",
+  "Steven Erikson",
+  "Philip Pullman",
+  "George R.R. Martin",
+  "Terry Pratchett",
+  "J.R.R. Tolkien",
+  "Susanna Clarke",
+  "Patrick Rothfuss",
+  "Scott Lynch",
+  "Neil Gaiman",
+  "China Miéville",
+  "Stephen Donaldson",
+  "J.K. Rowling",
+  "Stephen King",
+  "Brandon Sanderson",
+  "C.S. Lewis",
+  "Joe Abercrombie",
+  "Robert Jordan",
+  "Terry Pratchett",
+  "T.H. White",
+  "Guy Gavriel Kay",
+  "N.K. Jemisin",
+  "Brandon Sanderson",
+  "Gene Wolfe",
+  "Fonda Lee",
+  "Raymond E. Feist",
+  "Guy Gavriel Kay",
+  "Peter S. Beagle"
+];
+
+const descriptions = [
+  "The Fifth Season is set in a world where seismic activity disrupts daily life. Essun, a powerful orogene, seeks to find her daughter after a devastating tragedy in this first book of the Broken Earth trilogy by N.K. Jemisin.",
+  "The Earthsea Quartet is a series that explores the growth of Ged, a young wizard, through the lands of Earthsea, as he learns the balance of power, responsibility, and the world around him. It’s a cornerstone of fantasy by Ursula K. Le Guin.",
+  "Assassin's Apprentice follows Fitz, a royal bastard, as he trains to become a deadly assassin, navigating the intricacies of loyalty, betrayal, and the complexities of court politics in Robin Hobb's iconic fantasy series.",
+  "Gardens of the Moon is the first book in the Malazan Book of the Fallen series, set in an expansive world of warring armies, mythical creatures, and shifting alliances, by Steven Erikson.",
+  "Northern Lights (The Golden Compass in the US) follows Lyra Belacqua as she embarks on a journey to the Arctic, uncovering secrets that could change the world forever, part of Philip Pullman’s epic His Dark Materials trilogy.",
+  "A Game of Thrones by George R.R. Martin introduces the epic tale of power, betrayal, and survival in Westeros. This first book in the A Song of Ice and Fire series kicks off a massive, multi-layered fantasy saga.",
+  "The Colour of Magic is the first novel in Terry Pratchett’s Discworld series, a satirical and comedic fantasy where the untested wizard Rincewind embarks on an accidental adventure in a flat, disc-shaped world.",
+  "The Lord of the Rings follows Frodo Baggins and his companions on a journey to destroy the One Ring, a powerful artifact created by the Dark Lord Sauron, in J.R.R. Tolkien’s epic fantasy trilogy.",
+  "Jonathan Strange & Mr Norrell is set in an alternate version of 19th-century England, where magic is real but nearly extinct. Two magicians, Jonathan Strange and Mr. Norrell, revive magic and change the course of history in Susanna Clarke's historical fantasy.",
+  "The Name of the Wind follows Kvothe, a gifted young man who grows into a legendary figure, in this first book of The Kingkiller Chronicle by Patrick Rothfuss. It blends magic, music, and adventure.",
+  "The Lies of Locke Lamora introduces Locke, a master thief in the city of Camorr. He and his band of fellow thieves navigate deadly heists and gang wars in Scott Lynch’s debut fantasy novel.",
+  "American Gods by Neil Gaiman tells the story of Shadow, a man caught between the old gods and new ones in modern-day America. It blends myth, history, and Gaiman’s signature dark humor.",
+  "Perdido Street Station is a steampunk-infused, gothic fantasy set in the city of New Crobuzon. Its dark, inventive world and characters are explored through the tale of an exiled scientist and his monstrous experiments.",
+  "Lord Foul's Bane introduces Thomas Covenant, an outcast in the real world who is transported to a magical land where he must face the dark Lord Foul. The Chronicles of Thomas Covenant by Stephen Donaldson delve into themes of power and redemption.",
+  "Harry Potter and the Philosopher’s Stone marks the beginning of J.K. Rowling’s beloved series, where a young wizard, Harry Potter, discovers he is famous and has magical powers, setting him on an adventure at Hogwarts School of Witchcraft and Wizardry.",
+  "The Gunslinger by Stephen King is the first book in The Dark Tower series, which follows Roland, a mysterious gunslinger, on his quest to reach the Dark Tower, battling strange forces in a world that blends fantasy and horror.",
+  "The Way of Kings is the first book in Brandon Sanderson's Stormlight Archive. Set in a world plagued by massive storms, it weaves multiple storylines of politics, war, and prophecy.",
+  "The Lion, the Witch and the Wardrobe by C.S. Lewis is the first book in The Chronicles of Narnia series, where four siblings stumble upon a magical world in a wardrobe and help Aslan, the lion, battle the White Witch.",
+  "The Blade Itself by Joe Abercrombie introduces the gritty, morally ambiguous world of the First Law trilogy. Characters like Logen Ninefingers and Inquisitor Glokta navigate political intrigue and brutal warfare.",
+  "The Eye of the World is the first book in Robert Jordan's epic Wheel of Time series. It follows Rand al'Thor and his companions as they venture into a world of magic, prophecy, and danger.",
+  "Good Omens, co-written by Terry Pratchett and Neil Gaiman, is a comedic novel about an angel and demon teaming up to stop the apocalypse. It’s a witty, satirical tale full of bizarre twists.",
+  "The Once and Future King is a retelling of the Arthurian legend by T.H. White, tracing King Arthur’s rise to power, his relationships with knights and enemies, and the tragic downfall of Camelot.",
+  "Under Heaven by Guy Gavriel Kay is a historical fantasy set in a world inspired by Tang China. It explores political intrigue, personal loss, and the price of power in a beautifully written epic.",
+  "The Hundred Thousand Kingdoms is the first book in N.K. Jemisin’s Inheritance Trilogy, where the world is ruled by gods and their descendants, and the protagonist must navigate a volatile mix of divine politics and personal betrayal.",
+  "The Final Empire by Brandon Sanderson is the first book in the Mistborn series. It features a world where ash falls from the sky and mist dominates the night, and a group of rebels with special powers challenge the oppressive Lord Ruler.",
+  "The Shadow of the Torturer is the first book in Gene Wolfe's Book of the New Sun series, set in a far-future Earth. Severian, an apprentice in the guild of torturers, embarks on a journey full of philosophical and mystical challenges.",
+  "Jade City by Fonda Lee is set in a city ruled by two rival clans who control the powerful jade that grants extraordinary abilities. It’s a tale of politics, power, and family loyalty.",
+  "Magician by Raymond E. Feist is the first book in The Riftwar Saga, where a young orphan named Pug discovers his magical abilities as two worlds collide in an epic conflict between kingdoms and dark sorcery.",
+  "Tigana by Guy Gavriel Kay is a standalone fantasy novel set in a world where a kingdom’s name and history are magically erased. It follows the survivors' struggle to reclaim their homeland’s identity and freedom.",
+  "The Last Unicorn by Peter S. Beagle is a magical story about a unicorn who discovers she is the last of her kind and sets out on a quest to find others. It’s a beautifully written allegory of change, loss, and hope."
+];
+
+
+books.forEach((book, index) => {
+  book.addEventListener("click", () => {
+    const img = book.querySelector("img").src;
+    const title = book.querySelector(".book-title").textContent;
+    const author = authors[index] || "Unknown Author";
+    const description = descriptions[index] || "No description available.";
+
+    console.log("Opening modal for book:", title);
+
+    modalImg.src = img;
+    modalTitle.textContent = title;
+    modalAuthor.textContent = `by ${author}`;
+    modalDescription.textContent = description;
+
+    modal.style.display = "flex";
+  });
+});
+
+closeBtn.onclick = () => {
+  modal.style.display = "none";
+};
+
+window.onclick = function (event) {
+  if (event.target === modal) {
+    modal.style.display = "none";
+  }
+};
+</script>
+</body>
+</html>
+

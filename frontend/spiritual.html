@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Spiritual Books</title>
+  <style>
+body {
+  font-family: 'Georgia', serif;
+  margin: 0;
+  padding: 0;
+  background: #f3ecf9; /* soft lavender-blush */
+}
+
+header {
+  background: linear-gradient(90deg, #8e44ad, #f6e58d); /* lavender to soft gold */
+  color: #fff8f0; /* soft spiritual white */
+  padding: 1.8em 1em;
+  text-align: center;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+font-family: 'Candara';
+}
+
+h1 {
+  margin: 0;
+  font-size: 2.4em;
+  letter-spacing: 1px;
+  font-family: 'Candara';
+}
+.book-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 20px;
+  padding: 40px 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.book {
+  background-color: #fffaf3;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  text-align: center;
+  padding: 10px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+}
+
+.book:hover {
+  transform: scale(1.08);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.book img {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+  border-radius: 6px;
+  transition: transform 0.3s ease;
+}
+
+.book-title {
+  margin-top: 10px;
+  font-size: 14px;
+  font-weight: bold;
+  color: #3a2f27;
+}
+
+.bottom-nav {
+  text-align: center;
+  margin: 30px 0;
+}
+
+.home-btn {
+  display: inline-block;
+  padding: 14px 30px;
+  background-color: #7e57c2; /* deep spiritual violet */
+  color: #fffaf3;
+  border: none;
+  border-radius: 5px;
+  text-decoration: none;
+  font-weight: bold;
+  text-align: center;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.home-btn:hover {
+  background-color: #a88ed4; /* lighter lavender on hover */
+  transform: scale(1.05);
+}
+    /* Modal Styles */
+    .modal {
+      display: none; /* Ensure it's hidden initially */
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.7); /* Dark background for modal */
+      z-index: 9999; /* Ensure it's on top */
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-content {
+      display: flex;
+      background-color: white;
+      margin: 5% auto;
+      padding: 20px;
+      border-radius: 12px;
+      width: 90%;
+      max-width: 800px; /* Increased width for better layout */
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+      position: relative;
+    }
+
+    .modal-image {
+      flex: 1;
+      margin-right: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-image img {
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+    }
+
+    .modal-info {
+      flex: 2;
+      color: #333;
+    }
+
+    .modal-title {
+      font-size: 24px;
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+
+    .modal-author {
+      font-size: 18px;
+      color: #666;
+      margin-bottom: 16px;
+    }
+
+    .modal-description {
+      font-size: 16px;
+      color: #444;
+      line-height: 1.6;
+      margin-top: 10px;
+    }
+
+    .close {
+      position: absolute;
+      top: 12px;
+      right: 18px;
+      font-size: 24px;
+      color: #333;
+      cursor: pointer;
+    }
+
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Spiritual Books</h1>
+  </header>
+  <div class="book-grid">
+    <div class="book"><img src="https://m.media-amazon.com/images/I/81K2j4aLRKL._AC_UF1000,1000_QL80_.jpg" alt="The Bhagavad Gita"><div class="book-title">The Bhagavad Gita by Krishna (translated by various authors, including B.K. Bhattacharya)</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/71k-afnRFDL._AC_UF1000,1000_QL80_.jpg" alt="The Tao Te Ching"><div class="book-title">The Tao Te Ching by Lao Tzu (translated by various authors, including Thomas Cleary)</div></div>
+    <div class="book"><img src="https://buddho.org/wp-content/uploads/Thanissaro_Dhammapada.jpg" alt="The Dhammapada"><div class="book-title">The Dhammapada by Buddha (translated by various authors, including Thanissaro Bhikkhu)</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/81oIiV9CCmL._AC_UF1000,1000_QL80_.jpg" alt="The Upanishads"><div class="book-title">The Upanishads (various authors, translated by various authors, including Swami Nikhilananda)</div></div>
+    <div class="book"><img src="https://cdn.kobo.com/book-images/db0a64eb-40f1-44ea-8e5e-a516034900d1/1200/1200/False/the-holy-bible-old-and-new-testaments-king-james-version-1.jpg" alt="The Bible"><div class="book-title">The Bible (Old and New Testaments) (Author: God)</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/81+xYHww3NL._AC_UF1000,1000_QL80_.jpg" alt="The Quran"><div class="book-title">The Quran (Author: God)</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/71DzSEX-AnL._AC_UF1000,1000_QL80_.jpg" alt="The Tibetan Book of the Dead"><div class="book-title">The Tibetan Book of the Dead by Thangtong Gyal (translated by various authors, including William Barret)</div></div>
+    <div class="book"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR1DCRLnjr86UAqFSrU2eDur0xGqvYeDw00pg&s" alt="Autobiography of a Yogi"><div class="book-title">Autobiography of a Yogi by Paramahansa Yogananda</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/61Ij8nLooNL._UF1000,1000_QL80_.jpg" alt="The Power of Now"><div class="book-title">The Power of Now by Eckhart Tolle</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/71EFrY9e--L.jpg" alt="A New Earth"><div class="book-title">A New Earth by Eckhart Tolle</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/91hR7BSbm9L._AC_UF1000,1000_QL80_.jpg" alt="The Four Agreements"><div class="book-title">The Four Agreements by Don Miguel Ruiz</div></div>
+    <div class="book"><img src="https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1629378189i/52036.jpg" alt="Siddhartha"><div class="book-title">Siddhartha by Hermann Hesse</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/61+8wwQ2JsL._AC_UF1000,1000_QL80_DpWeblab_.jpg" alt="The Prophet"><div class="book-title">The Prophet by Kahlil Gibran</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/91KcHDeP+EL.jpg" alt="The Celestine Prophecy"><div class="book-title">The Celestine Prophecy by James Redfield</div></div>
+    <div class="book"><img src="https://s3.ap-south-1.amazonaws.com/storage.commonfolks.in/docs/products/images_full/the-art-of-happiness-a-handbook-for-living_FrontImage_128.jpg" alt="The Art of Happiness"><div class="book-title">The Art of Happiness by Dalai Lama XIV and Howard C. Cutler</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/71cCPf-r5ML.jpg" alt="Inner Engineering"><div class="book-title">Inner Engineering: A Yogi's Guide to Joy by Sadhguru</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/91j5iiNpjRL._AC_UF1000,1000_QL80_.jpg" alt="Spiritual Anatomy"><div class="book-title">Spiritual Anatomy by Daaji Kamlesh D. Patel</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/81yxRLBMmkL.jpg" alt="Life's Amazing Secrets"><div class="book-title">Life's Amazing Secrets by Gaur Gopal Das</div></div>
+    <div class="book"><img src="https://rukminim2.flixcart.com/image/850/1000/xif0q/book/v/d/l/thirteen-months-in-the-himalayas-chronicles-of-a-monk-s-sadhana-original-imah7fwuzeg625e5.jpeg?q=20&crop=false" alt="Thirteen Months in the Himalayas"><div class="book-title">Thirteen Months in the Himalayas by Om Swami</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/71kqNC2LEkL._AC_UF1000,1000_QL80_.jpg" alt="Raise Your Vibration"><div class="book-title">Raise Your Vibration by Kyle Gray</div></div>
+    <div class="book"><img src="https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1563948705l/50208919.jpg" alt="The Shiva Sutras"><div class="book-title">The Shiva Sutras by Ranjit Chaudhri</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/61UXj7pG12L._AC_UF1000,1000_QL80_.jpg" alt="The Himalayan Master and the Sixth Sense"><div class="book-title">The Himalayan Master and the Sixth Sense by Dr. Priyabhishek Sharma</div></div>
+  </div>
+<div class="bottom-nav">
+  <a href="home.html" class="home-btn">Go to Home</a>
+</div>
+ <div id="bookModal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <div class="modal-image">
+        <img id="modalImg" src="" alt="Book Cover" />
+      </div>
+      <div class="modal-info">
+        <div class="modal-title" id="modalTitle">Book Title</div>
+        <div class="modal-author" id="modalAuthor">Author Name</div>
+        <div class="modal-description" id="modalDescription">Book Description...</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const modal = document.getElementById("bookModal");
+    const modalImg = document.getElementById("modalImg");
+    const modalTitle = document.getElementById("modalTitle");
+const modalAuthor = document.getElementById("modalAuthor");
+const modalDescription = document.getElementById("modalDescription");
+const closeBtn = document.querySelector(".close");
+const books = document.querySelectorAll(".book");
+const authors = [
+  "Krishna (translated by various authors, including B.K. Bhattacharya)",
+  "Lao Tzu (translated by various authors, including Thomas Cleary)",
+  "Buddha (translated by various authors, including Thanissaro Bhikkhu)",
+  "Various authors (translated by various authors, including Swami Nikhilananda)",
+  "God",
+  "God",
+  "Thangtong Gyal (translated by various authors, including William Barret)",
+  "Paramahansa Yogananda",
+  "Eckhart Tolle",
+  "Eckhart Tolle",
+  "Don Miguel Ruiz",
+  "Hermann Hesse",
+  "Kahlil Gibran",
+  "James Redfield",
+  "Dalai Lama XIV and Howard C. Cutler",
+  "Sadhguru",
+  "Daaji Kamlesh D. Patel",
+  "Gaur Gopal Das",
+  "Om Swami",
+  "Kyle Gray",
+  "Ranjit Chaudhri",
+  "Dr. Priyabhishek Sharma"
+];
+
+const descriptions = [
+  "The Bhagavad Gita is a 700-verse Hindu scripture that is part of the Indian epic Mahabharata. It contains the conversation between Prince Arjuna and the god Krishna, who serves as his charioteer. The text addresses the moral and philosophical dilemmas Arjuna faces on the battlefield and presents key teachings on duty (dharma), righteousness, and devotion.",
+ 
+  "The Tao Te Ching, written by the sage Lao Tzu, is a fundamental text of Taoism. It presents a philosophy that emphasizes living in harmony with the Tao, a principle that represents the natural order of the universe. The book is a guide to achieving balance, simplicity, and peace, with profound insights on leadership and personal development.",
+ 
+  "The Dhammapada is a collection of sayings of the Buddha, organized into chapters that focus on aspects of the Buddhist path. It is one of the most widely read and studied texts in the Theravada Buddhist tradition. The verses cover topics like mindfulness, ethical conduct, and the pursuit of wisdom and enlightenment.",
+ 
+  "The Upanishads are a collection of ancient Indian texts that form the philosophical basis of Hinduism. They explore the nature of reality, the self (atman), and the ultimate reality (Brahman). These texts discuss meditation, ethics, and the pursuit of spiritual knowledge, offering a deep understanding of the interconnectedness of all things.",
+ 
+  "The Bible is a collection of sacred texts considered by Christians to be the word of God. It contains both the Old and New Testaments and offers guidance on morality, ethics, and spirituality. It includes stories, commandments, and teachings that are foundational to Christianity and also significant to Judaism and other religions.",
+ 
+  "The Quran is the holy book of Islam, believed by Muslims to be the literal word of God as revealed to the Prophet Muhammad. It contains teachings on monotheism, morality, law, and guidance for personal and social conduct. The Quran is considered the final revelation and is central to Islamic faith and practice.",
+ 
+  "The Tibetan Book of the Dead is a guide to the experiences and practices associated with death, dying, and the afterlife in Tibetan Buddhism. It provides instructions for helping the deceased navigate the bardo (the intermediate state between death and rebirth) and reach liberation.",
+ 
+  "Autobiography of a Yogi is the spiritual autobiography of Paramahansa Yogananda, a renowned Indian yogi and spiritual teacher. The book chronicles his life and his encounters with various saints and spiritual figures, offering profound insights into the science of yoga, meditation, and the quest for God-realization.",
+ 
+  "The Power of Now by Eckhart Tolle is a spiritual guide that emphasizes living fully in the present moment. It teaches readers how to break free from the constraints of the mind, embrace mindfulness, and experience a deeper sense of peace and joy. The book explores the nature of the mind, the ego, and the spiritual path.",
+ 
+  "A New Earth, also by Eckhart Tolle, builds on the concepts in The Power of Now, offering a broader view of spiritual awakening. It explores the concept of ego, the collective unconscious, and how humans can transcend their egos to create a new, more harmonious way of living that aligns with the higher purpose of existence.",
+ 
+  "The Four Agreements by Don Miguel Ruiz presents a code of conduct based on ancient Toltec wisdom. The four agreements are: Be impeccable with your word, Don't take anything personally, Don't make assumptions, and Always do your best. These agreements offer a pathway to personal freedom and spiritual growth.",
+ 
+  "Siddhartha by Hermann Hesse is a novel that tells the story of a young man’s journey toward enlightenment. Through his spiritual quest, Siddhartha explores various paths, including asceticism, materialism, and love, ultimately discovering his own path to self-realization.",
+ 
+  "The Prophet by Kahlil Gibran is a collection of poetic essays that explore themes such as love, freedom, pain, and joy. The work is written in lyrical prose, and its spiritual insights offer a guide to living a meaningful and fulfilled life, providing wisdom that transcends time and place.",
+ 
+  "The Celestine Prophecy by James Redfield is a philosophical novel that explores the discovery of ancient scrolls containing spiritual insights. These scrolls reveal profound truths about human consciousness, the universe, and the interconnectedness of all life. The book offers a journey of self-discovery and enlightenment.",
+ 
+  "The Art of Happiness by Dalai Lama XIV and Howard C. Cutler explores the nature of happiness and how individuals can cultivate it through inner peace, compassion, and mindfulness. Drawing on the Dalai Lama's teachings, it offers practical advice on overcoming suffering and achieving lasting happiness.",
+ 
+  "Inner Engineering by Sadhguru is a guide to understanding the inner workings of the body and mind. It presents techniques for physical well-being, mental clarity, and emotional balance, offering a comprehensive approach to spiritual growth and self-realization.",
+ 
+  "Spiritual Anatomy by Daaji Kamlesh D. Patel focuses on the relationship between the physical body and the subtle body, exploring how spiritual practices can help bring balance and harmony to both. The book offers insights into the chakras and other aspects of spiritual anatomy that can guide readers on their path to self-discovery.",
+ 
+  "Life's Amazing Secrets by Gaur Gopal Das is a self-help book that offers practical wisdom for overcoming life’s challenges and finding happiness. Drawing on the author's experiences as a spiritual guide, the book presents a holistic approach to life, including mindfulness, compassion, and self-awareness.",
+ 
+  "Thirteen Months in the Himalayas by Om Swami is a memoir that chronicles the author's journey to spiritual awakening through his time spent in the Himalayas. The book shares lessons from ancient spiritual traditions, offering wisdom for those seeking a deeper understanding of life and the path to self-realization.",
+ 
+  "Raise Your Vibration by Kyle Gray is a spiritual guide that offers practical advice for increasing one's vibrational frequency and aligning with higher consciousness. The book provides tips for manifesting positivity, releasing negative energy, and connecting with the divine.",
+ 
+  "The Shiva Sutras by Ranjit Chaudhri is a work that delves into the ancient spiritual teachings of Kashmir Shaivism. The text offers profound insights into the nature of consciousness, meditation, and the path to spiritual liberation.",
+ 
+  "The Himalayan Master and the Sixth Sense by Dr. Priyabhishek Sharma is a book that combines spiritual teachings with the concept of the sixth sense. It offers practical guidance for developing intuition, enhancing personal growth, and understanding deeper aspects of reality from a Himalayan yogic perspective."
+];
+
+
+books.forEach((book, index) => {
+  book.addEventListener("click", () => {
+    const img = book.querySelector("img").src;
+    const title = book.querySelector(".book-title").textContent;
+    const author = authors[index] || "Unknown Author";
+    const description = descriptions[index] || "No description available.";
+
+    console.log("Opening modal for book:", title);
+
+    modalImg.src = img;
+    modalTitle.textContent = title;
+    modalAuthor.textContent = `by ${author}`;
+    modalDescription.textContent = description;
+
+    modal.style.display = "flex";
+  });
+});
+
+closeBtn.onclick = () => {
+  modal.style.display = "none";
+};
+
+window.onclick = function (event) {
+  if (event.target === modal) {
+    modal.style.display = "none";
+  }
+};
+</script>
+
+</body>
+</html>
+

@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Popular Thriller Books</title>
+  <style>
+   body {
+     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+     margin: 0;
+     padding: 0;
+     background: #121212; /* Dark thriller background */
+     color: #f2f2f2;
+   }
+
+   header {
+     background: linear-gradient(90deg, #1a0000, #660000); /* Dark thriller tone */
+     color: white;
+     padding: 1.8em 1em;
+     text-align: center;
+     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+font-family: 'Candara';
+   }
+
+   h1 {
+     margin: 0;
+     font-size: 2.2em;
+     letter-spacing: 1px;
+font-family: 'Candara';
+   }
+
+   .book-grid {
+     display: grid;
+     grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+     gap: 20px;
+     padding: 40px 20px;
+     max-width: 1200px;
+     margin: 0 auto;
+   }
+
+   .book {
+     background-color: #1e1e1e;
+     border-radius: 10px;
+     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+     overflow: hidden;
+     text-align: center;
+     padding: 10px;
+     transition: transform 0.3s ease, box-shadow 0.3s ease;
+     cursor: pointer;
+   }
+
+   .book:hover {
+     transform: scale(1.08);
+     box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+   }
+
+   .book img {
+     width: 100%;
+     height: 240px;
+     object-fit: cover;
+     border-radius: 6px;
+     transition: transform 0.3s ease;
+   }
+
+   .book-title {
+     margin-top: 10px;
+     font-size: 14px;
+     font-weight: bold;
+     color: #e0e0e0;
+   }
+
+   .bottom-nav {
+     text-align: center;
+     margin: 30px 0;
+   }
+
+   .home-btn {
+     display: inline-block;
+     padding: 14px 30px;
+     background-color: #660000;
+     color: white;
+     border: none;
+     border-radius: 5px;
+     text-decoration: none;
+     font-weight: bold;
+     text-align: center;
+     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+     transition: background-color 0.3s ease, transform 0.2s ease;
+   }
+
+   .home-btn:hover {
+     background-color: #4d0000;
+     transform: scale(1.05);
+   }
+    /* Modal Styles */
+    .modal {
+      display: none; /* Ensure it's hidden initially */
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.7); /* Dark background for modal */
+      z-index: 9999; /* Ensure it's on top */
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-content {
+      display: flex;
+      background-color: white;
+      margin: 5% auto;
+      padding: 20px;
+      border-radius: 12px;
+      width: 90%;
+      max-width: 800px; /* Increased width for better layout */
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+      position: relative;
+    }
+
+    .modal-image {
+      flex: 1;
+      margin-right: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-image img {
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+    }
+
+    .modal-info {
+      flex: 2;
+      color: #333;
+    }
+
+    .modal-title {
+      font-size: 24px;
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+
+    .modal-author {
+      font-size: 18px;
+      color: #666;
+      margin-bottom: 16px;
+    }
+
+    .modal-description {
+      font-size: 16px;
+      color: #444;
+      line-height: 1.6;
+      margin-top: 10px;
+    }
+
+    .close {
+      position: absolute;
+      top: 12px;
+      right: 18px;
+      font-size: 24px;
+      color: #333;
+      cursor: pointer;
+    }
+  </style>
+</head><body>
+  <header>
+    <h1>Popular Thriller Books</h1>
+  </header>
+  <div class="book-grid">
+    <div class="book"><img src="https://m.media-amazon.com/images/I/91868k2+gUL.jpg" alt="Verity"><div class="book-title">Verity by Colleen Hoover</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/81JJPDNlxSL.jpg" alt="The Silent Patient"><div class="book-title">The Silent Patient by Alex Michaelides</div></div>
+    <div class="book"><img src="https://rukminim3.flixcart.com/image/850/1000/xif0q/book/y/d/p/the-girl-on-the-train-original-imahfznty3evyhpm.jpeg?q=90&crop=false" alt="The Girl on the Train"><div class="book-title">The Girl on the Train by Paula Hawkins</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/91OcbtgNWZL._AC_UF1000,1000_QL80_.jpg" alt="Sharp Objects"><div class="book-title">Sharp Objects by Gillian Flynn</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/713e4Yk6brL._AC_UF1000,1000_QL80_.jpg" alt="Gone Girl"><div class="book-title">Gone Girl by Gillian Flynn</div></div>
+
+    <div class="book"><img src="https://www.jarir.com/cdn-cgi/image/fit=contain,width=380,height=auto,quality=85,metadata=none/https://ak-asset.jarir.com/akeneo-prod/asset/m1/delta/561397.jpg" alt="The Girl with the Dragon Tattoo"><div class="book-title">The Girl with the Dragon Tattoo by Stieg Larsson</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/81N+sjNpGML._AC_UF1000,1000_QL80_.jpg" alt="Big Little Lies"><div class="book-title">Big Little Lies by Liane Moriarty</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/81SFYne3dWL._AC_UF1000,1000_QL80_.jpg" alt="Before I Go to Sleep"><div class="book-title">Before I Go to Sleep by S.J. Watson</div></div>
+    <div class="book"><img src="https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1528225499i/40389527.jpg" alt="The Woman in the Window"><div class="book-title">The Woman in the Window by A.J. Finn</div></div>
+    <div class="book"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRU01gbVoIWhF_NzH1J-i3d5d3htIGDyeMYDg&s" alt="The Shining"><div class="book-title">The Shining by Stephen King</div></div>
+
+    <div class="book"><img src="https://upload.wikimedia.org/wikipedia/en/c/c2/HuntForRedOctober.JPG" alt="The Hunt for Red October"><div class="book-title">The Hunt for Red October by Tom Clancy</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/81-uOUBKrFL._AC_UF1000,1000_QL80_.jpg" alt="Behind Closed Doors"><div class="book-title">Behind Closed Doors by B.A. Paris</div></div>
+    <div class="book"><img src="https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1421934033i/7936809.jpg" alt="The Reversal"><div class="book-title">The Reversal by Michael Connelly</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/61m-GqjXNzL._AC_UF1000,1000_QL80_.jpg" alt="I Am Watching You"><div class="book-title">I Am Watching You by Teresa Driscoll</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/71RGbdt0GSL._AC_UF1000,1000_QL80_.jpg" alt="The Couple Next Door"><div class="book-title">The Couple Next Door by Shari Lapena</div></div>
+
+    <div class="book"><img src="https://m.media-amazon.com/images/I/715KSgk2L7L._AC_UF1000,1000_QL80_DpWeblab_.jpg" alt="The 5th Wave"><div class="book-title">The 5th Wave by Rick Yancey</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/8163wfxPmlL._AC_UF1000,1000_QL80_.jpg" alt="Shutter Island"><div class="book-title">Shutter Island by Dennis Lehane</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/71SSsGP1ksL.jpg" alt="Dark Places"><div class="book-title">Dark Places by Gillian Flynn</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/81-us7Yy3SL.jpg" alt="The Girl in the Spider's Web"><div class="book-title">The Girl in the Spider's Web by David Lagercrantz</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/915ZEVEob-L._AC_UF1000,1000_QL80_DpWeblab_.jpg" alt="The Last House on Needless Street"><div class="book-title">The Last House on Needless Street by Catriona Ward</div></div>
+
+    <div class="book"><img src="https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1415872674i/23553419.jpg" alt="The Ice Twins"><div class="book-title">The Ice Twins by S.K. Tremayne</div></div>
+<div class="book"><img src="https://m.media-amazon.com/images/I/811nqCf7o1L._AC_UF1000,1000_QL80_DpWeblab_.jpg" alt="The Da Vinci Code"><div class="book-title">The Da Vinci Code by Dan Brown</div></div>
+<div class="book"><img src="https://bindassbooks.com/cdn/shop/files/81keZ6LpNWL._SL1500_x110@2x.jpg?v=1705220048" alt="The Housemaid"><div class="book-title">The Housemaid by Freida McFadden</div></div>
+  </div>
+<div class="bottom-nav">
+  <a href="home.html" class="home-btn">Go to Home</a>
+</div>
+<div id="bookModal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <div class="modal-image">
+        <img id="modalImg" src="" alt="Book Cover" />
+      </div>
+      <div class="modal-info">
+        <div class="modal-title" id="modalTitle">Book Title</div>
+        <div class="modal-author" id="modalAuthor">Author Name</div>
+        <div class="modal-description" id="modalDescription">Book Description...</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const modal = document.getElementById("bookModal");
+    const modalImg = document.getElementById("modalImg");
+    const modalTitle = document.getElementById("modalTitle");
+const modalAuthor = document.getElementById("modalAuthor");
+const modalDescription = document.getElementById("modalDescription");
+const closeBtn = document.querySelector(".close");
+const books = document.querySelectorAll(".book");
+const authors = [
+  "Colleen Hoover", "Alex Michaelides", "Paula Hawkins", "Gillian Flynn", "Gillian Flynn",
+  "Stieg Larsson", "Liane Moriarty", "S.J. Watson", "A.J. Finn", "Stephen King",
+  "Tom Clancy", "B.A. Paris", "Michael Connelly", "Teresa Driscoll", "Shari Lapena",
+  "Rick Yancey", "Dennis Lehane", "Gillian Flynn", "David Lagercrantz", "Catriona Ward",
+  "S.K. Tremayne", "Dan Brown", "Freida McFadden"
+];
+
+const descriptions = [
+  "Verity is a psychological thriller by Colleen Hoover that delves into the twisted mind of a woman who is determined to uncover the dark secrets of her mother's past.",
+  "The Silent Patient by Alex Michaelides tells the story of a woman who, after shooting her husband, falls silent. A psychotherapist becomes obsessed with unlocking the truth behind her silence.",
+  "The Girl on the Train by Paula Hawkins follows an unreliable narrator who becomes entangled in a missing persons case after witnessing something suspicious during her daily commute.",
+  "Sharp Objects by Gillian Flynn is a suspenseful thriller about a journalist who returns to her hometown to report on the murder of two young girls, only to confront her own troubled past.",
+  "Gone Girl by Gillian Flynn is a dark tale of a marriage gone wrong, with twists and turns that challenge perceptions of truth and trust.",
+  "The Girl with the Dragon Tattoo by Stieg Larsson is a gripping mystery about a journalist and a hacker investigating the disappearance of a young woman from a powerful family.",
+  "Big Little Lies by Liane Moriarty explores the lives of three women whose seemingly perfect lives are upended by a murder in their small community.",
+  "Before I Go to Sleep by S.J. Watson is a psychological thriller about a woman who wakes up every day with no memory of her past, and struggles to uncover the truth behind her condition.",
+  "The Woman in the Window by A.J. Finn tells the story of an agoraphobic woman who believes she has witnessed a crime in the house across the street but struggles to convince others of what she saw.",
+  "The Shining by Stephen King is a supernatural horror novel that follows a family’s descent into madness as they spend a winter in isolation at a haunted hotel.",
+  "The Hunt for Red October by Tom Clancy is a classic Cold War thriller about a Soviet submarine captain who defects to the United States, sparking an international crisis.",
+  "Behind Closed Doors by B.A. Paris is a psychological thriller about a seemingly perfect marriage that hides dark and deadly secrets behind closed doors.",
+  "The Reversal by Michael Connelly features defense attorney Mickey Haller as he is recruited to help overturn a wrongful conviction, uncovering more sinister truths in the process.",
+  "I Am Watching You by Teresa Driscoll is a suspenseful mystery about a woman who becomes obsessed with finding out what happened to a missing girl.",
+  "The Couple Next Door by Shari Lapena is a tense psychological thriller about a couple whose baby goes missing while they are next door at a party, and the unraveling of their secrets.",
+  "The 5th Wave by Rick Yancey is a dystopian sci-fi thriller where Earth is invaded by aliens, and a teenager fights for survival in a world torn apart by invasion.",
+  "Shutter Island by Dennis Lehane follows two U.S. Marshals investigating the disappearance of a patient from a mental institution, only to uncover disturbing truths about the island.",
+  "Dark Places by Gillian Flynn is a mystery about a woman who survived the massacre of her family as a child, and her journey to uncover the truth behind the killings.",
+  "The Girl in the Spider's Web by David Lagercrantz is a continuation of the Millennium series, following hacker Lisbeth Salander as she uncovers a global conspiracy.",
+  "The Last House on Needless Street by Catriona Ward is a chilling psychological horror novel about a man with a dark past, hiding from the world in a house at the edge of a forest.",
+  "The Ice Twins by S.K. Tremayne is a psychological thriller about a couple whose surviving twin daughter’s strange behavior leads them to question what really happened to her sister.",
+  "The Da Vinci Code by Dan Brown is a fast-paced thriller involving a professor and a cryptologist who uncover religious secrets hidden within famous art and architecture.",
+  "The Housemaid by Freida McFadden is a psychological thriller that tells the story of a woman who becomes a housemaid for a wealthy family, only to uncover dark secrets about them."
+];
+
+books.forEach((book, index) => {
+  book.addEventListener("click", () => {
+    const img = book.querySelector("img").src;
+    const title = book.querySelector(".book-title").textContent;
+    const author = authors[index] || "Unknown Author";
+    const description = descriptions[index] || "No description available.";
+
+    console.log("Opening modal for book:", title);
+
+    modalImg.src = img;
+    modalTitle.textContent = title;
+    modalAuthor.textContent = `by ${author}`;
+    modalDescription.textContent = description;
+
+    modal.style.display = "flex";
+  });
+});
+
+closeBtn.onclick = () => {
+  modal.style.display = "none";
+};
+
+window.onclick = function (event) {
+  if (event.target === modal) {
+    modal.style.display = "none";
+  }
+};
+</script>
+
+</body>
+</html>
+

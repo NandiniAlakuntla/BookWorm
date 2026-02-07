@@ -1,0 +1,137 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Adventurous Books</title>
+  <style>
+  body {
+    font-family: 'Georgia', serif;
+    margin: 0;
+    padding: 0;
+    background: #f0efe1; /* adventure-inspired parchment tone */
+  }
+
+  header {
+    background: linear-gradient(90deg, #2f4f4f, #8b4513); /* dark slate gray to saddle brown */
+    color: white;
+    padding: 1.8em 1em;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  }
+
+  h1 {
+    margin: 0;
+    font-size: 2.3em;
+    letter-spacing: 1px;
+  }
+
+  .book-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 20px;
+    padding: 40px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .book {
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    text-align: center;
+    padding: 10px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+  }
+
+  .book:hover {
+    transform: scale(1.06);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  }
+
+  .book img {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    border-radius: 6px;
+    transition: transform 0.3s ease;
+  }
+
+  .book-title {
+    margin-top: 10px;
+    font-size: 14px;
+    font-weight: bold;
+    color: #333;
+  }
+
+  .bottom-nav {
+    text-align: center;
+    margin: 30px 0;
+  }
+
+  .home-btn {
+    display: inline-block;
+    padding: 14px 30px;
+    background-color: #4b5320; /* moss green */
+    color: white;
+    border: none;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    transition: background-color 0.3s ease, transform 0.2s ease;
+  }
+
+  .home-btn:hover {
+    background-color: #556b2f; /* darker forest green on hover */
+    transform: scale(1.05);
+  }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Adventurous Books</h1>
+  </header>
+  <div class="book-grid">
+    <div class="book"><img src="https://d28hgpri8am2if.cloudfront.net/book_images/cvr9781416500292_9781416500292_hr.jpg" alt=""><div class="book-title">Treasure Island by Robert Louis Stevenson</div></div>
+    <div class="book"><img src="https://rukminim3.flixcart.com/image/850/1000/kigbjbk0-0/book/r/t/l/the-hobbit-original-imafy92hn8guwx35.jpeg?q=20&crop=false" alt=""><div class="book-title">The Hobbit by J.R.R. Tolkien</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/51noAIanbGL._AC_UF1000,1000_QL80_.jpg" alt=""><div class="book-title">Robinson Crusoe by Daniel Defoe</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/81gC9oXiMHL._AC_UF350,350_QL50_.jpg" alt=""><div class="book-title">The Call of the Wild by Jack London</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/71IJDMb5YQL._AC_UF1000,1000_QL80_.jpg" alt=""><div class="book-title">Around the World in Eighty Days by Jules Verne</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/912HUortCAL._UF1000,1000_QL80_.jpg" alt=""><div class="book-title">Journey to the Center of the Earth by Jules Verne</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/71zc4dyOnAL._AC_UF1000,1000_QL80_.jpg" alt=""><div class="book-title">Twenty Thousand Leagues Under the Sea by Jules Verne</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/91ZodbwyLeL._AC_UF1000,1000_QL80_.jpg" alt=""><div class="book-title">The Swiss Family Robinson by Johann David Wyss</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/91yaEKz1-KL._UF1000,1000_QL80_.jpg" alt=""><div class="book-title">King Solomon’s Mines by H. Rider Haggard</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/81SoOSk6aLL.jpg" alt=""><div class="book-title">The Lost World by Arthur Conan Doyle</div></div>
+    <div class="book"><img src="https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1475878443i/43035.jpg" alt=""><div class="book-title">White Fang by Jack London</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/81cJCpQ4v8L.jpg" alt=""><div class="book-title">Tarzan of the Apes by Edgar Rice Burroughs</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/91Ot2mEsH4S._UF1000,1000_QL80_.jpg" alt=""><div class="book-title">Gulliver’s Travels by Jonathan Swift</div></div>
+    <div class="book"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS-YhUDU-Y0MjNHtCeP0RgXIYYJWxsUJGZSCg&s" alt=""><div class="book-title">The Jungle Book by Rudyard Kipling</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/91sBZnKzEfL.jpg" alt=""><div class="book-title">The Adventures of Huckleberry Finn by Mark Twain</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/71v0aOpjrEL._UF1000,1000_QL80_.jpg" alt=""><div class="book-title">The Adventures of Tom Sawyer by Mark Twain</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/91MKIiIviBL._AC_UF1000,1000_QL80_.jpg" alt=""><div class="book-title">Captain Blood by Rafael Sabatini</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/61TIalixg7L._AC_UF1000,1000_QL80_.jpg" alt=""><div class="book-title">The Sea-Wolf by Jack London</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/71K4OH9CqOL._UF1000,1000_QL80_.jpg" alt=""><div class="book-title">Moby-Dick by Herman Melville</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/81UGPuNl7kL._UF1000,1000_QL80_.jpg" alt=""><div class="book-title">The Alchemist by Paulo Coelho</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/71CZBLjBrtL._AC_UF1000,1000_QL80_.jpg" alt=""><div class="book-title">Beau Geste by P.C. Wren</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/81FsFBCL9FL.jpg" alt=""><div class="book-title">The Black Arrow by Robert Louis Stevenson</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/71V2aTGHRDL._AC_UF1000,1000_QL80_.jpg" alt=""><div class="book-title">A Princess of Mars by Edgar Rice Burroughs</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/81HiCY46+1L._AC_UF1000,1000_QL80_DpWeblab_.jpg" alt=""><div class="book-title">In Patagonia by Bruce Chatwin</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/81C2ivh6wVL._AC_UF1000,1000_QL80_DpWeblab_.jpg" alt=""><div class="book-title">The Man Who Would Be King by Rudyard Kipling</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/81geZOfQ0+L._AC_UF1000,1000_QL80_.jpg" alt=""><div class="book-title">The Farther Adventures of Robinson Crusoe by Daniel Defoe</div></div>
+    <div class="book"><img src="https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1618803529i/75066.jpg" alt=""><div class="book-title">The People of the Mist by H. Rider Haggard</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/91l0-17YgjL._AC_UF1000,1000_QL80_.jpg" alt=""><div class="book-title">Michael Strogoff by Jules Verne</div></div>
+    <div class="book"><img src="https://upload.wikimedia.org/wikipedia/en/e/e7/LIGHT_IN_FOREST.jpg" alt=""><div class="book-title">The Light in the Forest by Conrad Richter</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/61hKLNjv55L._AC_UF1000,1000_QL80_.jpg" alt=""><div class="book-title">The Pathfinder by James Fenimore Cooper</div></div>
+  </div>
+  <div class="bottom-nav">
+    <a href="home.html" class="home-btn">Go to Home</a>
+  </div>
+</body>
+</html>
+

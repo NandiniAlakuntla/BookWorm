@@ -1,0 +1,137 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Popular Autobiographies</title>
+  <style>
+  body {
+    font-family: 'Georgia', serif;
+    margin: 0;
+    padding: 0;
+    background: #f4efe5; /* light parchment tone */
+  }
+
+  header {
+    background: linear-gradient(90deg, #2c3e50, #8e7e52); /* deep navy to golden-brown */
+    color: white;
+    padding: 1.8em 1em;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+  }
+
+  h1 {
+    margin: 0;
+    font-size: 2.3em;
+    letter-spacing: 1px;
+  }
+
+  .book-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 20px;
+    padding: 40px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .book {
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    text-align: center;
+    padding: 10px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+  }
+
+  .book:hover {
+    transform: scale(1.06);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  }
+
+  .book img {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    border-radius: 6px;
+    transition: transform 0.3s ease;
+  }
+
+  .book-title {
+    margin-top: 10px;
+    font-size: 14px;
+    font-weight: bold;
+    color: #333;
+  }
+
+  .bottom-nav {
+    text-align: center;
+    margin: 30px 0;
+  }
+
+  .home-btn {
+    display: inline-block;
+    padding: 14px 30px;
+    background-color: #6e4b3a; /* earthy leather brown */
+    color: white;
+    border: none;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    transition: background-color 0.3s ease, transform 0.2s ease;
+  }
+
+  .home-btn:hover {
+    background-color: #8b5e3c; /* warm rich brown on hover */
+    transform: scale(1.05);
+  }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Popular Autobiographies</h1>
+  </header>
+  <div class="book-grid">
+    <div class="book"><img src="https://m.media-amazon.com/images/I/81KsgWbNmML._AC_UF1000,1000_QL80_DpWeblab_.jpg" alt=""><div class="book-title">Born to Run by Bruce Springsteen</div></div>
+    <div class="book"><img src="https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1327997342i/318431.jpg" alt=""><div class="book-title">Long Walk to Freedom by Nelson Mandela</div></div>
+    <div class="book"><img src="https://universitiespress.com/covers/9788173711466.jpg" alt=""><div class="book-title">Wings of Fire by A.P.J. Abdul Kalam</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/81fsblOxu0L._AC_UF1000,1000_QL80_.jpg" alt=""><div class="book-title">Living for Change by Grace Lee Boggs</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/813dWmNGrsL.jpg" alt=""><div class="book-title">Courage to Soar by Simone Biles</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/71unw9pkScL._AC_UF1000,1000_QL80_.jpg" alt=""><div class="book-title">Karma: My Autobiography by Boy George</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/91shjDQ3TBL._AC_UF1000,1000_QL80_.jpg" alt=""><div class="book-title">Born a Crime by Trevor Noah</div></div>
+    <div class="book"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ0VCgUvTDmZRMRK_t0IN7poAGSrqhbutAA5w&s" alt=""><div class="book-title">Humble Yet Fierce by Katy McQuaid</div></div>
+    <div class="book"><img src="https://d28hgpri8am2if.cloudfront.net/book_images/onix/cvr9781398503717/the-storyteller-9781398503717_hr.jpg" alt=""><div class="book-title">The Storyteller by Dave Grohl</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/61Q3PvMKEkL._AC_UF1000,1000_QL80_.jpg" alt=""><div class="book-title">The Story of My Experiments with Truth by Mahatma Gandhi</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/81iRMTb2XLL._AC_UF1000,1000_QL80_.jpg" alt=""><div class="book-title">Chronicles: Volume 1 by Bob Dylan</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/81jiCs8kPjL.jpg" alt=""><div class="book-title">I Am Malala by Malala Yousafzai</div></div>
+    <div class="book"><img src="https://omimages.s3.eu-west-1.amazonaws.com/covers/9780349017068.jpg" alt=""><div class="book-title">I Know Why the Caged Bird Sings by Maya Angelou</div></div>
+    <div class="book"><img src="https://cdn.kobo.com/book-images/db1bdba3-a7a2-4068-beaa-f120549d63e1/1200/1200/False/the-autobiography-of-benjamin-franklin-1706-1757.jpg" alt=""><div class="book-title">Autobiography of Benjamin Franklin</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/81AS+wD8sIS._UF1000,1000_QL80_.jpg" alt=""><div class="book-title">Narrative of Frederick Douglass</div></div>
+    <div class="book"><img src="https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1560816565i/48855.jpg" alt=""><div class="book-title">The Diary of a Young Girl by Anne Frank</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/81vy2F3nrhS._AC_UF1000,1000_QL80_.jpg" alt=""><div class="book-title">Autobiography of an Androgyne by Earl Lind</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/81KGjsBXQ7L.jpg" alt=""><div class="book-title">Becoming by Michelle Obama</div></div>
+    <div class="book"><img src="https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1347427162i/639864.jpg" alt=""><div class="book-title">Autobiography of a Yogi by Yogananda</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/81Q87TVKF1L._AC_UF1000,1000_QL80_.jpg" alt=""><div class="book-title">An Autobiography by Agatha Christie</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/71v0HsYUOTL.jpg" alt=""><div class="book-title">The Autobiography of Malcolm X</div></div>
+    <div class="book"><img src="https://d28hgpri8am2if.cloudfront.net/book_images/onix/cvr9780743276917/always-running-9780743276917_hr.jpg" alt=""><div class="book-title">Always Running by Luis J. Rodríguez</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/61lJrnn2RWL._AC_UF1000,1000_QL80_.jpg" alt=""><div class="book-title">Autobiography of Mark Twain</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/71SqViO9vwL._AC_UF1000,1000_QL80_.jpg" alt=""><div class="book-title">Becoming a Visible Man by Jamison Green</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/61KRMbkWqbL.jpg" alt=""><div class="book-title">Cash: The Autobiography by Johnny Cash</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/81zpde0AD8L._AC_UF1000,1000_QL80_.jpg" alt=""><div class="book-title">Surpassing Certainty by Janet Mock</div></div>
+    <div class="book"><img src="https://cdn.kobo.com/book-images/6a623806-b081-4035-bb57-31526e2b2071/1200/1200/False/flying-free-9.jpg" alt=""><div class="book-title">Flying Free by Cecilia Aragon</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/71ZS8r9HmwL.jpg" alt=""><div class="book-title">Open: An Autobiography by Andre Agassi</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/81hCXU-rX9L._AC_UF1000,1000_QL80_.jpg" alt=""><div class="book-title">Just as I Am by Cicely Tyson</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/91iZ2ZQduBL._UF1000,1000_QL80_.jpg" alt=""><div class="book-title">When Breath Becomes Air by Paul Kalanithi</div></div>
+  </div>
+  <div class="bottom-nav">
+    <a href="home.html" class="home-btn">Go to Home</a>
+  </div>
+</body>
+</html>
+

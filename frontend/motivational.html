@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Popular Motivational Books</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #fdf6ed; /* Soft warm cream background */
+    }
+
+    header {
+      background: linear-gradient(90deg, #00c6ff, #fbd786); /* Sky blue to sunshine yellow */
+      color: white;
+      padding: 1.8em 1em;
+      text-align: center;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+      font-family: 'Candara';
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 2.2em;
+      letter-spacing: 1px;
+    }
+
+    .book-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 20px;
+      padding: 40px 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .book {
+      background-color: white;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+      text-align: center;
+      padding: 10px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+    }
+
+    .book:hover {
+      transform: scale(1.08);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .book img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      border-radius: 6px;
+      transition: transform 0.3s ease;
+    }
+
+    .book-title {
+      margin-top: 10px;
+      font-size: 14px;
+      font-weight: bold;
+      color: #333;
+    }
+
+    .bottom-nav {
+      text-align: center;
+      margin: 30px 0;
+    }
+
+    .home-btn {
+      display: inline-block;
+      padding: 14px 30px;
+      background-color: #00c6ff; /* Sky blue */
+      color: white;
+      border: none;
+      border-radius: 5px;
+      text-decoration: none;
+      font-weight: bold;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+      transition: background-color 0.3s ease, transform 0.2s ease;
+    }
+
+    .home-btn:hover {
+      background-color: #009edb; /* Deeper blue on hover */
+      transform: scale(1.05);
+    }
+
+    /* Modal Styles */
+    .modal {
+      display: none; /* Ensure it's hidden initially */
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.7); /* Dark background for modal */
+      z-index: 9999; /* Ensure it's on top */
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-content {
+      display: flex;
+      background-color: white;
+      margin: 5% auto;
+      padding: 20px;
+      border-radius: 12px;
+      width: 90%;
+      max-width: 800px; /* Increased width for better layout */
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+      position: relative;
+    }
+
+    .modal-image {
+      flex: 1;
+      margin-right: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-image img {
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+    }
+
+    .modal-info {
+      flex: 2;
+      color: #333;
+    }
+
+    .modal-title {
+      font-size: 24px;
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+
+    .modal-author {
+      font-size: 18px;
+      color: #666;
+      margin-bottom: 16px;
+    }
+
+    .modal-description {
+      font-size: 16px;
+      color: #444;
+      line-height: 1.6;
+      margin-top: 10px;
+    }
+
+    .close {
+      position: absolute;
+      top: 12px;
+      right: 18px;
+      font-size: 24px;
+      color: #333;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Popular Motivational Books</h1>
+  </header>
+
+  <div class="book-grid">
+    <div class="book"><img src="https://m.media-amazon.com/images/I/81F90H7hnML.jpg" alt="Atomic Habits"><div class="book-title">Atomic Habits</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/71QKQ9mwV7L.jpg" alt="The Subtle Art"><div class="book-title">The Subtle Art of Not Giving a F*ck</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/61xivWmExiL._AC_UF1000,1000_QL80_.jpg" alt="The Mountain Is You"><div class="book-title">The Mountain Is You</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/712VrOZ60zL.jpg" alt="The 5 AM Club"><div class="book-title">The 5 AM Club</div></div>
+    <div class="book"><img src="https://d28hgpri8am2if.cloudfront.net/book_images/cvr9781476740058_9781476740058_lg.jpg" alt="The 7 Habits"><div class="book-title">The 7 Habits of Highly Effective People</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/71eoUH2EngL._AC_UF1000,1000_QL80_.jpg" alt="The Power of Habit"><div class="book-title">The Power of Habit</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/81gTRv2HXrL._UF350,350_QL50_.jpg" alt="Can't Hurt Me"><div class="book-title">Can't Hurt Me</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/61bfj+-wArL._AC_UF1000,1000_QL80_.jpg" alt="Think and Grow Rich"><div class="book-title">Think and Grow Rich</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/61157LApbuL.jpg" alt="Man's Search for Meaning"><div class="book-title">Man's Search for Meaning</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/71gPBwjsEfL.jpg" alt="Grit"><div class="book-title">Grit</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/71YxsXL5wjL.jpg" alt="Awaken the Giant Within"><div class="book-title">Awaken the Giant Within</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/71ha4cV4GqL.jpg" alt="Start With Why"><div class="book-title">Start With Why</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/710b2STZwOL.jpg" alt="Make Your Bed"><div class="book-title">Make Your Bed</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/71uTHTyxtwL.jpg" alt="Drive"><div class="book-title">Drive</div></div>
+    <div class="book"><img src="https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1404632064i/759945.jpg" alt="The Magic of Thinking Big"><div class="book-title">The Magic of Thinking Big</div></div>
+    <div class="book"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS4T0aNvgYdBX8kfK_qYc046QFsSXhHE2NXWw&s" alt="The Alchemist"><div class="book-title">The Alchemist</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/81GOZ+-+yiL._AC_UF1000,1000_QL80_DpWeblab_.jpg" alt="Daring Greatly"><div class="book-title">Daring Greatly</div></div>
+    <div class="book"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcREAcHUw7AHzQGtt_Iq9WQHPH1aewruT40kNQ&s" alt="Mindset"><div class="book-title">Mindset</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/71jgxi5WW2L._UF1000,1000_QL80_.jpg" alt="The War of Art"><div class="book-title">The War of Art</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/81JJ7fyyKyS.jpg" alt="Deep Work"><div class="book-title">Deep Work</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/71SUujKRkdL._AC_UF1000,1000_QL80_.jpg" alt="You Are a Badass"><div class="book-title">You Are a Badass</div></div>
+  </div>
+
+  <div class="bottom-nav">
+    <a href="home.html" class="home-btn">Go to Home</a>
+  </div>
+
+  <div id="bookModal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <div class="modal-image">
+        <img id="modalImg" src="" alt="Book Cover" />
+      </div>
+      <div class="modal-info">
+        <div class="modal-title" id="modalTitle">Book Title</div>
+        <div class="modal-author" id="modalAuthor">Author Name</div>
+        <div class="modal-description" id="modalDescription">Book Description...</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const modal = document.getElementById("bookModal");
+    const modalImg = document.getElementById("modalImg");
+    const modalTitle = document.getElementById("modalTitle");
+const modalAuthor = document.getElementById("modalAuthor");
+const modalDescription = document.getElementById("modalDescription");
+const closeBtn = document.querySelector(".close");
+const books = document.querySelectorAll(".book");
+const authors = [
+  "James Clear", "Mark Manson", "Brianna Wiest", "Robin Sharma", "Stephen R. Covey", "Charles Duhigg",
+  "David Goggins", "Napoleon Hill", "Viktor E. Frankl", "Angela Duckworth", "Tony Robbins", "Simon Sinek",
+  "William H. McRaven", "Daniel H. Pink", "David J. Schwartz", "Paulo Coelho", "Brené Brown", "Carol S. Dweck",
+  "Steven Pressfield", "Cal Newport", "Jen Sincero"
+];
+const descriptions = [
+  "Tiny changes, remarkable results. Atomic Habits offers a proven framework for improving every day. James Clear shares strategies rooted in behavioral psychology. Learn how to make good habits inevitable and bad habits impossible. Break down your goals into manageable systems. The book emphasizes identity-based habits for long-term success. Clear uses real-life examples and scientific insights. It’s perfect for anyone seeking lasting transformation. You'll find tools to track progress and stay motivated. Ultimately, it’s a guide to designing a better you.",
+ 
+  "A counterintuitive approach to living a good life. Mark Manson argues that we must embrace flaws and limitations. He emphasizes the value of choosing what to care about. The book dismantles traditional self-help mantras. It teaches us to be honest about our failures. Humor and raw language make the message relatable. Manson promotes responsibility over positivity. It’s about aligning values with actions. Learn to set boundaries and pursue meaningful experiences. A brutally honest path to mental clarity and peace.",
+ 
+  "This book explores self-sabotage and personal transformation. Brianna Wiest dives deep into emotional intelligence. She emphasizes the internal struggles that hinder growth. Each chapter feels like a reflective therapy session. It teaches how to stop resisting change. You'll uncover limiting beliefs and patterns. The book is poetic and empowering. It gently guides readers toward healing and resilience. It’s a journey of rebuilding the self from the inside. Ideal for readers craving insight and self-connection.",
+ 
+  "The 5 AM Club teaches the benefits of early rising. Robin Sharma shares a fictional story with life lessons. The core idea is owning your morning to elevate your life. Learn the 20/20/20 formula for a perfect start. It promotes discipline, focus, and growth. Sharma blends science, spirituality, and productivity hacks. It's a blueprint for building elite habits. The story includes mentorship and character evolution. Readers are encouraged to become their best selves. Rise early, win your day, and master your life.",
+ 
+  "This classic outlines 7 core principles for effectiveness. Stephen R. Covey promotes a values-driven life. It starts with internal victories—like being proactive. Then moves to external success through synergy and communication. Each habit builds upon the last. The book encourages prioritization and mission-driven living. It’s structured yet deeply philosophical. Covey uses relatable anecdotes and exercises. It's been a personal and professional guide for decades. Ideal for anyone looking to live intentionally.",
+ 
+  "The Power of Habit reveals how habits shape our lives. Charles Duhigg blends neuroscience with compelling stories. Learn the habit loop: cue, routine, reward. Discover how habits form and how to change them. Duhigg explores habits in business, sports, and personal life. The book is well-researched and insightful. It uncovers the unconscious patterns we live by. With small changes, great transformations are possible. It’s a powerful toolkit for personal mastery. Understanding habits is key to success.",
+ 
+  "Can’t Hurt Me is David Goggins’ story of defying odds. A Navy SEAL, ultra-runner, and motivational icon, Goggins shares raw truths. His life was marked by trauma, poverty, and pain. He transformed himself through mental toughness. The book is intense, brutal, and deeply inspiring. Goggins introduces the '40% Rule'—we’re capable of much more. It includes challenges for the reader to grow. His mindset is forged through suffering and determination. This book pushes your limits. A must-read for resilience seekers.",
+ 
+  "Think and Grow Rich is a timeless success manual. Napoleon Hill interviewed top achievers of his era. The book outlines 13 principles for wealth and achievement. It focuses on desire, faith, persistence, and auto-suggestion. Hill emphasizes the power of thought. Success starts with a clear purpose and burning desire. Visualize goals and believe in your vision. The message transcends money—it's about potential. A blueprint for personal and financial triumph. It remains one of the best-selling books ever.",
+ 
+  "Man’s Search for Meaning blends memoir and psychology. Viktor Frankl chronicles his Holocaust experiences. Amidst unimaginable suffering, he found purpose. The core message: life has meaning, even in pain. Frankl founded logotherapy—healing through finding meaning. The book explores existential questions with depth. It’s philosophical yet deeply human. The writing is honest and profound. Hope and dignity persist in the darkest places. A life-changing read for anyone searching for purpose.",
+ 
+  "Grit is about the power of perseverance and passion. Angela Duckworth presents years of research and personal stories. Talent matters, but effort counts twice. Gritty people achieve long-term goals through resilience. The book breaks down what fuels grit. Duckworth shares insights from cadets, athletes, and scholars. Learn how to cultivate grit in yourself and others. Passion plus persistence leads to success. It’s a science-backed motivational powerhouse. Perfect for those on the path to mastery.",
+ 
+  "Awaken the Giant Within empowers readers to take control. Tony Robbins combines neuroscience, personal development, and action. He emphasizes belief systems and emotional mastery. Learn how decisions shape destiny. Robbins introduces strategies for immediate change. Focus on clarity, purpose, and long-term fulfillment. He includes exercises and success rituals. The tone is energetic and transformational. It’s about rediscovering your true power. A complete guide to life reinvention.",
+ 
+  "Start With Why explores what inspires great leaders. Simon Sinek introduces the 'Golden Circle' model. He argues that 'why' drives action and loyalty. People don’t buy what you do—they buy why you do it. The book is ideal for entrepreneurs and changemakers. Sinek uses stories from Apple, MLK, and others. It teaches purpose-driven leadership. The writing is clear, passionate, and persuasive. Learn how to inspire from the inside out. Discover your why and lead with meaning.",
+ 
+  "Make Your Bed is a book of life lessons from a Navy SEAL. William H. McRaven offers advice through short stories. Each chapter presents a principle for success. From making your bed to never giving up, it's practical. McRaven’s tone is humble and wise. The stories come from SEAL training and beyond. The message: small things matter. Courage and discipline can change the world. A quick yet impactful read. Great for daily motivation.",
+ 
+  "Drive challenges traditional views on motivation. Daniel H. Pink explores autonomy, mastery, and purpose. Rewards and punishments aren’t always effective. Intrinsic motivation leads to better results. Pink uses studies and stories to support his case. He offers actionable tips for individuals and organizations. The book is smart, engaging, and science-based. It's great for leaders and creatives alike. Redefine what drives success. Motivation is more than money—it’s meaning.",
+ 
+  "The Magic of Thinking Big encourages massive ambition. David J. Schwartz teaches how thinking affects outcomes. Believe big, act big, and succeed big. Confidence and action are key themes. The book offers real-world tips and examples. Learn to overcome fear and build momentum. It’s motivational and straightforward. Great for professionals and dreamers. Success begins in the mind. Expand your vision and possibilities.",
+ 
+  "The Alchemist is a mystical tale about following dreams. Paulo Coelho tells the story of Santiago, a shepherd. He journeys across the desert to find treasure. Along the way, he meets mentors and discovers wisdom. The book is filled with symbolism and soul. It emphasizes listening to your heart. The universe conspires to help you. Dreams, destiny, and love are central. It’s spiritual and inspiring. A global favorite for good reason.",
+ 
+  "Daring Greatly is about vulnerability and courage. Brené Brown’s research reveals how shame holds us back. True strength comes from being open. The book redefines what it means to live wholeheartedly. Brown writes with empathy and clarity. It’s for anyone seeking connection and self-worth. Learn how to show up and be seen. It’s both scientific and soulful. Vulnerability is not weakness—it’s bravery. A powerful tool for personal growth.",
+ 
+  "Mindset explores the difference between fixed and growth mindsets. Carol Dweck’s research transforms how we learn and succeed. A growth mindset leads to resilience and learning. Talent isn’t everything—effort matters. The book uses stories from sports, education, and business. Change your mindset, change your life. Dweck’s writing is clear and empowering. It’s great for students, teachers, and professionals. Embrace challenges and keep evolving. The mind is more powerful than we know.",
+ 
+  "The War of Art helps overcome creative resistance. Steven Pressfield talks about the enemy within. Resistance shows up as fear, procrastination, and doubt. The book is tough love for creators. Pressfield calls us to battle daily. He believes in discipline and dedication. Art is a calling, not a hobby. The writing is sharp and motivational. Ideal for writers, artists, and dreamers. Slay resistance and do your work.",
+ 
+  "Deep Work advocates for focused, undistracted effort. Cal Newport argues it’s the key to mastery. Shallow work drains creativity and productivity. Learn strategies for intense concentration. Newport blends philosophy with practical advice. Build a life centered on depth. Reduce distractions, create value. It’s about quality over quantity. Perfect for knowledge workers. Deep work is your competitive edge.",
+ 
+  "You Are a Badass is sassy and empowering. Jen Sincero mixes humor with wisdom. She encourages you to believe in yourself. Ditch your doubts and embrace abundance. The tone is casual but motivating. Sincero blends personal stories with self-help tips. Learn how to attract success and confidence. It’s bold, fun, and transformative. A kickstart for anyone feeling stuck. You are more powerful than you think."
+];
+
+
+books.forEach((book, index) => {
+  book.addEventListener("click", () => {
+    const img = book.querySelector("img").src;
+    const title = book.querySelector(".book-title").textContent;
+    const author = authors[index] || "Unknown Author";
+    const description = descriptions[index] || "No description available.";
+
+    console.log("Opening modal for book:", title);
+
+    modalImg.src = img;
+    modalTitle.textContent = title;
+    modalAuthor.textContent = `by ${author}`;
+    modalDescription.textContent = description;
+
+    modal.style.display = "flex";
+  });
+});
+
+closeBtn.onclick = () => {
+  modal.style.display = "none";
+};
+
+window.onclick = function (event) {
+  if (event.target === modal) {
+    modal.style.display = "none";
+  }
+};
+</script>
+</body>
+ </html>

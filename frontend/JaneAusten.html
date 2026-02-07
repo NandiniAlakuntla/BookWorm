@@ -1,0 +1,145 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Jane Austen's Top Collection</title>
+  <style>
+    body {
+      font-family: 'Georgia', serif;
+      margin: 0;
+      padding: 0;
+      background: #f9f5ec;
+      color: #2e2e2e;
+    }
+
+    header {
+      background: linear-gradient(90deg, #c3a9ff, #e7e0f5);
+      color: #2b2b2b;
+      padding: 1.8em 1em;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+font-family: 'Candara';
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 2.3em;
+      letter-spacing: 1px;
+      text-shadow: 1px 1px 1px rgba(255, 255, 255, 0.6);
+font-family: 'Candara';
+    }
+
+    .book-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 20px;
+      padding: 40px 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .book {
+      background-color: #ffffff;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+      overflow: hidden;
+      text-align: center;
+      padding: 10px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+    }
+
+    .book:hover {
+      transform: scale(1.06);
+      box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .book img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      border-radius: 6px;
+      border: 2px solid #a89ac5;
+      transition: transform 0.3s ease;
+    }
+
+    .book-title {
+      margin-top: 10px;
+      font-size: 14px;
+      font-weight: bold;
+      color: #3d3d3d;
+    }
+
+    .bottom-nav {
+      text-align: center;
+      margin: 40px 0 60px 0;
+    }
+
+    .home-btn {
+      display: inline-block;
+      padding: 14px 30px;
+      background-color: #a89ac5;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      text-decoration: none;
+      font-weight: bold;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(191, 162, 112, 0.3);
+      transition: background-color 0.3s ease, transform 0.2s ease;
+    }
+
+    .home-btn:hover {
+      background-color: #927ebd;
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Jane Austen's Top Collection</h1>
+  </header>
+
+  <div class="book-grid">
+    <div class="book"><img src="https://m.media-amazon.com/images/I/712P0p5cXIL._AC_UF1000,1000_QL80_.jpg" alt=""><div class="book-title">Pride and Prejudice</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/818mKxj9pAL.jpg" alt=""><div class="book-title">Sense and Sensibility</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/71YMvGXuwKL._AC_UF1000,1000_QL80_.jpg" alt=""><div class="book-title">Emma</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/911LRD5GN2L.jpg" alt=""><div class="book-title">Mansfield Park</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/71BvieDP7ML._AC_UF1000,1000_QL80_.jpg" alt=""><div class="book-title">Northanger Abbey</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/71UDUwSHUEL._AC_UF1000,1000_QL80_.jpg" alt=""><div class="book-title">Persuasion</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/611Y2hExyQL._AC_UF1000,1000_QL80_.jpg" alt=""><div class="book-title">Lady Susan</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/51grLUUwLoL._AC_UF1000,1000_QL80_.jpg" alt=""><div class="book-title">Love and Friendship</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/81G0x4jHybL._UF1000,1000_QL80_.jpg" alt=""><div class="book-title">Sanditon</div></div>
+    <div class="book"><img src="https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1476696544i/1880157.jpg" alt=""><div class="book-title">The Watsons</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/81PRMqWpVeL._AC_UF1000,1000_QL80_.jpg" alt=""><div class="book-title">Catharine, or the Bower</div></div>
+    <div class="book"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQCWbKpmAT84av7hPg5W5oQZJp9P3IGbrxPMA&s" alt=""><div class="book-title">Frederic and Elfrida</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/817prLWC7EL._AC_UF1000,1000_QL80_.jpg" alt=""><div class="book-title">The History of England</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/81sqVrh4j6L._UF1000,1000_QL80_.jpg" alt=""><div class="book-title">Jack and Alice</div></div>
+    <div class="book"><img src="https://covers.storytel.com/jpg-640/9788728196243.cbb18e61-bf7f-4097-af72-67db77a18ac2?optimize=high&quality=70&width=600" alt=""><div class="book-title">Henry and Eliza</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/61QentHM1gL._AC_UF1000,1000_QL80_.jpg" alt=""><div class="book-title">Lesley Castle</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/81WXZNKY+tL._UF1000,1000_QL80_.jpg" alt=""><div class="book-title">The Three Sisters</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/61MGEhu909L._AC_UF1000,1000_QL80_.jpg" alt=""><div class="book-title">A Collection of Letters</div></div>
+    <div class="book"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT91Db7PtDcbnyTrpPS7ldyXBPB5n_MpvKtIg&s" alt=""><div class="book-title">Evelyn</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/71O2nWyHl6L._AC_UF1000,1000_QL80_.jpg" alt=""><div class="book-title">Amelia Webster</div></div>
+    <div class="book"><img src="https://covers.storytel.com/jpg-640/9788728196205.3ab55e4e-3098-4256-94e2-35c943e5159b?optimize=high&quality=70&width=600" alt=""><div class="book-title">The Beautifull Cassandra</div></div>
+    <div class="book"><img src="https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1436323846i/208570.jpg" alt=""><div class="book-title">Sir Charles Grandison (Abridged Version)</div></div>
+    <div class="book"><img src="https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1301596627i/10942549.jpg" alt=""><div class="book-title">Volume the First (Juvenilia)</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/51vKBw3VM8L._UF1000,1000_QL80_.jpg" alt=""><div class="book-title">Volume the Second (Juvenilia)</div></div>
+    <div class="book"><img src="https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1301988077i/11004105.jpg" alt=""><div class="book-title">Volume the Third (Juvenilia)</div></div>
+    <div class="book"><img src="https://cdn.kobo.com/book-images/332a30c5-0915-44e2-80ca-3cacddee6e1d/1200/1200/False/plan-of-a-novel-1.jpg" alt=""><div class="book-title">Plan of a Novel</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/911LRD5GN2L.jpg" alt=""><div class="book-title">Opinions of Mansfield Park</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/71Te0gkKwvL._AC_UF1000,1000_QL80_.jpg" alt=""><div class="book-title">Opinions of Sense and Sensibility</div></div>
+    <div class="book"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcToR1L6DzgprcbJwlYc0rwECO4Pkhn-b4truw&s" alt=""><div class="book-title">Fragment of a Novel</div></div>
+  </div>
+
+  <div class="bottom-nav">
+    <a href="home.html" class="home-btn">Go to Home</a>
+  </div>
+</body>
+</html>
+
+
+
+

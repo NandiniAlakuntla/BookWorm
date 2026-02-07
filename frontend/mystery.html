@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Popular Mystery Books</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f6f8fa;
+    }
+
+    header {
+      background: linear-gradient(90deg, #0f2027, #203a43, #2c5364);
+      color: white;
+      padding: 1.8em 1em;
+      text-align: center;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+font-family: 'Candara';
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 2.2em;
+      letter-spacing: 1px;
+font-family: 'Candara';
+    }
+
+    .book-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 20px;
+      padding: 40px 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .book {
+      background-color: white;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+      text-align: center;
+      padding: 10px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+    }
+
+    .book:hover {
+      transform: scale(1.08);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .book img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      border-radius: 6px;
+    }
+
+    .book-title {
+      margin-top: 10px;
+      font-size: 14px;
+      font-weight: bold;
+      color: #333;
+    }
+
+    .bottom-nav {
+      text-align: center;
+      margin: 30px 0;
+    }
+
+    .home-btn {
+      display: inline-block;
+      padding: 14px 30px;
+      background-color: #203a43;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      text-decoration: none;
+      font-weight: bold;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+      transition: background-color 0.3s ease, transform 0.2s ease;
+    }
+
+    .home-btn:hover {
+      background-color: #2c5364;
+      transform: scale(1.05);
+    }
+
+    /* Modal Styles */
+    .modal {
+      display: none; /* Ensure it's hidden initially */
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.7); /* Dark background for modal */
+      z-index: 9999; /* Ensure it's on top */
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-content {
+      display: flex;
+      background-color: white;
+      margin: 5% auto;
+      padding: 20px;
+      border-radius: 12px;
+      width: 90%;
+      max-width: 800px; /* Increased width for better layout */
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+      position: relative;
+    }
+
+    .modal-image {
+      flex: 1;
+      margin-right: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-image img {
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+    }
+
+    .modal-info {
+      flex: 2;
+      color: #333;
+    }
+
+    .modal-title {
+      font-size: 24px;
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+
+    .modal-author {
+      font-size: 18px;
+      color: #666;
+      margin-bottom: 16px;
+    }
+
+    .modal-description {
+      font-size: 16px;
+      color: #444;
+      line-height: 1.6;
+      margin-top: 10px;
+    }
+
+    .close {
+      position: absolute;
+      top: 12px;
+      right: 18px;
+      font-size: 24px;
+      color: #333;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Popular Mystery Books</h1>
+  </header>
+  <div class="book-grid">
+    <div class="book"><img src="https://m.media-amazon.com/images/I/81s1Dhxtw0L._AC_UF1000,1000_QL80_.jpg"><div class="book-title">The Searcher by Tana French</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/81GfK2w6+mL.jpg"><div class="book-title">The Woman in White by Wilkie Collins</div></div>
+    <div class="book"><img src="https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1687364252i/111287.jpg"><div class="book-title">Crime and Punishment by Fyodor Dostoevsky</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/715WES-GI3L._AC_UF1000,1000_QL80_.jpg"><div class="book-title">The Leavenworth Case by Anna Katharine Green</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/81VK2boqSnL._UF1000,1000_QL80_.jpg"><div class="book-title">The Turn of the Screw by Henry James</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/61zatwCfS5L._AC_UF1000,1000_QL80_.jpg"><div class="book-title">The Hound of the Baskervilles by Arthur Conan Doyle</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/819CsusPr3L._AC_UF1000,1000_QL80_.jpg"><div class="book-title">The Murder of Roger Ackroyd by Agatha Christie</div></div>
+    <div class="book"><img src="https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1295942827i/76633.jpg"><div class="book-title">The Crime at Black Dudley by Margery Allingham</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/81au8-HruvL._AC_UF1000,1000_QL80_.jpg"><div class="book-title">The Patient in Room 18 by Mignon G. Eberhart</div></div>
+    <div class="book"><img src="https://upload.wikimedia.org/wikipedia/commons/8/88/The_Maltese_Falcon_%281st_ed_cover%29.jpg"><div class="book-title">The Maltese Falcon by Dashiell Hammett</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/81GEverU5qL._UF1000,1000_QL80_.jpg"><div class="book-title">The Conjure-Man Dies by Rudolph Fisher</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/71qz+GdiMcL._AC_UF1000,1000_QL80_.jpg"><div class="book-title">A Man Lay Dead by Ngaio Marsh</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/81PC19s4GsL._UF1000,1000_QL80_.jpg"><div class="book-title">Gaudy Night by Dorothy L. Sayers</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/61cl5K8xOiL._AC_UF1000,1000_QL80_.jpg"><div class="book-title">The Three Coffins by John Dickson Carr</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/91ziTMetVcL.jpg"><div class="book-title">Rebecca by Daphne du Maurier</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/81QNdkh835L._AC_UF1000,1000_QL80_.jpg"><div class="book-title">A Coffin for Dimitrios by Eric Ambler</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/81-ssivQitL._AC_UF1000,1000_QL80_.jpg"><div class="book-title">What Never happened by Rachel Howzell Hall</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/718QO1o+FXL._AC_UF1000,1000_QL80_.jpg"><div class="book-title">Double Indemnity by James M. Cain</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/91MDh9-D6mL.jpg"><div class="book-title">In a Lonely Place by Dorothy B. Hughes</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/81C3nSSwrvL._AC_UF1000,1000_QL80_.jpg"><div class="book-title">The Daughter of Time by Josephine Tey</div></div>
+    <div class="book"><img src="https://www.criminalelement.com/wp-content/uploads/2015/03/beast-in-view-margaret-millar.jpg"><div class="book-title">Beast in View by Margaret Millar</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/81nChcVy7CL._AC_UF1000,1000_QL80_.jpg"><div class="book-title">And Then There Were None by Agatha Christie</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/81H4XfQTgyL._UF1000,1000_QL80_.jpg"><div class="book-title">Before I Go to Sleep by S.J. Watson</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/91jMHH2+qHL._UF1000,1000_QL80_.jpg"><div class="book-title">In the Woods by Tana French</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/71cEpnlLePL._UF1000,1000_QL80_.jpg"><div class="book-title">The Reversal by Michael Connelly</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/71Wfs7-fvkL.jpg"><div class="book-title">Big Little Lies by Liane Moriarty</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/718LmMSnH2L.jpg"><div class="book-title">My Annihilation by Fuminori Nakamura</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/31fEi1MFsbL._AC_UF1000,1000_QL80_.jpg"><div class="book-title">The Little Death by Michael Nava</div></div>
+    <div class="book"><img src="https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1601216004i/42779092.jpg"><div class="book-title">The Chain by Adrian McKinty</div></div>
+    <div class="book"><img src="https://upload.wikimedia.org/wikipedia/en/4/49/TheCuckoo%27sCalling%28first_UK_edition%29cover.jpg"><div class="book-title">The Cuckoo's Calling by Robert Galbraith (J.K. Rowling)</div></div>
+  </div>
+  <div class="bottom-nav">
+    <a href="home.html" class="home-btn">Go to Home</a>
+  </div>
+<div id="bookModal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <div class="modal-image">
+        <img id="modalImg" src="" alt="Book Cover" />
+      </div>
+      <div class="modal-info">
+        <div class="modal-title" id="modalTitle">Book Title</div>
+        <div class="modal-author" id="modalAuthor">Author Name</div>
+        <div class="modal-description" id="modalDescription">Book Description...</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const modal = document.getElementById("bookModal");
+    const modalImg = document.getElementById("modalImg");
+    const modalTitle = document.getElementById("modalTitle");
+const modalAuthor = document.getElementById("modalAuthor");
+const modalDescription = document.getElementById("modalDescription");
+const closeBtn = document.querySelector(".close");
+const books = document.querySelectorAll(".book");
+const authors = [
+  "Tana French",
+  "Wilkie Collins",
+  "Fyodor Dostoevsky",
+  "Anna Katharine Green",
+  "Henry James",
+  "Arthur Conan Doyle",
+  "Agatha Christie",
+  "Margery Allingham",
+  "Mignon G. Eberhart",
+  "Dashiell Hammett",
+  "Rudolph Fisher",
+  "Ngaio Marsh",
+  "Dorothy L. Sayers",
+  "John Dickson Carr",
+  "Daphne du Maurier",
+  "Eric Ambler",
+  "Rachel Howzell Hall",
+  "James M. Cain",
+  "Dorothy B. Hughes",
+  "Josephine Tey",
+  "Margaret Millar",
+  "Agatha Christie",
+  "S.J. Watson",
+  "Tana French",
+  "Michael Connelly",
+  "Liane Moriarty",
+  "Fuminori Nakamura",
+  "Michael Nava",
+  "Adrian McKinty",
+  "Robert Galbraith (J.K. Rowling)"
+];
+
+const descriptions = [
+  "The Searcher by Tana French is a psychological mystery that delves into the quiet isolation of a retired detective in a small village, as he uncovers buried secrets about the local inhabitants.",
+  "The Woman in White by Wilkie Collins is a gothic novel that explores the themes of madness, betrayal, and suspense, as a young woman seeks to escape an oppressive marriage and uncover a dark secret.",
+  "Crime and Punishment by Fyodor Dostoevsky follows a young student, Raskolnikov, who plans and executes a murder, leading him into a psychological struggle with guilt and redemption.",
+  "The Leavenworth Case by Anna Katharine Green is one of the first American detective novels, featuring the brilliant detective Ebenezer Gryce as he investigates a mysterious murder in a wealthy family.",
+  "The Turn of the Screw by Henry James is a ghost story about a governess who is tasked with caring for two children in a haunted estate, leading her to question what is real and what is imagined.",
+  "The Hound of the Baskervilles by Arthur Conan Doyle is one of the most famous Sherlock Holmes mysteries, where Holmes investigates a curse tied to a mysterious death and a legendary phantom hound.",
+  "The Murder of Roger Ackroyd by Agatha Christie is a groundbreaking whodunit that turns the detective genre on its head, with Hercule Poirot solving the mystery of a man’s murder in a quiet village.",
+  "The Crime at Black Dudley by Margery Allingham introduces Albert Campion, a gentleman detective, in a suspenseful mystery involving a crime at a secluded estate and hidden family secrets.",
+  "The Patient in Room 18 by Mignon G. Eberhart is a classic mystery about a woman who becomes embroiled in a sinister plot after she takes a job caring for a patient in a hospital ward.",
+  "The Maltese Falcon by Dashiell Hammett is a hard-boiled detective story where private detective Sam Spade navigates the dangerous world of intrigue and deception while searching for a priceless artifact.",
+  "The Conjure-Man Dies by Rudolph Fisher is one of the first African American detective novels, featuring a Harlem private investigator solving the mysterious death of a conjure-man.",
+  "A Man Lay Dead by Ngaio Marsh is a classic mystery that revolves around a group of people at a house party, where one of them is found dead and the detective must uncover the killer from the group.",
+  "Gaudy Night by Dorothy L. Sayers features Harriet Vane, who returns to Oxford University to investigate a series of troubling events, leading to a gripping mystery in an academic setting.",
+  "The Three Coffins by John Dickson Carr is a locked-room mystery that follows detective Dr. Gideon Fell as he uncovers the truth behind three seemingly impossible deaths.",
+  "Rebecca by Daphne du Maurier is a gothic classic about a young woman who marries a wealthy widower, only to find herself haunted by the legacy of his first wife, Rebecca.",
+  "A Coffin for Dimitrios by Eric Ambler is a spy thriller that delves into the dangerous and complex world of espionage as a man investigates the mysterious past of a criminal named Dimitrios.",
+  "What Never Happened by Rachel Howzell Hall is a psychological thriller about a woman’s involvement in an increasingly twisted and dangerous situation after a strange encounter at a wedding.",
+  "Double Indemnity by James M. Cain is a classic noir novel about an insurance salesman and a femme fatale who scheme to murder her husband for the insurance money, only to unravel under pressure.",
+  "In a Lonely Place by Dorothy B. Hughes is a suspenseful mystery following a war veteran turned serial killer who stalks his prey in post-war Los Angeles while hiding his true identity.",
+  "The Daughter of Time by Josephine Tey is a detective novel about a modern-day inspector who, while recovering in a hospital, delves into the mystery of Richard III and the murder of the Princes in the Tower.",
+  "Beast in View by Margaret Millar is a psychological thriller where a woman’s obsession with a mysterious phone call leads to her unraveling a series of dark secrets and unexpected twists.",
+  "And Then There Were None by Agatha Christie is one of Christie’s most famous works, where ten strangers are invited to an island and are mysteriously killed off one by one, leading to a tense and thrilling conclusion.",
+  "Before I Go to Sleep by S.J. Watson is a psychological thriller about a woman who wakes up every day with no memory of her past, and her search for the truth about her life and identity.",
+  "In the Woods by Tana French is a gripping mystery set in a small Irish village, where a detective is tasked with solving the murder of a young girl, only to discover his own childhood is intertwined with the case.",
+  "The Reversal by Michael Connelly is a legal thriller where attorney Mickey Haller is asked to defend a convicted criminal seeking to overturn his conviction, leading him into a dangerous web of deceit and corruption.",
+  "Big Little Lies by Liane Moriarty is a compelling drama-mystery about the lives of three women, their families, and the dark secrets that tie them together in a small, picturesque town.",
+  "My Annihilation by Fuminori Nakamura is a Japanese psychological thriller that explores themes of identity and self-destruction, following a man as he confronts his past and his fractured sense of self.",
+  "The Little Death by Michael Nava is a legal thriller that deals with the complexity of love and loss, following a defense attorney in the 1980s as he navigates the LGBTQ+ community and a high-profile murder case.",
+  "The Chain by Adrian McKinty is a gripping thriller about a mother who is forced to kidnap another child to secure her own child’s release from a criminal organization’s twisted chain of kidnappings.",
+  "The Cuckoo's Calling by Robert Galbraith (J.K. Rowling) is a detective story featuring private investigator Cormoran Strike as he investigates the apparent suicide of a supermodel, uncovering dark secrets in the fashion world."
+];
+
+books.forEach((book, index) => {
+  book.addEventListener("click", () => {
+    const img = book.querySelector("img").src;
+    const title = book.querySelector(".book-title").textContent;
+    const author = authors[index] || "Unknown Author";
+    const description = descriptions[index] || "No description available.";
+
+    console.log("Opening modal for book:", title);
+
+    modalImg.src = img;
+    modalTitle.textContent = title;
+    modalAuthor.textContent = `by ${author}`;
+    modalDescription.textContent = description;
+
+    modal.style.display = "flex";
+  });
+});
+
+closeBtn.onclick = () => {
+  modal.style.display = "none";
+};
+
+window.onclick = function (event) {
+  if (event.target === modal) {
+    modal.style.display = "none";
+  }
+};
+</script>
+
+</body>
+</html>
+

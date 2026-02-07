@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Popular Romantic Books</title>
+  <style>
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    background: #fff0f5; /* pale blush pink */
+  }
+header {
+  background: linear-gradient(90deg, #d6336c, #ffb6c1); /* dark pink to light pink */
+  color: white;
+  padding: 1.8em 1em;
+  text-align: center;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+font-family: 'Candara';
+}
+
+  h1 {
+    margin: 0;
+    font-size: 2.2em;
+    letter-spacing: 1px;
+font-family: 'Candara';
+  }
+    .book-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 20px;
+      padding: 40px 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .book {
+      background-color: white;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+      text-align: center;
+      padding: 10px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+    }
+
+    .book:hover {
+      transform: scale(1.08);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .book img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      border-radius: 6px;
+      transition: transform 0.3s ease;
+    }
+
+    .book-title {
+      margin-top: 10px;
+      font-size: 14px;
+      font-weight: bold;
+      color: #333;
+    }
+
+    .bottom-nav {
+      text-align: center;
+      margin: 30px 0;
+    }
+
+  .home-btn {
+    display: inline-block;
+    padding: 14px 30px;
+    background-color: #f28fb6; /* rose gold / romantic pink */
+    color: white;
+    border: none;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    transition: background-color 0.3s ease, transform 0.2s ease;
+  }
+
+  .home-btn:hover {
+    background-color: #e27098;
+    transform: scale(1.05);
+  }
+
+    /* Modal Styles */
+    .modal {
+      display: none; /* Ensure it's hidden initially */
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.7); /* Dark background for modal */
+      z-index: 9999; /* Ensure it's on top */
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-content {
+      display: flex;
+      background-color: white;
+      margin: 5% auto;
+      padding: 20px;
+      border-radius: 12px;
+      width: 90%;
+      max-width: 800px; /* Increased width for better layout */
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+      position: relative;
+    }
+
+    .modal-image {
+      flex: 1;
+      margin-right: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-image img {
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+    }
+
+    .modal-info {
+      flex: 2;
+      color: #333;
+    }
+
+    .modal-title {
+      font-size: 24px;
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+
+    .modal-author {
+      font-size: 18px;
+      color: #666;
+      margin-bottom: 16px;
+    }
+
+    .modal-description {
+      font-size: 16px;
+      color: #444;
+      line-height: 1.6;
+      margin-top: 10px;
+    }
+
+    .close {
+      position: absolute;
+      top: 12px;
+      right: 18px;
+      font-size: 24px;
+      color: #333;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Popular Romantic Books</h1>
+  </header>
+  <div class="book-grid">
+    <div class="book"><img src="https://m.media-amazon.com/images/I/81Scutrtj4L._UF1000,1000_QL80_.jpg" alt=""><div class="book-title">Pride and Prejudice by Jane Austen</div></div>
+    <div class="book"><img src="https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1483183484i/33648131.jpg" alt=""><div class="book-title">The Notebook by Nicholas Sparks</div></div>
+    <div class="book"><img src="https://www.loyalbooks.com/image/detail/Romeo-and-Juliet.jpg" alt=""><div class="book-title">Romeo and Juliet by William Shakespeare</div></div>
+    <div class="book"><img src="https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1659086907i/10964.jpg" alt=""><div class="book-title">Outlander by Diana Gabaldon</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/51QnFxaLL2L._AC_UF1000,1000_QL80_.jpg" alt=""><div class="book-title">Me Before You by Jojo Moyes </div></div>
+    <div class="book"><img src="https://d28hgpri8am2if.cloudfront.net/book_images/onix/cvr9781471156267/it-ends-with-us-9781471156267_hr.jpg" alt=""><div class="book-title">It Ends With Us by Colleen Hoover</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/71pSRcqtzbL.jpg" alt=""><div class="book-title">Red, White & Royal Blue by Casey McQuiston</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/71Xy4AL7jKL._AC_UF1000,1000_QL80_.jpg" alt=""><div class="book-title">Book Lovers by Emily Henry</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/817HkQzwK8L.jpg" alt=""><div class="book-title">The Hating Game by Sally Thorne</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/81OJgpuIuJL._UF1000,1000_QL80_.jpg" alt=""><div class="book-title">Love, Theoretically by Ali Hazelwood</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/71E8VNPC1dL.jpg" alt=""><div class="book-title">Ugly Love by Colleen Hoover</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/71YJet75sxL.jpg" alt=""><div class="book-title">Twisted Love by Ana Huang</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/81RsFAKnRfL.jpg" alt=""><div class="book-title">Funny Story by Emily Henry</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/916nkbW-ryL._AC_UF1000,1000_QL80_.jpg" alt=""><div class="book-title">The Deal by Elle Kennedy</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/71St3wEtpWL._UF1000,1000_QL80_.jpg" alt=""><div class="book-title">Get a Life, Chloe Brown by Talia Hibbert</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/61km2RlbMLL._AC_UF1000,1000_QL80_.jpg" alt=""><div class="book-title">Love and Other Words by Christina Lauren</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/81KEA6UHlSL._AC_UF1000,1000_QL80_.jpg" alt=""><div class="book-title">To All the Boys I've Loved Before by Jenny Han</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/71cschSkfIL.jpg" alt=""><div class="book-title">The Flatshare by Beth O'Leary</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/71VWHmds3kL._UF1000,1000_QL80_.jpg" alt=""><div class="book-title">Act Your Age, Eve Brown by Talia Hibbert</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/8154GbBQ88L._AC_UF1000,1000_QL80_.jpg" alt=""><div class="book-title">A Rogue by Any Other Name  by Sarah MacLean </div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/8144+h2Sb2S._UF1000,1000_QL80_.jpg" alt=""><div class="book-title">Beach Read by Emily Henry</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/71YdsKNLPAL._AC_UF1000,1000_QL80_.jpg" alt=""><div class="book-title">People We Meet on Vacation by Emily Henry</div></div>
+    <div class="book"><img src="https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1688188444i/36199084.jpg" alt=""><div class="book-title">The Kiss Quotient by Helen Hoang</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/51aTcOJhqhL.jpg" alt=""><div class="book-title">One Day by David Nicholls</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/61RfxGnuibL._AC_UF1000,1000_QL80_.jpg" alt=""><div class="book-title">The Spanish Love Deception by Elena Armas</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/51F-Wgarm6L._SY445_SX342_.jpg" alt=""><div class="book-title">The Unhoneymooners by Christina Lauren</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/81YrOtR8qkL._AC_UF350,350_QL50_.jpg" alt=""><div class="book-title">Before We Were Strangers by Renée Carlino</div></div>
+    <div class="book"><img src="https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1630101647l/58014893.jpg" alt=""><div class="book-title">Every Summer After by Carley Fortune</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/416vxEWfI6L._SY445_SX342_.jpg" alt=""><div class="book-title">November 9 by Colleen Hoover</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/41-IFCUt+sL._SY445_SX342_.jpg" alt=""><div class="book-title">Archer’s Voice by Mia Sheridan</div></div>
+  </div>
+  <div class="bottom-nav">
+    <a href="home.html" class="home-btn">Go to Home</a>
+  </div>
+<div id="bookModal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <div class="modal-image">
+        <img id="modalImg" src="" alt="Book Cover" />
+      </div>
+      <div class="modal-info">
+        <div class="modal-title" id="modalTitle">Book Title</div>
+        <div class="modal-author" id="modalAuthor">Author Name</div>
+        <div class="modal-description" id="modalDescription">Book Description...</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const modal = document.getElementById("bookModal");
+    const modalImg = document.getElementById("modalImg");
+    const modalTitle = document.getElementById("modalTitle");
+const modalAuthor = document.getElementById("modalAuthor");
+const modalDescription = document.getElementById("modalDescription");
+const closeBtn = document.querySelector(".close");
+const books = document.querySelectorAll(".book");
+const authors = [
+    "Jane Austen",
+    "Nicholas Sparks",
+    "William Shakespeare",
+    "Diana Gabaldon",
+    "Jojo Moyes",
+    "Colleen Hoover",
+    "Casey McQuiston",
+    "Emily Henry",
+    "Sally Thorne",
+    "Ali Hazelwood",
+    "Colleen Hoover",
+    "Ana Huang",
+    "Emily Henry",
+    "Elle Kennedy",
+    "Talia Hibbert",
+    "Christina Lauren",
+    "Jenny Han",
+    "Beth O'Leary",
+    "Talia Hibbert",
+    "Sarah MacLean",
+    "Emily Henry",
+    "Emily Henry",
+    "Helen Hoang",
+    "David Nicholls",
+    "Elena Armas",
+    "Christina Lauren",
+    "Renée Carlino",
+    "Carley Fortune",
+    "Colleen Hoover",
+    "Mia Sheridan"
+];
+
+const descriptions = [
+    "Pride and Prejudice by Jane Austen explores the themes of love, marriage, and social class. It follows Elizabeth Bennet as she navigates her feelings for the seemingly aloof Mr. Darcy. The novel examines societal expectations and prejudices while showcasing Elizabeth's wit and independence, making it a timeless classic in English literature.",
+    "The Notebook by Nicholas Sparks tells the heartfelt love story between Noah and Allie, two people whose paths cross and reconnect over time. With themes of memory, love, and devotion, the novel explores the power of enduring love and the challenges of time and circumstance.",
+    "Romeo and Juliet by William Shakespeare is one of the most famous tragic plays of all time. The story revolves around the forbidden love between Romeo and Juliet, two young lovers from feuding families. Their passionate and tragic romance explores themes of fate, family, and the destructive power of hatred.",
+    "Outlander by Diana Gabaldon blends historical fiction with romance and adventure. It follows Claire Randall, a World War II nurse who is mysteriously transported back in time to 18th-century Scotland. There, she becomes entangled in the Jacobite risings and a passionate romance with a Highland warrior.",
+    "Me Before You by Jojo Moyes is the emotional story of Louisa Clark, a young woman who becomes a caregiver for Will Traynor, a wealthy man left paralyzed after an accident. The book explores themes of love, sacrifice, and the ethical questions surrounding assisted suicide.",
+    "It Ends With Us by Colleen Hoover follows Lily Bloom as she navigates an abusive relationship with her husband, Ryle Kincaid. The novel touches on difficult topics such as domestic violence and offers a powerful message about strength, resilience, and the importance of self-worth.",
+    "Red, White & Royal Blue by Casey McQuiston tells the story of Alex Claremont-Diaz, the son of the U.S. president, who develops a secret romance with Prince Henry of Wales. The novel is a fun, heartwarming, and political romantic comedy that explores identity, love, and family dynamics.",
+    "Book Lovers by Emily Henry is a romantic comedy about two book lovers, Nora Stephens and Charlie Lastra, who meet in a small town while they are both on vacation. The book explores themes of career, love, and the complexities of relationships while paying tribute to the power of books.",
+    "The Hating Game by Sally Thorne follows Lucy Hutton and Joshua Templeman, two co-workers who despise each other but are forced to compete for the same promotion. The story is a witty and fun enemies-to-lovers romance that explores office politics, love, and personal growth.",
+    "Love, Theoretically by Ali Hazelwood follows Olive Smith, a physicist, who gets involved in a fake relationship with a fellow scientist, Adam Carlsen. The book is a romantic comedy that explores themes of love, academic rivalry, and personal discovery.",
+    "Ugly Love by Colleen Hoover tells the story of Tate Collins and Miles Archer, whose casual relationship becomes complicated as they confront their pasts. The book explores themes of grief, healing, and the transformative power of love.",
+    "Twisted Love by Ana Huang follows Ava Chen and her brother’s best friend, Alex Volkov. Their forbidden relationship evolves into a passionate and tumultuous romance. The book explores themes of love, revenge, and personal healing.",
+    "Funny Story by Emily Henry is a romantic comedy about two people who attend the same summer writing retreat, where they are forced to confront their pasts and the complicated feelings between them. The book blends humor and emotion while exploring relationships and self-growth.",
+    "The Deal by Elle Kennedy is a sports romance about Hannah Wells, who asks her classmate Garrett Graham for help with a personal issue in exchange for tutoring him in return. The book explores themes of love, attraction, and overcoming personal barriers.",
+    "Get a Life, Chloe Brown by Talia Hibbert is a romantic comedy about Chloe Brown, who creates a list of goals to improve her life after a near-death experience. The book focuses on her journey of self-improvement and love while exploring themes of family, mental health, and acceptance.",
+    "Love and Other Words by Christina Lauren is a story about childhood sweethearts, Macy and Elliot, who reconnect years later and must confront their shared past. The novel explores themes of love, loss, and second chances.",
+    "To All the Boys I've Loved Before by Jenny Han follows Lara Jean Covey, whose secret love letters are accidentally sent to the boys she once loved. The book explores the themes of love, family, and self-discovery while navigating the complexities of relationships.",
+    "The Flatshare by Beth O'Leary tells the story of Tiffy and Leon, who share an apartment but have never met. The story explores their unique relationship as they slowly get to know each other and navigate personal struggles. It’s a romantic and heartwarming tale of love and connection.",
+    "Act Your Age, Eve Brown by Talia Hibbert follows Eve Brown, who struggles to find her place in life. When she unexpectedly lands a job as a bed-and-breakfast manager, she finds herself falling for the grumpy and reserved owner, Jacob Wayne. The book explores themes of personal growth, love, and family.",
+    "A Rogue by Any Other Name by Sarah MacLean is a historical romance that follows the story of Penelope Marbury and the mysterious Michael, the Marquess of Bourne. Their complicated relationship is filled with passion, revenge, and redemption as they navigate their differences.",
+    "Beach Read by Emily Henry is about two writers, January Andrews and Gus Everett, who are stuck in a writing rut. They decide to switch genres for the summer—January writes literary fiction while Gus writes romance. The story explores themes of love, loss, and self-discovery.",
+    "People We Meet on Vacation by Emily Henry follows Poppy and Alex, two best friends who go on an annual vacation together. Over the years, their friendship evolves, and the novel explores themes of love, regret, and the complexities of long-term relationships.",
+    "The Kiss Quotient by Helen Hoang follows Stella Lane, a successful woman with Asperger's syndrome who hires a male escort, Michael, to help her gain experience in romantic relationships. The story is a heartwarming and unique take on love, relationships, and self-discovery.",
+    "One Day by David Nicholls tells the story of Emma and Dexter, who meet on the day of their graduation. The novel follows their lives over the next 20 years, exploring love, friendship, and missed opportunities. It’s a poignant look at the passage of time and the connections we make.",
+    "The Spanish Love Deception by Elena Armas is about Catalina Martín, who asks her colleague Aaron Blackford to be her date to a family wedding in Spain. The book is a romantic comedy about overcoming obstacles and learning to trust oneself in the face of love.",
+    "The Unhoneymooners by Christina Lauren follows Olive Torres and Ethan Thomas, who are forced to go on a honeymoon together after both their siblings fall ill. The novel explores the enemies-to-lovers trope with humor, romance, and heartwarming moments.",
+    "Before We Were Strangers by Renée Carlino is about Matt and Grace, two people who meet in college and share an intense connection before losing touch. Years later, they reunite and must confront the feelings they never truly got over. The book is a beautiful exploration of love and second chances.",
+    "Every Summer After by Carley Fortune is about Persephone (Percy) and Sam, who share a deep connection over the summers they spend at a family cabin. The book explores the journey of reconciling the past and facing the love that was once lost.",
+    "November 9 by Colleen Hoover tells the story of Fallon and Ben, who meet on the day Fallon is about to leave for Los Angeles. They spend one day together each year, and the novel delves into the themes of love, healing, and discovering personal truths.",
+    "Archer’s Voice by Mia Sheridan follows Bree, a woman escaping her troubled past, and Archer, a mute man with a tragic history. Their relationship slowly builds as they both heal from their wounds. The book explores themes of redemption, love, and overcoming past trauma."
+];
+
+
+
+books.forEach((book, index) => {
+  book.addEventListener("click", () => {
+    const img = book.querySelector("img").src;
+    const title = book.querySelector(".book-title").textContent;
+    const author = authors[index] || "Unknown Author";
+    const description = descriptions[index] || "No description available.";
+
+    console.log("Opening modal for book:", title);
+
+    modalImg.src = img;
+    modalTitle.textContent = title;
+    modalAuthor.textContent = `by ${author}`;
+    modalDescription.textContent = description;
+
+    modal.style.display = "flex";
+  });
+});
+
+closeBtn.onclick = () => {
+  modal.style.display = "none";
+};
+
+window.onclick = function (event) {
+  if (event.target === modal) {
+    modal.style.display = "none";
+  }
+};
+</script>
+
+</body>
+</html>
+

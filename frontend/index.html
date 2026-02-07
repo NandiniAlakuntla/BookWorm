@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Home - Bookworm</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: linear-gradient(135deg, #f8f9fa 60%, #ecebff 100%);
+      color: #333;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background-color: #6c63ff;
+      color: #fff;
+      padding: 20px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo {
+      font-size: 24px;
+      font-weight: 700;
+    }
+    .user-profile {
+      position: relative;
+      display: inline-block;
+    }
+    .profile-button {
+      background: none;
+      border: none;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .profile-button:hover {
+      opacity: 0.9;
+    }
+    .profile-dropdown {
+      display: none;
+      position: absolute;
+      right: 0;
+      background-color: white;
+      min-width: 200px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      border-radius: 8px;
+      padding: 15px;
+      z-index: 1;
+    }
+    .profile-dropdown.show {
+      display: block;
+    }
+    .profile-info {
+      margin-bottom: 15px;
+    }
+    .profile-info p {
+      margin: 5px 0;
+      color: #333;
+    }
+    .logout-button {
+      background-color: #ff4444;
+      color: white;
+      border: none;
+      padding: 8px 15px;
+      border-radius: 4px;
+      cursor: pointer;
+      width: 100%;
+    }
+    .logout-button:hover {
+      background-color: #cc0000;
+    }
+    .main-content {
+      padding: 40px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .welcome-section {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    .welcome-section h1 {
+      color: #6c63ff;
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+    }
+    .welcome-section p {
+      font-size: 1.2rem;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">Bookworm</div>
+    <div class="user-profile">
+      <button class="profile-button" id="profileButton">
+        <span id="userName">Loading...</span>
+        <span>▼</span>
+      </button>
+      <div class="profile-dropdown" id="profileDropdown">
+        <div class="profile-info">
+          <p><strong>Username:</strong> <span id="dropdownUsername"></span></p>
+          <p><strong>Email:</strong> <span id="dropdownEmail"></span></p>
+          <p><strong>Name:</strong> <span id="dropdownName"></span></p>
+        </div>
+        <button class="logout-button" id="logoutButton">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="main-content">
+    <div class="welcome-section">
+      <h1>Welcome to Bookworm</h1>
+      <p>Your personalized book recommendation platform</p>
+    </div>
+    <!-- Add your main content here -->
+  </div>
+
+  <script>
+    // Check if user is logged in
+    const token = localStorage.getItem('token');
+    const user = JSON.parse(localStorage.getItem('user'));
+
+    if (!token || !user) {
+      window.location.href = 'login.html';
+    }
+
+    // Update user information in the header
+    document.getElementById('userName').textContent = user.username;
+    document.getElementById('dropdownUsername').textContent = user.username;
+    document.getElementById('dropdownEmail').textContent = user.email || 'Not provided';
+    document.getElementById('dropdownName').textContent = `${user.firstName || ''} ${user.lastName || ''}`.trim() || 'Not provided';
+
+    // Toggle profile dropdown
+    document.getElementById('profileButton').addEventListener('click', () => {
+      document.getElementById('profileDropdown').classList.toggle('show');
+    });
+
+    // Close dropdown when clicking outside
+    window.addEventListener('click', (e) => {
+      if (!e.target.matches('.profile-button')) {
+        const dropdown = document.getElementById('profileDropdown');
+        if (dropdown.classList.contains('show')) {
+          dropdown.classList.remove('show');
+        }
+      }
+    });
+
+    // Logout functionality
+    document.getElementById('logoutButton').addEventListener('click', () => {
+      localStorage.removeItem('token');
+      localStorage.removeItem('user');
+      window.location.href = 'login.html';
+    });
+
+    // Fetch and display additional user details
+    async function fetchUserDetails() {
+      try {
+        const response = await fetch('http://localhost:3000/api/profile', {
+          headers: {
+            'Authorization': `Bearer ${token}`
+          }
+        });
+
+        if (response.ok) {
+          const userDetails = await response.json();
+          // Update any additional user details here
+          console.log('User details:', userDetails);
+        }
+      } catch (error) {
+        console.error('Error fetching user details:', error);
+      }
+    }
+
+    // Call the function when the page loads
+    fetchUserDetails();
+  </script>
+</body>
+</html> 

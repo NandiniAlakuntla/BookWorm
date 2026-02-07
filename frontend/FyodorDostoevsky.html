@@ -1,0 +1,144 @@
+------FyodorDostoevsky.html--------
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Fyodor Dostoevsky's Top Collection</title>
+  <style>
+        body {
+      font-family: 'Georgia', serif;
+      margin: 0;
+      padding: 0;
+      background: #f9f5ec;
+      color: #2e2e2e;
+    }
+
+    header {
+      background: linear-gradient(90deg, #c3a9ff, #e7e0f5);
+      color: #2b2b2b;
+      padding: 1.8em 1em;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+font-family: 'Candara';
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 2.3em;
+      letter-spacing: 1px;
+      text-shadow: 1px 1px 1px rgba(255, 255, 255, 0.6);
+font-family: 'Candara';
+    }
+
+    .book-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 20px;
+      padding: 40px 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .book {
+      background-color: #ffffff;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+      overflow: hidden;
+      text-align: center;
+      padding: 10px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+    }
+
+    .book:hover {
+      transform: scale(1.06);
+      box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .book img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      border-radius: 6px;
+      border: 2px solid #a89ac5;
+      transition: transform 0.3s ease;
+    }
+
+    .book-title {
+      margin-top: 10px;
+      font-size: 14px;
+      font-weight: bold;
+      color: #3d3d3d;
+    }
+
+    .bottom-nav {
+      text-align: center;
+      margin: 40px 0 60px 0;
+    }
+
+    .home-btn {
+      display: inline-block;
+      padding: 14px 30px;
+      background-color: #a89ac5;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      text-decoration: none;
+      font-weight: bold;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(191, 162, 112, 0.3);
+      transition: background-color 0.3s ease, transform 0.2s ease;
+    }
+
+    .home-btn:hover {
+      background-color: #927ebd;
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Fyodor Dostoevsky's Top Collection</h1>
+  </header>
+  <div class="book-grid">
+    <!-- Repeat your book item with new titles but keep existing img src -->
+    <div class="book"><img src="https://m.media-amazon.com/images/I/71O2XIytdqL.jpg" alt=""><div class="book-title">Crime and Punishment</div></div>
+    <div class="book"><img src="https://rukminim2.flixcart.com/image/850/1000/xif0q/book/4/a/1/the-brothers-karamazov-original-imagjxsmr5futjqq.jpeg?q=90&crop=false" alt=""><div class="book-title">The Brothers Karamazov</div></div>
+    <div class="book"><img src="https://cdn.kobo.com/book-images/822bb814-70a7-4d36-8f73-9fb1d9230632/1200/1200/False/the-idiot-30.jpg" alt=""><div class="book-title">The Idiot</div></div>
+    <div class="book"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRxhAbo3wcpUtWqIrFA2ObFXcyNcgZIS6tf2g&s" alt=""><div class="book-title">Demons (also known as The Devils or The Possessed)</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/81IYqgzj8mL._AC_UF1000,1000_QL80_.jpg" alt=""><div class="book-title">Notes from Underground</div></div>
+    <div class="book"><img src="https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1630563932i/12857.jpg" alt=""><div class="book-title">The Gambler</div></div>
+    <div class="book"><img src="https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1327908745i/17877.jpg" alt=""><div class="book-title">The House of the Dead</div></div>
+    <div class="book"><img src="https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1388265212i/210190.jpg" alt=""><div class="book-title">The Double</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/61OI+vG9w8L._AC_UF1000,1000_QL80_.jpg" alt=""><div class="book-title">Poor Folk</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/91sAG3tM46L.jpg" alt=""><div class="book-title">The Eternal Husband</div></div>
+    <div class="book"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSm4Yw9VFEPX5YPZ4WECTgytkSxci-RzWLTjQ&s" alt=""><div class="book-title">The Village of Stepanchikovo (also known as The Friend of the Family)</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/81tO0L-XLKL._UF1000,1000_QL80_.jpg" alt=""><div class="book-title">Netochka Nezvanova</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/61TS5D3g5-L._AC_UF350,350_QL50_.jpg" alt=""><div class="book-title">The Dream of a Ridiculous Man</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/51lMJWnnRDL.jpg" alt=""><div class="book-title">White Nights</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/81a2YLnnXIL._UF1000,1000_QL80_.jpg" alt=""><div class="book-title">A Gentle Creature</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/81WOB4XKqjL._UF1000,1000_QL80_.jpg" alt=""><div class="book-title">The Peasant Marey</div></div>
+    <div class="book"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSU8vn70pgRDJJROCRJ3Qmf8hEbnIKqtt_ZYA&s" alt=""><div class="book-title">Uncle’s Dream</div></div>
+    <div class="book"><img src="https://cdn.kobo.com/book-images/448bb083-df7b-464c-bc28-615ca539c057/1200/1200/False/a-nasty-story.jpg" alt=""><div class="book-title">A Nasty Anecdote</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/613PVV3+zgL._AC_UF1000,1000_QL80_.jpg" alt=""><div class="book-title">The Crocodile</div></div>
+    <div class="book"><img src="https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1678988291i/102316076.jpg" alt=""><div class="book-title">Another Man’s Wife</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/81SLTJNgLrL._UF1000,1000_QL80_.jpg" alt=""><div class="book-title">Bobok</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/21viy6VphvL._AC_UF1000,1000_QL80_.jpg" alt=""><div class="book-title">The Meek One</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/61yrsi2fnyL._AC_UF1000,1000_QL80_.jpg" alt=""><div class="book-title">The Landlady</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/61Vtm9wKgCL._AC_UF1000,1000_QL80_.jpg" alt=""><div class="book-title">A Little Hero</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/813teQhLehL._UF1000,1000_QL80_.jpg" alt=""><div class="book-title">A Weak Heart</div></div>
+    <div class="book"><img src="https://www.aliceandbooks.com/covers/An_honest_thief-Fyodor_Dostoevsky-md.png" alt=""><div class="book-title">An Honest Thief</div></div>
+    <div class="book"><img src="https://covers.storytel.com/jpg-640/9788726501339.80b0147b-c60b-4dab-b8f9-d527e8a2c249?optimize=high&quality=70&width=600" alt=""><div class="book-title">Polzunkov</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/81ior8GEa-L._UF1000,1000_QL80_.jpg" alt=""><div class="book-title">Mr. Prokharchin</div></div>
+    <div class="book"><img src="https://m.media-amazon.com/images/I/81tZe+XHQHL._UF1000,1000_QL80_.jpg" alt=""><div class="book-title">A Christmas Tree and a Wedding</div></div>
+    <div class="book"><img src="https://covers.storytel.com/jpg-640/9788726501292.2f9f09d4-8db0-4caf-bfa6-797f0d7f0623?optimize=high&quality=70&width=600" alt=""><div class="book-title">The Heavenly Christmas Tree</div></div>
+  </div>
+  <div class="bottom-nav">
+    <a href="home.html" class="home-btn">Go to Home</a>
+  </div>
+</body>
+</html>
+
+
+
